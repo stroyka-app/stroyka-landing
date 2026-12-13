@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Stroyka — Construction Crew & Job Cost Management",
-    "homeDescription": "Stroyka runs the whole job from one offline-first app — GPS time clock, job costing, AI receipt scanning, and client invoicing with automatic payment reminders. For small construction crews.",
+    "homeDescription": "Stroyka runs the whole job from one offline-first app — GPS time clock, job costing, AI receipt scanning, and client invoicing with automatic payment reminders. Built for construction contractors.",
     "demoTitle": "Request a Demo — Stroyka",
     "demoDescription": "See Stroyka in action. Book a 20-minute demo with the founder.",
     "getStartedTitle": "Get Started — Stroyka",
@@ -10,7 +10,7 @@
     "privacyDescription": "Privacy Policy for the Stroyka construction management platform.",
     "termsTitle": "Terms of Service — Stroyka",
     "termsDescription": "Terms of Service for the Stroyka construction management platform.",
-    "appDescription": "Construction crew and job cost management app for small US contractors. Track time, assign tasks, and monitor job costs offline.",
+    "appDescription": "Construction crew and job cost management app for construction contractors. Track time, assign tasks, and monitor job costs offline.",
     "accessibilityTitle": "Accessibility Statement — Stroyka",
     "accessibilityDescription": "Our WCAG 2.1 AA commitment for getstroyka.com, what we fixed, known limitations, and how to report an accessibility problem.",
     "deleteAccountTitle": "Delete Your Account — Stroyka",
@@ -161,7 +161,7 @@
   },
   "comparison": {
     "heading": "Where Stroyka lands.",
-    "subhead": "Honest comparison. If you’re a 50+ person GC with a dedicated back-office team, enterprise tools are still the right call. If you’re a small crew trying to stop texting timesheets, keep reading.",
+    "subhead": "Honest comparison. If you’re a 50+ person GC with a dedicated back-office team, enterprise tools are still the right call. If you’re a crew trying to stop texting timesheets, keep reading.",
     "whatMatters": "What matters",
     "onJobsite": "on the jobsite",
     "cols": {
@@ -175,7 +175,7 @@
       },
       "2": {
         "name": "Stroyka",
-        "sub": "For small crews"
+        "sub": "For working crews"
       }
     },
     "rows": {
@@ -212,7 +212,7 @@
     "verdict": "Built for the jobsite"
   },
   "footer": {
-    "tagline": "Job costing, crew management, and supply tracking built for small construction teams.",
+    "tagline": "Job costing, crew management, and supply tracking built for construction contractors.",
     "colophonLeft": "Stroyka — The Field Journal · Vol. 01",
     "colophonRight": "Austin, Texas · Est. 2026",
     "product": "Product",
@@ -265,7 +265,7 @@
       },
       "5": {
         "q": "Why not just use enterprise construction software?",
-        "a": "Most construction platforms are designed for large general contractors with dedicated office staff and IT teams. They cost $500–$1,000+/month, take weeks to onboard, and charge per seat. Stroyka is purpose-built for small crews — the people who actually swing hammers. Flat pricing, no per-seat fees, no training required. Your crew can be up and running the same day.",
+        "a": "Most construction platforms are designed for large general contractors with dedicated office staff and IT teams. They cost $500–$1,000+/month, take weeks to onboard, and charge per seat. Stroyka is purpose-built for working crews — the people who actually swing hammers. Flat pricing, no per-seat fees, no training required. Your crew can be up and running the same day.",
         "meta": "Comparison"
       },
       "6": {
@@ -306,7 +306,7 @@
         "0": "Job costing & P&L — what every job really cost",
         "1": "Invoice clients by email — 3 per month",
         "2": "Up to 3 active jobs at a time",
-        "3": "GPS time clock, geofences & daily logs",
+        "3": "GPS time clock, geofences, overtime alerts & daily logs",
         "4": "Materials — scan a receipt once, every line grouped",
         "5": "Contracts, tasks, messaging & shopping lists",
         "6": "Offline-first sync — up to 5 workers",
@@ -327,8 +327,8 @@
         "2": "Unlimited invoices",
         "3": "Up to 15 workers",
         "4": "Per-worker hourly rates",
-        "5": "Overtime alerts (32h & 40h warnings)",
-        "6": "PDF statements for your clients & daily logs",
+        "5": "PDF reports for every job",
+        "6": "PDF statements for your clients",
         "7": "CSV export & email support",
         "8": "Unlimited client book — save a client once, reuse them on every invoice",
         "9": "File & photo attachments (Pro)",
@@ -619,7 +619,7 @@
         "1": "Unlimited active jobs",
         "2": "Unlimited invoices",
         "3": "Up to 15 workers",
-        "4": "Per-worker rates & overtime alerts",
+        "4": "Per-worker hourly rates",
         "5": "PDF reports, CSV export & email support",
         "6": "Unlimited client book — save a client once, reuse them on every invoice"
       }
@@ -716,9 +716,9 @@
     "copyLink": "Copy link to this section"
   },
   "start": {
-    "metaTitle": "Stroyka: job costing for small construction crews",
+    "metaTitle": "Stroyka: job costing for construction contractors",
     "metaDescription": "Hours, receipts and fuel go on the job as the work happens. You see the margin while you can still do something about it. Free to start, no card.",
-    "kicker": "Job costing for small construction crews",
+    "kicker": "Job costing for construction contractors",
     "h1": "Know what each job actually made",
     "line": "Hours, receipts and fuel go on the job as the work happens. You see the margin while you can still do something about it.",
     "imageAlt": "Stroyka job report for a kitchen remodel: 54% of the budget used, $8,340 left, labor and requests broken out, largest costs listed",
