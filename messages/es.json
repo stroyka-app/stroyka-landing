@@ -2,7 +2,7 @@
   "_note": "pending native pass",
   "meta": {
     "homeTitle": "Stroyka — Gestión de Cuadrilla y Costos de Obra",
-    "homeDescription": "Stroyka gestiona toda la obra en una app que funciona sin conexión — reloj GPS, costos de obra, escaneo AI de recibos y facturación con recordatorios de pago automáticos. Para cuadrillas pequeñas.",
+    "homeDescription": "Stroyka gestiona toda la obra en una app que funciona sin conexión — reloj GPS, costos de obra, escaneo AI de recibos y facturación con recordatorios de pago automáticos. Hecha para contratistas de construcción.",
     "demoTitle": "Solicitar una Demo — Stroyka",
     "demoDescription": "Mira Stroyka en acción. Agenda una demo de 20 minutos con el fundador.",
     "getStartedTitle": "Empezar — Stroyka",
@@ -11,7 +11,7 @@
     "privacyDescription": "Política de Privacidad de la plataforma de gestión de construcción Stroyka.",
     "termsTitle": "Términos de Servicio — Stroyka",
     "termsDescription": "Términos de Servicio de la plataforma de gestión de construcción Stroyka.",
-    "appDescription": "App de gestión de cuadrilla y costos de obra para pequeños contratistas en EE.UU. Registra el tiempo, asigna tareas y controla los costos de obra sin conexión.",
+    "appDescription": "App de gestión de cuadrilla y costos de obra para contratistas de construcción. Registra el tiempo, asigna tareas y controla los costos de obra sin conexión.",
     "accessibilityTitle": "Declaración de accesibilidad — Stroyka",
     "accessibilityDescription": "Nuestro compromiso con WCAG 2.1 AA en getstroyka.com: qué corregimos, qué limitaciones quedan y cómo avisarnos de un problema.",
     "deleteAccountTitle": "Eliminar tu cuenta — Stroyka",
@@ -162,7 +162,7 @@
   },
   "comparison": {
     "heading": "Dónde encaja Stroyka.",
-    "subhead": "Comparación honesta. Si eres un GC de 50+ personas con equipo administrativo dedicado, las herramientas enterprise siguen siendo la mejor opción. Si eres una cuadrilla pequeña que quiere dejar de mandar partes de horas por texto, sigue leyendo.",
+    "subhead": "Comparación honesta. Si eres un GC de 50+ personas con equipo administrativo dedicado, las herramientas enterprise siguen siendo la mejor opción. Si eres una cuadrilla que quiere dejar de mandar partes de horas por texto, sigue leyendo.",
     "whatMatters": "Lo que importa",
     "onJobsite": "en la obra",
     "cols": {
@@ -176,7 +176,7 @@
       },
       "2": {
         "name": "Stroyka",
-        "sub": "Para cuadrillas pequeñas"
+        "sub": "Para cuadrillas de obra"
       }
     },
     "rows": {
@@ -266,7 +266,7 @@
       },
       "5": {
         "q": "¿Por qué no usar software enterprise de construcción?",
-        "a": "La mayoría de las plataformas de construcción están diseñadas para grandes contratistas generales con personal de oficina y equipos de TI dedicados. Cuestan $500–$1,000+/mes, requieren semanas de incorporación y cobran por usuario. Stroyka está hecho para cuadrillas pequeñas — los que de verdad ponen el hombro. Precio fijo, sin cobro por usuario, sin capacitación. Tu cuadrilla puede empezar el mismo día.",
+        "a": "La mayoría de las plataformas de construcción están diseñadas para grandes contratistas generales con personal de oficina y equipos de TI dedicados. Cuestan $500–$1,000+/mes, requieren semanas de incorporación y cobran por usuario. Stroyka está hecho para cuadrillas de obra — los que de verdad ponen el hombro. Precio fijo, sin cobro por usuario, sin capacitación. Tu cuadrilla puede empezar el mismo día.",
         "meta": "Comparación"
       },
       "6": {
@@ -307,7 +307,7 @@
         "0": "Costos y ganancia — lo que de verdad costó cada obra",
         "1": "Factura a tus clientes por correo — 3 al mes",
         "2": "Hasta 3 obras activas a la vez",
-        "3": "Reloj checador con GPS, geocercas y bitácoras",
+        "3": "Reloj checador con GPS, geocercas, alertas de horas extra y bitácoras",
         "4": "Materiales — escanea un recibo y se agrupa cada línea",
         "5": "Contratos, tareas, mensajes y listas de compras",
         "6": "Sincroniza sin internet — hasta 5 trabajadores",
@@ -328,8 +328,8 @@
         "2": "Facturas ilimitadas",
         "3": "Hasta 15 trabajadores",
         "4": "Tarifa por hora por trabajador",
-        "5": "Alertas de horas extra (32 h y 40 h)",
-        "6": "Estados en PDF para tus clientes y bitácoras",
+        "5": "Reportes PDF de cada obra",
+        "6": "Estados en PDF para tus clientes",
         "7": "Exportar a CSV y soporte por correo",
         "8": "Directorio de clientes ilimitado — guarda un cliente y úsalo en cada factura",
         "9": "Fotos y archivos adjuntos (Pro)",
@@ -621,7 +621,7 @@
         "1": "Obras activas ilimitadas",
         "2": "Facturas ilimitadas",
         "3": "Hasta 15 trabajadores",
-        "4": "Tarifa por trabajador y alertas de horas extra",
+        "4": "Tarifa por hora por trabajador",
         "5": "Reportes PDF, exportar a CSV y soporte por correo",
         "6": "Directorio de clientes ilimitado — guarda un cliente y úsalo en cada factura"
       }
@@ -719,9 +719,9 @@
     "copyLink": "Copiar enlace a esta sección"
   },
   "start": {
-    "metaTitle": "Stroyka: costos de obra para cuadrillas pequeñas",
+    "metaTitle": "Stroyka: costos de obra para contratistas",
     "metaDescription": "Las horas, los tickets y la gasolina se cargan a la obra mientras avanza el trabajo. Ves el margen cuando todavía puedes hacer algo. Gratis para empezar, sin tarjeta.",
-    "kicker": "Costos de obra para cuadrillas pequeñas",
+    "kicker": "Costos de obra para contratistas",
     "h1": "Descubre cuánto te dejó cada obra de verdad",
     "line": "Las horas, los tickets y la gasolina se cargan a la obra mientras avanza el trabajo. Ves el margen cuando todavía puedes hacer algo al respecto.",
     "imageAlt": "Reporte de obra en Stroyka para una remodelación de cocina: 54% del presupuesto usado, $8,340 disponibles, mano de obra y pedidos por separado, los gastos más grandes en lista",
