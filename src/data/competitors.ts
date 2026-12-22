@@ -16,7 +16,8 @@
 //      `note` — a monthly buyer pays more, and claiming otherwise is the kind
 //      of error that gets a page cited AGAINST us.
 //
-// Verified 2026-09-23.
+// Verified 2026-12-22. Workyard took its prices off its site between
+// 2026-09-23 and then ("Get a quote"), so it moved to HIDDEN_PRICING.
 
 export type CrewCost = {
   /** Total $/month for a crew of `n` — null when the vendor publishes no price. */
@@ -36,50 +37,27 @@ export type Competitor = {
 };
 
 /**
- * Workyard. $6/user/mo + $50 base, billed annually.
+ * Knowify Advanced: the cheapest Knowify plan that includes job costing
+ * (Core, $99 for one user, is marked "No" for it on their own table).
  *
- * Quoted from Workyard's OWN comparison page, which is the same page that
- * currently ranks first for "best app to track job costs for a small
- * construction crew". Using a vendor's published figure against them is fair;
- * inventing one is not.
- */
-export const WORKYARD: Competitor = {
-  id: "workyard",
-  name: "Workyard",
-  model: "$6 per user / month + $50 base",
-  source: "https://www.workyard.com/compare/job-costing-software",
-  verifiedOn: "2026-09-23",
-  note: "Rate shown is annual billing. Monthly billing costs more.",
-  costFor: (n) => 50 + 6 * n,
-};
-
-/**
- * Knowify. Published as two fixed points rather than a formula:
- * $99/mo for 1 user, $329/mo for 10 users.
- *
- * We interpolate BETWEEN those two points and refuse to extrapolate past 10,
- * because a straight line through two marketing figures is a guess, and a
- * guess is exactly what this page must not contain. Above 10 the UI says
- * "not published" instead of drawing a number.
+ * $329/mo covers 10 users; "each additional user is $29/month". Read from
+ * Knowify's own pricing page with the toggle on Yearly; on Monthly the same
+ * plan is $399, so the figure here is the LOWER of the two.
  */
 export const KNOWIFY: Competitor = {
   id: "knowify",
   name: "Knowify",
-  model: "$99/mo for 1 user · $329/mo for 10",
-  source: "https://www.workyard.com/compare/job-costing-software",
-  verifiedOn: "2026-09-23",
-  note: "Only two price points are published. Between them we interpolate; above 10 users we do not guess.",
-  costFor: (n) => {
-    if (n <= 1) return 99;
-    if (n >= 10) return 329;
-    return Math.round(99 + ((329 - 99) * (n - 1)) / 9);
-  },
+  model: "Advanced: $329 for 10 users, then $29 each",
+  source: "https://knowify.com/pricing/",
+  verifiedOn: "2026-12-22",
+  note: "Yearly billing; $399 a month if you pay monthly. A user is anyone who logs in. The $99 Core plan does not include job costing.",
+  costFor: (n) => 329 + 29 * Math.max(0, n - KNOWIFY_INCLUDED_USERS),
 };
 
-export const COMPETITORS: readonly Competitor[] = [WORKYARD, KNOWIFY] as const;
+/** Users covered by Knowify Advanced before the per-user charge starts. */
+export const KNOWIFY_INCLUDED_USERS = 10;
 
-/** Above this crew size Knowify's published range runs out. */
-export const KNOWIFY_PUBLISHED_MAX = 10;
+export const COMPETITORS: readonly Competitor[] = [KNOWIFY] as const;
 
 /**
  * The rest of the category will not tell you the price at all.
@@ -91,13 +69,16 @@ export const KNOWIFY_PUBLISHED_MAX = 10;
  * information rather than a cheap shot.
  */
 export const HIDDEN_PRICING: readonly { name: string; detail: string }[] = [
-  { name: "Procore", detail: "Custom quote, based on your annual construction volume" },
-  { name: "Buildertrend", detail: "No standard rates published — custom quote" },
+  { name: "Workyard", detail: "Custom quote, after a 30-minute call" },
+  { name: "Procore", detail: "Custom quote, based on volume" },
+  { name: "Buildertrend", detail: "Custom quote" },
   { name: "Sage Intacct Construction", detail: "Quote only" },
-  { name: "FOUNDATION", detail: "No published pricing — priced by module" },
-  { name: "HCSS HeavyJob", detail: "No published pricing — custom quote" },
-  { name: "CMiC", detail: "Enterprise quote only" },
+  { name: "FOUNDATION", detail: "No published pricing, custom quote" },
+  { name: "HCSS HeavyJob", detail: "No published pricing, custom quote" },
+  { name: "CMiC", detail: "Custom quote" },
 ] as const;
+
+export const HIDDEN_PRICING_VERIFIED_ON = "2026-12-22";
 
 export const HIDDEN_PRICING_SOURCE = "https://www.workyard.com/compare/job-costing-software";
 

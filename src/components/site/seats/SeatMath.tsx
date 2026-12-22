@@ -6,12 +6,12 @@ import {animate, motion, useMotionValue, useMotionValueEvent} from "motion/react
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import FlapText from "../ui/FlapText";
-import { WORKYARD, stroykaPlanFor } from "@/data/competitors";
+import { KNOWIFY, stroykaPlanFor } from "@/data/competitors";
 import { useReduced } from "../ui/useReduced";
 import { useCrew } from "../plans/CrewContext";
 
 const MAX = 40;
-const AXIS = 300; // $/mo, fixed so the bars visibly grow as you drag
+const AXIS = 1200; // $/mo (Knowify at 40 is $1,199), fixed so the bars visibly grow as you drag
 
 function Count({ value }: { value: number }) {
   const reduced = useReduced();
@@ -30,9 +30,9 @@ function Count({ value }: { value: number }) {
 }
 
 /**
- * Drag your crew size. A per-seat bill (Workyard's own published formula)
- * grows with every hire; Stroyka steps Free → Starter → Pro and then stops.
- * Where the per-seat app is cheaper, the widget says so instead of hiding it.
+ * Drag your crew size. Knowify's bill (its own published price for the
+ * cheapest plan with job costing) grows with every user past 10; Stroyka
+ * steps Free → Starter → Pro and then stops.
  */
 export default function SeatMath() {
   const t = useTranslations("site.seats");
@@ -40,7 +40,7 @@ export default function SeatMath() {
   const [crew, setCrew] = useState(12);
   // Pricing personalises for the crew size the visitor actually chose.
   const { setCrew: shareCrew } = useCrew();
-  const theirs = WORKYARD.costFor(crew);
+  const theirs = KNOWIFY.costFor(crew);
   const plan = stroykaPlanFor(crew);
   const ours = plan.monthly;
   const yearly = (theirs - ours) * 12;
@@ -116,16 +116,14 @@ export default function SeatMath() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-baseline justify-between gap-3 border-t border-site-paper/10 pt-6">
-            <span className="text-[15px] text-site-paper/75">{yearly > 0 ? t("keep") : t("even")}</span>
-            {yearly > 0 && (
-              <span className="font-flex text-[34px] font-semibold text-site-vis md:text-[40px]">
-                <Count value={yearly} />
-                <span className="ml-1.5 text-[14px] font-normal text-site-paper/70">{t("perYear")}</span>
-              </span>
-            )}
+            <span className="text-[15px] text-site-paper/75">{t("keep")}</span>
+            <span className="font-flex text-[34px] font-semibold text-site-vis md:text-[40px]">
+              <Count value={yearly} />
+              <span className="ml-1.5 text-[14px] font-normal text-site-paper/70">{t("perYear")}</span>
+            </span>
           </div>
           <p className="mt-4 font-mono text-[10px] leading-relaxed text-site-paper/65">
-            {t("source", { date: WORKYARD.verifiedOn })}
+            {t("source", { date: KNOWIFY.verifiedOn })}
           </p>
           {/* The long-form, sourced version of this argument (SEO page). */}
           <Link
