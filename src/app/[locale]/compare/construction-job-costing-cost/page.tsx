@@ -14,7 +14,7 @@ const languages = { en: EN_URL, es: EN_URL, ru: EN_URL, "x-default": EN_URL };
 
 const TITLE = "What job costing software costs for a 10-person crew (2026)";
 const DESCRIPTION =
-  "Most construction job costing software charges per user. A 10-person crew pays $110/mo on Workyard and $329/mo on Knowify. Stroyka is flat: $0, $29 or $149 whatever the crew size. Every figure sourced.";
+  "Most job costing software hides its price or charges per user. Knowify's plan with job costing is $329/mo for 10 users. Stroyka is flat: $29/mo for a crew of up to 15. Every figure sourced.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -56,7 +56,7 @@ function JsonLd() {
     headline: TITLE,
     description: DESCRIPTION,
     datePublished: "2026-09-23",
-    dateModified: "2026-09-23",
+    dateModified: "2026-12-22",
     inLanguage: "en-US",
     isAccessibleForFree: true,
     mainEntityOfPage: { "@type": "WebPage", "@id": EN_URL },

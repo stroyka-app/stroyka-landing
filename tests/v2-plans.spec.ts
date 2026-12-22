@@ -14,7 +14,7 @@ test.describe("home pricing", () => {
     const line = page.locator("[data-crew-line]");
     await expect(line).toContainText("15");
     await expect(line).toContainText("$29");
-    await expect(line).toContainText("140"); // Workyard: $50 + $6 × 15
+    await expect(line).toContainText("474"); // Knowify Advanced: $329 + $29 × 5
     await expect(page.locator('#pricing [data-plan="starter"]')).toHaveAttribute("data-fits", "1");
     for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowLeft"); // → 3: Free fits
     await expect(page.locator('#pricing [data-plan="free"]')).toHaveAttribute("data-fits", "1");

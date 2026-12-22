@@ -16,6 +16,7 @@ import {
   COMPETITORS,
   HIDDEN_PRICING,
   HIDDEN_PRICING_SOURCE,
+  HIDDEN_PRICING_VERIFIED_ON,
   STROYKA_PLANS,
 } from "@/data/competitors";
 
@@ -189,9 +190,9 @@ export default function CostContent() {
               transition={reduced ? { duration: 0 } : { duration: 0.5, delay: 0.45, ease: EASE }}
               className="max-w-md text-[17px] leading-relaxed text-site-paper/75 lg:col-start-1 lg:row-start-1"
             >
-              Most construction software charges per person. Hire a fourth
-              framer and the bill goes up — again. Here is the arithmetic, with
-              every figure taken from the vendor&rsquo;s own published page.
+              Most construction software hides its price or charges by the
+              user, so the bill grows with your crew. Here is the arithmetic,
+              with every figure taken from the vendor&rsquo;s own pricing page.
             </motion.p>
 
             <motion.div
@@ -210,8 +211,8 @@ export default function CostContent() {
               className="-mt-4 max-w-md font-mono text-[11.5px] leading-relaxed text-site-paper/70 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start lg:border-t lg:border-site-paper/10 lg:pt-5"
             >
               Drag to your crew size. Prices verified{" "}
-              <time dateTime="2026-09-23">23 September 2026</time> from each
-              vendor&rsquo;s published pricing — sources listed below.
+              <time dateTime="2026-12-22">22 December 2026</time> on
+              Knowify&rsquo;s own pricing page — source listed below.
             </motion.p>
           </div>
         </section>
@@ -327,7 +328,8 @@ export default function CostContent() {
               >
                 Workyard&rsquo;s own comparison of job costing software
               </a>
-              , 23 September 2026.
+              {", "}
+              <time dateTime={HIDDEN_PRICING_VERIFIED_ON}>22 December 2026</time>.
             </p>
           </Reveal>
 

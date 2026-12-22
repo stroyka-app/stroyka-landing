@@ -1011,16 +1011,15 @@
       "kicker": "The math",
       "headA": "Per-seat pricing",
       "headB": "punishes hiring.",
-      "body": "Drag to your crew size. A per-seat bill goes up with every person you hire. Ours has three prices, and then it stops.",
+      "body": "Drag to your crew size. Most apps charge by the user, so the bill grows with your crew. Ours has three prices, and then it stops.",
       "crew": "Crew size",
       "workers": "workers",
-      "them": "Per-seat app",
-      "themNote": "Workyard’s published rate: $50 + $6 per user",
+      "them": "Knowify Advanced",
+      "themNote": "Their cheapest plan with job costing: $329 for 10 users, then $29 each",
       "perMonth": "/mo",
       "keep": "Over a year, you keep",
-      "even": "At this size the per-seat app costs about the same or less. We’d rather say so.",
       "perYear": "/yr",
-      "source": "Per-seat figure is Workyard’s own published annual-billing rate, checked {date}. Monthly billing costs more.",
+      "source": "Knowify’s own published price with yearly billing, checked {date}. Paying monthly costs more. A user is anyone who logs in.",
       "caps": {
         "Free": "3 active jobs · 3 invoices a month",
         "Starter": "Unlimited jobs and invoices",
@@ -1030,7 +1029,7 @@
     },
     "plansCrew": {
       "line": "For your {crew}-person crew: {plan} at ${ours}/mo, flat.",
-      "them": "{name}'s per-seat rate would be ≈ ${theirs}/mo.",
+      "them": "{name}’s cheapest plan with job costing would be ${theirs}/mo.",
       "fits": "Fits your crew"
     },
     "strip": {

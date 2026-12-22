@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { WORKYARD, stroykaPlanFor } from "@/data/competitors";
+import { KNOWIFY, stroykaPlanFor } from "@/data/competitors";
 import { useReduced } from "@/components/site/ui/useReduced";
 
 /**
@@ -23,10 +23,8 @@ import { useReduced } from "@/components/site/ui/useReduced";
  * duplicate dynamic calculator… something more like a hook that's hard to
  * skip".)
  *
- * The crew sizes are NOT cherry-picked. 25 is in the rotation even though the
- * gap is narrowest there ($149 vs $200), because a comparison that only shows
- * its best case is an advertisement, and this whole line of work only has
- * value if it survives being checked.
+ * The crew sizes span the slider on the deep page rather than one flattering
+ * size; the figures are Knowify's own (cheapest plan with job costing).
  *
  * It pauses on hover and on keyboard focus, holds still for
  * prefers-reduced-motion, and never animates anything but opacity and
@@ -49,7 +47,7 @@ const CREWS = [5, 10, 15, 25] as const;
 const DWELL = 2600;
 
 /** Widest published figure in the rotation, for the relative bars. */
-const SCALE_MAX = Math.max(...CREWS.map((n) => WORKYARD.costFor(n)));
+const SCALE_MAX = Math.max(...CREWS.map((n) => KNOWIFY.costFor(n)));
 
 function Figure({
   value,
@@ -124,7 +122,7 @@ export default function CostTeaser() {
   const crew = CREWS[i];
   const plan = stroykaPlanFor(crew);
   const ours = plan.monthly;
-  const theirs = WORKYARD.costFor(crew);
+  const theirs = KNOWIFY.costFor(crew);
 
   return (
     <Link
@@ -134,7 +132,7 @@ export default function CostTeaser() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      aria-label={`A crew of ${crew} costs $${ours} a month on Stroyka and $${theirs} on Workyard. Price your own crew against the full comparison.`}
+      aria-label={`A crew of ${crew} costs $${ours} a month on Stroyka and $${theirs} on Knowify. Price your own crew against the full comparison.`}
       className="group relative mt-7 inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-4 overflow-hidden rounded-[22px] bg-site-slab py-4 pl-5 pr-4 text-site-paper no-underline ring-1 ring-inset ring-site-paper/[0.08] transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:ring-site-vis/40 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-vis"
     >
       {/* Dwell indicator — a hairline that fills over each step, so the
@@ -181,7 +179,7 @@ export default function CostTeaser() {
         </span>
         <span className="min-w-[6rem]">
           <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-site-paper/70">
-            Workyard
+            Knowify
           </span>
           <Figure value={theirs} tone="theirs" />
           <Rule value={theirs} tone="theirs" />

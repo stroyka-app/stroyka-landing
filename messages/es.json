@@ -1014,16 +1014,15 @@
       "kicker": "Las cuentas",
       "headA": "Cobrar por usuario",
       "headB": "castiga contratar.",
-      "body": "Arrastra hasta el tamaño de tu cuadrilla. Una factura por usuario sube con cada persona que contratas. La nuestra tiene tres precios y ahí se queda.",
+      "body": "Arrastra hasta el tamaño de tu cuadrilla. La mayoría de las apps cobran por usuario, así que la factura crece con tu cuadrilla. La nuestra tiene tres precios y ahí se queda.",
       "crew": "Tamaño de cuadrilla",
       "workers": "trabajadores",
-      "them": "App por usuario",
-      "themNote": "Tarifa publicada de Workyard: $50 + $6 por usuario",
+      "them": "Knowify Advanced",
+      "themNote": "Su plan más barato con costos por obra: $329 por 10 usuarios, luego $29 por cada uno",
       "perMonth": "/mes",
       "keep": "En un año te ahorras",
-      "even": "A este tamaño la app por usuario cuesta más o menos lo mismo, o menos. Preferimos decirlo.",
       "perYear": "/año",
-      "source": "La cifra por usuario es la tarifa anual publicada por Workyard, revisada el {date}. El pago mensual cuesta más.",
+      "source": "Precio publicado por Knowify con pago anual, revisado el {date}. El pago mensual cuesta más. Usuario es toda persona que inicia sesión.",
       "caps": {
         "Free": "3 obras activas · 3 facturas al mes",
         "Starter": "Obras y facturas ilimitadas",
@@ -1033,7 +1032,7 @@
     },
     "plansCrew": {
       "line": "Para tu cuadrilla de {crew}: {plan} a ${ours}/mes, fijo.",
-      "them": "Con la tarifa por usuario de {name} serían ≈ ${theirs}/mes.",
+      "them": "El plan más barato de {name} con costos por obra costaría ${theirs}/mes.",
       "fits": "Para tu cuadrilla"
     },
     "strip": {

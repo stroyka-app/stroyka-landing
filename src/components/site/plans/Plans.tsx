@@ -10,7 +10,7 @@ import Odometer from "../ui/Odometer";
 import Hanging from "./Hanging";
 import { useCrew } from "./CrewContext";
 import { PRICES } from "@/data/pricing";
-import { WORKYARD, stroykaPlanFor } from "@/data/competitors";
+import { KNOWIFY, stroykaPlanFor } from "@/data/competitors";
 import { useSignupHref } from "@/lib/hooks/useSignupHref";
 import { useCtaTracker } from "@/lib/hooks/useCtaTracker";
 import { useReduced } from "../ui/useReduced";
@@ -26,7 +26,7 @@ const FEATURE_COUNT = { free: 8, starter: 9, pro: 7 } as const;
  * beam, lowered in by the crane the first time you get here, swinging when
  * billing flips, the digits rolling like the ledger's odometer. If the
  * visitor dialled in their crew on SeatMath, the matching plan is tagged
- * and one line does the per-seat maths for them (same sourced formula).
+ * and one line prices Knowify for the same crew (same sourced formula).
  */
 export default function Plans() {
   const t = useTranslations("pricing");
@@ -126,7 +126,7 @@ export default function Plans() {
               <span className="font-medium text-site-paper">
                 {tc("line", { crew, plan: t(`${fitId}.name`), ours: fit.monthly })}
               </span>{" "}
-              {WORKYARD.costFor(crew) > fit.monthly && tc("them", { name: WORKYARD.name, theirs: WORKYARD.costFor(crew) })}
+              {tc("them", { name: KNOWIFY.name, theirs: KNOWIFY.costFor(crew) })}
             </motion.p>
           )}
         </AnimatePresence>
