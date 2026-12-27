@@ -22,7 +22,7 @@ export const deleteAccountEs: LegalDoc = {
         <>
           <p>La forma más rápida es desde la app de Stroyka en tu teléfono:</p>
           <ul>
-            <li><strong>Trabajadores:</strong> abre <strong>Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Eliminar mi cuenta</strong> y confirma.</li>
+            <li><strong>Trabajadores, y jefes que no son dueños de la empresa:</strong> abre <strong>Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Eliminar mi cuenta</strong> y confirma.</li>
             <li><strong>Dueños de empresa:</strong> abre <strong>Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Eliminar mi empresa</strong> y confirma. La cuenta del dueño no se puede eliminar por separado; al eliminar la empresa se elimina también.</li>
           </ul>
           <p>Se cierra tu sesión en cuanto termina la eliminación.</p>

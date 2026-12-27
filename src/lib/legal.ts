@@ -36,6 +36,21 @@ export const NOTICE_EFFECTIVE_EN = "27 December 2026";
 export const NOTICE_EFFECTIVE_ES = "27 de diciembre de 2026";
 export const NOTICE_EFFECTIVE_RU = "27 декабря 2026 г.";
 
+/**
+ * RELEASE DAY (app 1.1.0): the new free plan and the 14 days of Starter go
+ * live together with these Terms. FROM = the day the site and the app switch;
+ * EXISTING = 30 days later, when the limits reach companies that existed
+ * before (Terms 6.8; 15.2 promises them 30 days, so the notice email must go
+ * out on FROM). RU values end in "г." like the dates above. Fill in all six,
+ * and LAST_UPDATED below, before merging to main.
+ */
+export const FREE_PLAN_FROM_EN = "{RELEASE_DATE}";
+export const FREE_PLAN_FROM_ES = "{RELEASE_DATE}";
+export const FREE_PLAN_FROM_RU = "{RELEASE_DATE}";
+export const FREE_PLAN_EXISTING_EN = "{RELEASE_DATE_PLUS_30}";
+export const FREE_PLAN_EXISTING_ES = "{RELEASE_DATE_PLUS_30}";
+export const FREE_PLAN_EXISTING_RU = "{RELEASE_DATE_PLUS_30}";
+
 /** The publication date shown as "Last updated". Set it to the deploy date. */
 export const LAST_UPDATED_EN = "25 November 2026";
 export const LAST_UPDATED_ES = "25 de noviembre de 2026";

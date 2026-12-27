@@ -261,7 +261,7 @@
       },
       "4": {
         "q": "¿Puedo exportar mis datos?",
-        "a": "Sí. Cada proyecto, parte de horas y registro de costos se puede exportar como CSV en cualquier momento (Excel en Pro). Si cancelas, tienes 30 días para exportar todo.",
+        "a": "Sí. Cualquiera puede descargar una copia de sus datos desde Ajustes, en cualquier plan. Con Starter y Pro también puedes exportar obras, horas y costos como CSV (Excel en Pro). Si cancelas, pasas al plan gratis y tus registros se quedan.",
         "meta": "Datos"
       },
       "5": {
@@ -271,7 +271,7 @@
       },
       "6": {
         "q": "¿Hay prueba gratis?",
-        "a": "Sí — el plan gratis es gratis para siempre y ahora incluye control de costos, ganancia por obra y facturación, con un límite de 3 obras activas y 3 facturas al mes. Starter cuesta $29 al mes con obras y facturas ilimitadas. O agenda una demo de 20 minutos y te mostramos la app en vivo con tus propios datos de ejemplo.",
+        "a": "Sí. Cada empresa nueva recibe 14 días de Starter gratis y no pedimos tarjeta. Después puedes quedarte con Starter por $29 al mes o seguir en el plan gratis todo el tiempo que quieras: una obra activa, tú y un trabajador, una factura al mes y un cliente guardado. El control de costos y la ganancia por obra están incluidos. Cuando terminan los 14 días no se borra nada: las obras y personas de más quedan en pausa y vuelven con Starter.",
         "meta": "Precios"
       },
       "7": {
@@ -289,7 +289,7 @@
   "pricing": {
     "eyebrow": "Precios",
     "heading": "Mensualidad fija. Sin cobro por usuario.",
-    "subhead": "Por asiento = por trabajador. Nosotros no hacemos eso. El control de costos y las facturas son gratis: solo pagas cuando llevas más de tres obras a la vez.",
+    "subhead": "Por asiento significa por trabajador, y nosotros no hacemos eso. Cada empresa nueva recibe 14 días de Starter gratis, sin tarjeta. Después, sigue en el plan gratis con una obra a la vez o quédate con Starter por un precio fijo.",
     "monthly": "Mensual",
     "annual": "Anual",
     "annualSave": "−17%",
@@ -299,19 +299,19 @@
     "notSure": "¿No sabes qué plan te conviene? Agenda una demo de 20 minutos y te recomendamos el indicado para tu cuadrilla.",
     "free": {
       "name": "Gratis",
-      "description": "Todo lo necesario para costear bien una obra",
+      "description": "Una obra a la vez, bien costeada",
       "priceForever": "para siempre",
-      "limit": "3 obras activas · 3 facturas al mes",
+      "limit": "Tú y un trabajador",
       "cta": "Empieza gratis",
       "features": {
-        "0": "Costos y ganancia — lo que de verdad costó cada obra",
-        "1": "Factura a tus clientes por correo — 3 al mes",
-        "2": "Hasta 3 obras activas a la vez",
-        "3": "Reloj checador con GPS, geocercas, alertas de horas extra y bitácoras",
-        "4": "Materiales — escanea un recibo y se agrupa cada línea",
-        "5": "Contratos, tareas, mensajes y listas de compras",
-        "6": "Sincroniza sin internet — hasta 5 trabajadores",
-        "7": "Directorio de clientes — guarda hasta 3 clientes",
+        "0": "Costos y ganancia: lo que de verdad costó la obra",
+        "1": "Una obra activa a la vez",
+        "2": "Una factura al mes, por correo a tu cliente",
+        "3": "Un cliente guardado",
+        "4": "Reloj checador con GPS, geocercas, horas extra en el registro y bitácoras",
+        "5": "Materiales: escanea un recibo y se agrupa cada línea",
+        "6": "Contratos, tareas, mensajes y listas de compras",
+        "7": "Funciona sin señal y sincroniza después",
         "8": "Obras y facturas ilimitadas (Starter+)",
         "9": "Reportes PDF y CSV (Starter+)",
         "10": "Exportar a Excel y archivos adjuntos (Pro)"
@@ -320,13 +320,13 @@
     "starter": {
       "name": "Starter",
       "description": "Para contratistas con varias obras a la vez",
-      "limit": "Hasta 15 trabajadores",
-      "cta": "Obtener Starter",
+      "limit": "Tú y hasta 15 trabajadores",
+      "cta": "Pruébalo 14 días gratis",
       "features": {
         "0": "Todo lo del plan gratis",
         "1": "Obras activas ilimitadas",
         "2": "Facturas ilimitadas",
-        "3": "Hasta 15 trabajadores",
+        "3": "Tú y hasta 15 trabajadores",
         "4": "Tarifa por hora por trabajador",
         "5": "Reportes PDF de cada obra",
         "6": "Estados en PDF para tus clientes",
@@ -334,7 +334,9 @@
         "8": "Directorio de clientes ilimitado — guarda un cliente y úsalo en cada factura",
         "9": "Fotos y archivos adjuntos (Pro)",
         "10": "Importa tus clientes desde un CSV (Pro)"
-      }
+      },
+      "badge": "14 días gratis",
+      "buy": "O cómpralo ahora"
     },
     "pro": {
       "name": "Pro",
@@ -392,11 +394,11 @@
   },
   "guarantee": {
     "heading": "La letra pequeña, en español claro.",
-    "subhead": "Sin reloj de prueba. Sin tarjeta de crédito para probarlo. Sin ataduras si decides que no es para ti.",
+    "subhead": "14 días de Starter sin tarjeta. Después, un plan gratis. Sin ataduras si decides que no es para ti.",
     "promises": {
       "0": {
-        "title": "Gratis para siempre en cuadrillas de hasta 5",
-        "body": "Descarga la app y úsala con hasta 5 trabajadores todo el tiempo que quieras. Sin cronómetro de prueba, sin tarjeta de crédito, sin modales molestos de actualización."
+        "title": "14 días de Starter, sin tarjeta",
+        "body": "Cada empresa nueva empieza con Starter. Cuando terminan los 14 días no se cobra nada ni se borra nada. Tú eliges: quedarte con Starter o seguir gratis con una obra, tú y un trabajador, todo el tiempo que quieras."
       },
       "1": {
         "title": "Importación de datos gratis",
@@ -404,7 +406,7 @@
       },
       "2": {
         "title": "Cancela cuando quieras",
-        "body": "Los planes de pago son mes a mes, sin contratos. Exporta cada registro como CSV o PDF antes de irte. 30 días de gracia para tus datos."
+        "body": "Paga por mes o por año, sin contrato. Si cancelas, conservas el plan hasta el final del periodo que pagaste. Después pasas al plan gratis y tus registros se quedan."
       }
     }
   },
@@ -412,10 +414,10 @@
     "run": "Dirige",
     "cleaner": "una obra",
     "jobsite": "más limpia.",
-    "subhead": "Hasta cinco trabajadores en el plan gratis, o agenda una demo de veinte minutos y te mostramos Stroyka en vivo. Sin tarjeta de crédito en ningún caso.",
+    "subhead": "Cada empresa nueva recibe 14 días de Starter gratis. O agenda una demo de veinte minutos y te mostramos Stroyka en vivo. Sin tarjeta de crédito en ningún caso.",
     "startFree": "Empieza gratis",
     "bookDemo": "Agenda una demo →",
-    "freeUpTo5": "$0 para hasta 5 trabajadores",
+    "freeUpTo5": "14 días de Starter gratis",
     "jobCostingFree": "Control de costos y facturación incluidos",
     "cancelAnytime": "Cancela cuando quieras"
   },
@@ -614,13 +616,13 @@
     "selectedPlan": "Plan seleccionado",
     "starter": {
       "name": "Starter",
-      "description": "Para cuadrillas en crecimiento, hasta 15",
-      "workerLimit": "Hasta 15 trabajadores",
+      "description": "Para cuadrillas con varias obras",
+      "workerLimit": "Tú y hasta 15 trabajadores",
       "features": {
         "0": "Todo lo del plan gratis",
         "1": "Obras activas ilimitadas",
         "2": "Facturas ilimitadas",
-        "3": "Hasta 15 trabajadores",
+        "3": "Tú y hasta 15 trabajadores",
         "4": "Tarifa por hora por trabajador",
         "5": "Reportes PDF, exportar a CSV y soporte por correo",
         "6": "Directorio de clientes ilimitado — guarda un cliente y úsalo en cada factura"
@@ -678,7 +680,9 @@
     "planUnchanged": "Tu plan no ha cambiado.",
     "subscribeAnytime": "Puedes suscribirte cuando quieras desde la página de precios.",
     "backToPricing": "← Volver a precios",
-    "signInInApp": "Inicia sesión en la app →"
+    "signInInApp": "Inicia sesión en la app →",
+    "freeFirst": "¿Nuevo en Stroyka? Tus primeros 14 días de Starter son gratis en la app, sin tarjeta. Si compras aquí, pagas hoy.",
+    "freeFirstLink": "Empieza gratis en la app"
   },
   "account": {
     "title": "Cuenta",
@@ -1024,7 +1028,7 @@
       "perYear": "/año",
       "source": "Precio publicado por Knowify con pago anual, revisado el {date}. El pago mensual cuesta más. Usuario es toda persona que inicia sesión.",
       "caps": {
-        "Free": "3 obras activas · 3 facturas al mes",
+        "Free": "Una obra activa · una factura al mes",
         "Starter": "Obras y facturas ilimitadas",
         "Pro": "Trabajadores ilimitados"
       },

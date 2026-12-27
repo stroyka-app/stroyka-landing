@@ -27,12 +27,12 @@ export const PRICING_TIERS: readonly PricingTier[] = [
   {
     name: "Free",
     monthlyPrice: 0,
-    description: "Job costing, P&L and invoicing included, forever. Capped at 3 active jobs and 3 invoices a month. Client book for up to 3 clients. Time tracking, daily logs, tasks, shopping lists, contracts, receipt scanning, offline-first sync.",
+    description: "For as long as you want: one active job, you and one worker, one invoice a month and one saved client. Job costing, P&L, time tracking, daily logs, tasks, shopping lists, contracts and receipt scanning, with or without signal.",
   },
   {
     name: "Starter",
     monthlyPrice: PRICES.starter.monthly,
-    description: "Unlimited active jobs, invoices and clients, up to 15 workers. Adds per-worker rates, overtime alerts, PDF reports and CSV export.",
+    description: "Free for a new company’s first 14 days, no card. Unlimited active jobs, invoices and clients, you and up to 15 workers. Adds per-worker rates, PDF reports and CSV export.",
   },
   {
     name: "Pro",

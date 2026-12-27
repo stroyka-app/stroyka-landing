@@ -22,7 +22,7 @@ export const deleteAccountEn: LegalDoc = {
         <>
           <p>The fastest way is in the Stroyka app on your phone:</p>
           <ul>
-            <li><strong>Workers:</strong> open <strong>Profile &rarr; Settings &rarr; Privacy and data &rarr; Delete my account</strong>, then confirm.</li>
+            <li><strong>Workers, and managers who don&rsquo;t own the company:</strong> open <strong>Profile &rarr; Settings &rarr; Privacy and data &rarr; Delete my account</strong>, then confirm.</li>
             <li><strong>Company owners:</strong> open <strong>Profile &rarr; Settings &rarr; Privacy and data &rarr; Delete my company</strong>, then confirm. An owner&rsquo;s account can&rsquo;t be deleted on its own &mdash; deleting the company deletes it too.</li>
           </ul>
           <p>You are signed out as soon as the deletion is done.</p>

@@ -260,7 +260,7 @@
       },
       "4": {
         "q": "Can I export my data?",
-        "a": "Yes. Every project, timesheet, and cost record can be exported as CSV at any time (Excel on Pro). If you ever cancel, you have 30 days to export everything.",
+        "a": "Yes. Anyone can download a copy of their data from Settings, on any plan. On Starter and Pro you can also export jobs, hours and costs as CSV (Excel on Pro). If you cancel, you move to the free plan and your records stay.",
         "meta": "Data"
       },
       "5": {
@@ -270,7 +270,7 @@
       },
       "6": {
         "q": "Is there a free trial?",
-        "a": "Yes — the free plan is free forever, and it now includes job costing, P&L and invoicing, capped at 3 active jobs and 3 invoices a month. Starter is $29/month for unlimited jobs and invoices. Or book a 20-minute demo and we’ll walk you through the app live with your own sample data.",
+        "a": "Yes. Every new company gets 14 days of Starter, free, and we don’t ask for a card. After that, keep Starter for $29 a month, or stay on the free plan for as long as you want: one active job, you and one worker, one invoice a month and one saved client. Job costing and P&L are included. Nothing is deleted when the 14 days end: extra jobs and people are paused, and they come back with Starter.",
         "meta": "Pricing"
       },
       "7": {
@@ -288,7 +288,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "heading": "Flat monthly. No per-seat games.",
-    "subhead": "Per-seat = per-worker. We don’t do that. Job costing and invoicing are free — you only pay once you’re running more than three jobs at a time.",
+    "subhead": "Per-seat means per-worker, and we don’t do that. Every new company gets 14 days of Starter, free, with no card. After that, stay on Free with one job at a time, or keep Starter for one flat price.",
     "monthly": "Monthly",
     "annual": "Annual",
     "annualSave": "−17%",
@@ -298,19 +298,19 @@
     "notSure": "Not sure which plan fits? Book a 20-minute demo and we’ll recommend the right one for your crew size.",
     "free": {
       "name": "Free",
-      "description": "Everything you need to price one job right",
+      "description": "One job at a time, priced right",
       "priceForever": "forever",
-      "limit": "3 active jobs · 3 invoices a month",
+      "limit": "You and one worker",
       "cta": "Start free",
       "features": {
-        "0": "Job costing & P&L — what every job really cost",
-        "1": "Invoice clients by email — 3 per month",
-        "2": "Up to 3 active jobs at a time",
-        "3": "GPS time clock, geofences, overtime alerts & daily logs",
-        "4": "Materials — scan a receipt once, every line grouped",
-        "5": "Contracts, tasks, messaging & shopping lists",
-        "6": "Offline-first sync — up to 5 workers",
-        "7": "Client book — save up to 3 clients",
+        "0": "Job costing & P&L: what the job really cost",
+        "1": "One active job at a time",
+        "2": "One invoice a month, emailed to your client",
+        "3": "One saved client",
+        "4": "GPS time clock, geofences, overtime on the timesheet & daily logs",
+        "5": "Materials: scan a receipt once, every line grouped",
+        "6": "Contracts, tasks, messaging & shopping lists",
+        "7": "Works without signal and syncs later",
         "8": "Unlimited jobs & invoices (Starter+)",
         "9": "PDF & CSV reports (Starter+)",
         "10": "Excel export & file attachments (Pro)"
@@ -319,13 +319,13 @@
     "starter": {
       "name": "Starter",
       "description": "For contractors running several jobs at once",
-      "limit": "Up to 15 workers",
-      "cta": "Get Starter",
+      "limit": "You and up to 15 workers",
+      "cta": "Try it 14 days free",
       "features": {
         "0": "Everything in Free",
         "1": "Unlimited active jobs",
         "2": "Unlimited invoices",
-        "3": "Up to 15 workers",
+        "3": "You and up to 15 workers",
         "4": "Per-worker hourly rates",
         "5": "PDF reports for every job",
         "6": "PDF statements for your clients",
@@ -333,7 +333,9 @@
         "8": "Unlimited client book — save a client once, reuse them on every invoice",
         "9": "File & photo attachments (Pro)",
         "10": "Import clients from CSV (Pro)"
-      }
+      },
+      "badge": "14 days free",
+      "buy": "Or buy it now"
     },
     "pro": {
       "name": "Pro",
@@ -391,11 +393,11 @@
   },
   "guarantee": {
     "heading": "The fine print, in plain English.",
-    "subhead": "No trial clock. No credit card to try it. No lock-in if you decide it’s not for you.",
+    "subhead": "14 days of Starter with no card. A free plan after that. No lock-in if you decide it’s not for you.",
     "promises": {
       "0": {
-        "title": "Free forever for crews up to 5",
-        "body": "Download the app and use it with up to 5 workers as long as you want. No trial timer, no credit card, no nagging upgrade modals."
+        "title": "14 days of Starter, no card",
+        "body": "Every new company starts on Starter. When the 14 days end nothing is charged and nothing is deleted. You choose: keep Starter, or stay on Free with one job, you and one worker, for as long as you want."
       },
       "1": {
         "title": "Free data import",
@@ -403,7 +405,7 @@
       },
       "2": {
         "title": "Cancel anytime",
-        "body": "Paid plans are month-to-month, no contracts. Export every record as CSV or PDF before you go. 30-day grace window on your data."
+        "body": "Pay by the month or by the year, no contract. If you cancel, you keep the plan until the end of the period you paid for. Then you move to Free and your records stay."
       }
     }
   },
@@ -411,10 +413,10 @@
     "run": "Run a",
     "cleaner": "cleaner",
     "jobsite": "jobsite.",
-    "subhead": "Up to five workers on the free plan, or book a twenty-minute demo and we’ll walk you through Stroyka live. No credit card either way.",
+    "subhead": "Every new company gets 14 days of Starter, free. Or book a twenty-minute demo and we’ll walk you through Stroyka live. No credit card either way.",
     "startFree": "Start free",
     "bookDemo": "Book a demo →",
-    "freeUpTo5": "$0 for up to 5 workers",
+    "freeUpTo5": "14 days of Starter free",
     "jobCostingFree": "Job costing & invoicing included",
     "cancelAnytime": "Cancel anytime"
   },
@@ -612,13 +614,13 @@
     "selectedPlan": "Selected plan",
     "starter": {
       "name": "Starter",
-      "description": "For growing crews up to 15",
-      "workerLimit": "Up to 15 workers",
+      "description": "For crews running several jobs",
+      "workerLimit": "You and up to 15 workers",
       "features": {
         "0": "Everything in Free",
         "1": "Unlimited active jobs",
         "2": "Unlimited invoices",
-        "3": "Up to 15 workers",
+        "3": "You and up to 15 workers",
         "4": "Per-worker hourly rates",
         "5": "PDF reports, CSV export & email support",
         "6": "Unlimited client book — save a client once, reuse them on every invoice"
@@ -676,7 +678,9 @@
     "planUnchanged": "Your plan hasn’t changed.",
     "subscribeAnytime": "You can subscribe anytime from the pricing page.",
     "backToPricing": "← Back to pricing",
-    "signInInApp": "Sign in from the app →"
+    "signInInApp": "Sign in from the app →",
+    "freeFirst": "New to Stroyka? Your first 14 days of Starter are free in the app, no card. Buy here and you pay today.",
+    "freeFirstLink": "Start free in the app"
   },
   "account": {
     "title": "Account",
@@ -1021,7 +1025,7 @@
       "perYear": "/yr",
       "source": "Knowify’s own published price with yearly billing, checked {date}. Paying monthly costs more. A user is anyone who logs in.",
       "caps": {
-        "Free": "3 active jobs · 3 invoices a month",
+        "Free": "One active job · one invoice a month",
         "Starter": "Unlimited jobs and invoices",
         "Pro": "Unlimited workers"
       },

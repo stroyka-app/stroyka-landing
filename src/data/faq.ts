@@ -28,7 +28,7 @@ export const QUESTIONS: readonly FaqItem[] = [
   },
   {
     q: "Can I export my data?",
-    a: "Yes. Every project, timesheet, and cost record can be exported as CSV at any time (Excel on Pro). If you ever cancel, you have 30 days to export everything.",
+    a: "Yes. Anyone can download a copy of their data from Settings, on any plan. On Starter and Pro you can also export jobs, hours and costs as CSV (Excel on Pro). If you cancel, you move to the free plan and your records stay.",
     meta: "Data",
   },
   {
@@ -38,7 +38,7 @@ export const QUESTIONS: readonly FaqItem[] = [
   },
   {
     q: "Is there a free trial?",
-    a: "Yes — the free plan is free forever, and it now includes job costing, P&L and invoicing, capped at 3 active jobs and 3 invoices a month. Starter is $29/month for unlimited jobs and invoices. Or book a 20-minute demo and we'll walk you through the app live with your own sample data.",
+    a: "Yes. Every new company gets 14 days of Starter, free, and we don’t ask for a card. After that, keep Starter for $29 a month, or stay on the free plan for as long as you want: one active job, you and one worker, one invoice a month and one saved client. Job costing and P&L are included. Nothing is deleted when the 14 days end: extra jobs and people are paused, and they come back with Starter.",
     meta: "Pricing",
   },
   {

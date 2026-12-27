@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, LayoutGroup, animate, motion, useMotionValue } from "motion/react";
 import { Check } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import FlapText from "../ui/FlapText";
 import VisButton from "../ui/VisButton";
 import Odometer from "../ui/Odometer";
@@ -49,20 +50,25 @@ export default function Plans() {
       price: 0,
       note: t("free.priceForever"),
       href: signupHref,
+      buyHref: null,
       onClick: () => track("cta_start_free", { plan: "free" }),
     },
     {
       id: "starter" as const,
       price: price("starter"),
       note: billing === "annual" ? t("billedAnnually", { total: `$${PRICES.starter.annual.toLocaleString()}` }) : t("perMonth"),
-      href: `/get-started?plan=starter&billing=${billing}`,
-      onClick: () => track("plan_selected", { plan: "starter", billing }),
+      // Starter's first 14 days are free in the app, so its button goes there.
+      // Paying today stays one step away, in the quiet link below it.
+      href: signupHref,
+      onClick: () => track("cta_start_free", { plan: "starter" }),
+      buyHref: `/get-started?plan=starter&billing=${billing}`,
     },
     {
       id: "pro" as const,
       price: price("pro"),
       note: billing === "annual" ? t("billedAnnually", { total: `$${PRICES.pro.annual.toLocaleString()}` }) : t("perMonth"),
       href: `/get-started?plan=pro&billing=${billing}`,
+      buyHref: null,
       onClick: () => track("plan_selected", { plan: "pro", billing }),
     },
   ];
@@ -170,7 +176,7 @@ export default function Plans() {
                         </AnimatePresence>
                         {hot && (
                           <span className="rounded-full bg-site-on-vis px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-site-vis">
-                            {t("mostPopular")}
+                            {t("starter.badge")}
                           </span>
                         )}
                       </div>
@@ -194,10 +200,19 @@ export default function Plans() {
                       ))}
                     </ul>
 
-                    <div className="mt-auto pt-9">
+                    <div className="mt-auto flex flex-col items-start pt-9">
                       <VisButton href={p.href} onClick={p.onClick} variant={hot ? "dark" : "solid"}>
                         {t(`${p.id}.cta`)}
                       </VisButton>
+                      {p.buyHref && (
+                        <Link
+                          href={p.buyHref}
+                          onClick={() => track("plan_selected", { plan: "starter", billing })}
+                          className="mt-4 inline-block py-1 text-[14px] font-medium text-site-on-vis/85 underline underline-offset-4 hover:text-site-on-vis"
+                        >
+                          {t("starter.buy")}
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </Hanging>

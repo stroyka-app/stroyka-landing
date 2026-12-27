@@ -97,10 +97,16 @@ export type StroykaPlan = {
 };
 
 export const STROYKA_PLANS: readonly StroykaPlan[] = [
-  { name: "Free", monthly: 0, maxWorkers: 5, caps: "3 active jobs · 3 invoices a month" },
+  { name: "Free", monthly: 0, maxWorkers: 1, caps: "One active job · one invoice a month" },
   { name: "Starter", monthly: 29, maxWorkers: 15, caps: "Unlimited jobs and invoices" },
   { name: "Pro", monthly: 149, maxWorkers: Infinity, caps: "Unlimited workers" },
 ] as const;
+
+/** How many people a plan covers, in words. */
+export function crewWords(p: StroykaPlan): string {
+  if (p.maxWorkers === Infinity) return "Unlimited workers";
+  return p.maxWorkers === 1 ? "You and one worker" : `You and up to ${p.maxWorkers} workers`;
+}
 
 /** The cheapest Stroyka plan that actually covers a crew of `n`. */
 export function stroykaPlanFor(n: number): StroykaPlan {
