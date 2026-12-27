@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { LegalDoc } from "../../privacy/content/types";
 import {
-  LAST_UPDATED_RU,
+  DPA_LAST_UPDATED_RU,
   NOTICE_EFFECTIVE_RU,
   POSTAL_ADDRESS,
   REPRESENTATIVES_INTERIM,
@@ -24,7 +24,7 @@ const UK_ADDENDUM = (
 export const dpaRu: LegalDoc = {
   title: "Соглашение об обработке данных",
   subtitle: "Как мы обращаемся с персональными данными, которые ваша компания вносит в Stroyka. Оно является частью наших Условий использования; подписывать ничего не нужно.",
-  effectiveDate: `Обновлено ${LAST_UPDATED_RU} · П. 4.3 меняется ${DATE}`,
+  effectiveDate: `Обновлено ${DPA_LAST_UPDATED_RU} · П. 4.3 меняется ${DATE}`,
   sections: [
     {
       id: "scope",

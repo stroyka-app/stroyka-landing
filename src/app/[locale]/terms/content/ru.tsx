@@ -13,7 +13,7 @@ const EULA = (
 export const termsRu: LegalDoc = {
   title: "Условия использования",
   subtitle: "Пожалуйста, внимательно прочитайте эти Условия использования, прежде чем пользоваться платформой Stroyka.",
-  effectiveDate: `Действуют с апреля 2026 · Обновлены ${LAST_UPDATED_RU} · Изменения с датой вступают в силу ${DATE}`,
+  effectiveDate: `Действуют с апреля 2026 · Обновлены ${LAST_UPDATED_RU} · П. 6.8 действует для существующих компаний с ${FREE_PLAN_EXISTING_RU}`,
   sections: [
     {
       id: "definitions",

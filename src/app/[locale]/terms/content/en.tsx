@@ -13,7 +13,7 @@ const EULA = (
 export const termsEn: LegalDoc = {
   title: "Terms of Service",
   subtitle: "Please read these Terms of Service carefully before using the Stroyka platform.",
-  effectiveDate: `Effective Date: April 2026 · Last Updated: ${LAST_UPDATED_EN} · Dated changes take effect ${DATE}`,
+  effectiveDate: `Effective Date: April 2026 · Last Updated: ${LAST_UPDATED_EN} · Section 6.8 applies to existing companies from ${FREE_PLAN_EXISTING_EN}`,
   sections: [
     {
       id: "definitions",

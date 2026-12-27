@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { LegalDoc } from "../../privacy/content/types";
-import { LAST_UPDATED_ES } from "@/lib/legal";
+import { DPA_LAST_UPDATED_ES } from "@/lib/legal";
 
 const SUPPORT = <a href="mailto:support@getstroyka.com">support@getstroyka.com</a>;
 
 export const subprocessorsEs: LegalDoc = {
   title: "Subencargados",
   subtitle: "Las empresas que tratan datos para Stroyka: qué hace cada una, qué recibe y dónde está.",
-  effectiveDate: `Última actualización: ${LAST_UPDATED_ES}`,
+  effectiveDate: `Última actualización: ${DPA_LAST_UPDATED_ES}`,
   sections: [
     {
       id: "customer-data",

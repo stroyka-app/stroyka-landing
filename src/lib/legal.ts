@@ -44,17 +44,25 @@ export const NOTICE_EFFECTIVE_RU = "27 декабря 2026 г.";
  * out on FROM). RU values end in "г." like the dates above. Fill in all six,
  * and LAST_UPDATED below, before merging to main.
  */
-export const FREE_PLAN_FROM_EN = "{RELEASE_DATE}";
-export const FREE_PLAN_FROM_ES = "{RELEASE_DATE}";
-export const FREE_PLAN_FROM_RU = "{RELEASE_DATE}";
-export const FREE_PLAN_EXISTING_EN = "{RELEASE_DATE_PLUS_30}";
-export const FREE_PLAN_EXISTING_ES = "{RELEASE_DATE_PLUS_30}";
-export const FREE_PLAN_EXISTING_RU = "{RELEASE_DATE_PLUS_30}";
+export const FREE_PLAN_FROM_EN = "28 December 2026";
+export const FREE_PLAN_FROM_ES = "28 de diciembre de 2026";
+export const FREE_PLAN_FROM_RU = "28 декабря 2026 г.";
+export const FREE_PLAN_EXISTING_EN = "27 January 2027";
+export const FREE_PLAN_EXISTING_ES = "27 de enero de 2027";
+export const FREE_PLAN_EXISTING_RU = "27 января 2027 г.";
 
-/** The publication date shown as "Last updated". Set it to the deploy date. */
-export const LAST_UPDATED_EN = "25 November 2026";
-export const LAST_UPDATED_ES = "25 de noviembre de 2026";
-export const LAST_UPDATED_RU = "25 ноября 2026 г.";
+/**
+ * "Last updated" of the DPA and the sub-processor list. Separate from
+ * LAST_UPDATED: a page keeps its date until its own text changes.
+ */
+export const DPA_LAST_UPDATED_EN = "25 November 2026";
+export const DPA_LAST_UPDATED_ES = "25 de noviembre de 2026";
+export const DPA_LAST_UPDATED_RU = "25 ноября 2026 г.";
+
+/** "Last updated" of the Terms, Privacy Policy and delete-account page. Set it to the deploy date. */
+export const LAST_UPDATED_EN = "28 December 2026";
+export const LAST_UPDATED_ES = "28 de diciembre de 2026";
+export const LAST_UPDATED_RU = "28 декабря 2026 г.";
 
 /**
  * How long PostHog keeps analytics events and Sentry keeps crash reports.

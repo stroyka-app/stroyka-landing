@@ -324,7 +324,7 @@ export const privacyEn: LegalDoc = {
         <>
           <p>15.1. We may update this policy. For material changes we will notify you by email or in the app at least 30 days before they take effect. If you keep using Stroyka after that date, the updated policy applies.</p>
           <p>15.2. <strong>From {DATE}</strong>, 15.1 is replaced by this rule: changes that reduce your rights or expand how we use your information still take effect at least 30 days after we notify you by email or in the app. Changes that the law requires, that fix a security problem, or that do not reduce your rights can take effect when we publish them; we still tell you about material ones. If you do not agree to a change, you can delete your account before it takes effect.</p>
-          <p>15.3. <strong>This version.</strong> Published {LAST_UPDATED_EN}. It takes effect when published, except two changes that take effect on {DATE}: what deleting a worker account keeps (9.3 and 9.6) and the change-notice rule in 15.2. It adds: a table of legal bases and retention (4), how usage analytics now ask first (2.2), the notice before receipts are read by AI (3), our address and how to reach us from the EU and the UK (1, 11, 16), international transfers (6), who at Stroyka sees company data (7), breach notice (8.6), response times and complaint routes by country (10, 11), and the website cookie banner (12).</p>
+          <p>15.3. <strong>This version.</strong> Published {LAST_UPDATED_EN}. It takes effect when published. It says that a manager who is not the company owner can delete only their own account in the app (9.4).</p>
         </>
       ),
     },
