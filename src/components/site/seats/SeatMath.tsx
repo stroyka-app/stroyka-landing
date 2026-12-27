@@ -83,7 +83,7 @@ export default function SeatMath() {
           />
           {/* Ticks at their true positions: where the plan steps happen. */}
           <div className="relative mt-2 h-4 font-mono text-[10px] text-site-paper/65">
-            {[1, 5, 15, MAX].map((n) => (
+            {[1, 15, MAX].map((n) => (
               <span
                 key={n}
                 className="absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full"

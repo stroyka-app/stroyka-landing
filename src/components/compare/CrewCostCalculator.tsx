@@ -33,7 +33,7 @@ import {
 const AXIS_MAX = 800;
 
 /** Slider ticks at their true positions: Stroyka's plan steps, and ten. */
-const TICKS = [1, 5, 10, 15, MAX_CREW] as const;
+const TICKS = [1, 10, 15, MAX_CREW] as const;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 

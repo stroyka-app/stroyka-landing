@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LegalDoc } from "../../privacy/content/types";
-import { LAST_UPDATED_ES, NOTICE_EFFECTIVE_ES, POSTAL_ADDRESS, VENUE_COUNTY } from "@/lib/legal";
+import { FREE_PLAN_EXISTING_ES, FREE_PLAN_FROM_ES, LAST_UPDATED_ES, NOTICE_EFFECTIVE_ES, POSTAL_ADDRESS, VENUE_COUNTY } from "@/lib/legal";
 
 const SUPPORT = <a href="mailto:support@getstroyka.com">support@getstroyka.com</a>;
 const DATE = NOTICE_EFFECTIVE_ES;
@@ -13,7 +13,7 @@ const EULA = (
 export const termsEs: LegalDoc = {
   title: "Términos de Servicio",
   subtitle: "Lee con atención estos Términos de Servicio antes de usar la plataforma Stroyka.",
-  effectiveDate: `Vigentes desde: abril de 2026 · Última actualización: ${LAST_UPDATED_ES} · Los cambios con fecha entran en vigor el ${DATE}`,
+  effectiveDate: `Vigentes desde: abril de 2026 · Última actualización: ${LAST_UPDATED_ES} · El punto 6.8 se aplica a las empresas existentes desde el ${FREE_PLAN_EXISTING_ES}`,
   sections: [
     {
       id: "definitions",
@@ -64,7 +64,7 @@ export const termsEs: LegalDoc = {
         <>
           <p>4.1. <strong>Tus datos son tuyos.</strong> Todo el Contenido que tú o tus trabajadores suben, ingresan o generan en el Servicio sigue siendo de tu propiedad. Stroyka no reclama ningún derecho de propiedad sobre tu Contenido.</p>
           <p>4.2. Nos otorgas una licencia limitada y no exclusiva para guardar, procesar, transmitir y mostrar tu Contenido con el único fin de prestarte el Servicio.</p>
-          <p>4.3. Puedes descargar una copia de tus datos en cualquier momento (Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Descargar mis datos), y los Jefes pueden exportar informes, por ejemplo a PDF, CSV o Excel.</p>
+          <p>4.3. Puedes descargar una copia de tus datos en cualquier momento (Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Descargar mis datos), y en los planes de pago los Jefes también pueden exportar informes, por ejemplo a PDF, CSV o Excel.</p>
           <p>4.4. <strong>Información personal de otras personas.</strong> Cuando ingresas información personal de tus trabajadores o clientes (por ejemplo nombres, datos de contacto, tarifas, horas o ubicaciones), eres responsable de tener derecho a recopilarla y usarla, y de informar a esas personas cuando sea obligatorio. Tratamos esa información en tu nombre para prestar el Servicio, como se describe en nuestra <Link href="/es/privacy">Política de Privacidad</Link> y en el Anexo de Tratamiento de Datos.</p>
           <p>4.5. Cancelar un plan de pago no elimina tus datos (ver la sección 7). La eliminación de una cuenta o de una Cuenta de Empresa se trata en los puntos 7.6 a 7.11.</p>
           <p>4.6. <strong>Tus registros y tus obligaciones legales.</strong> Tú decides qué registros guardar y por cuánto tiempo. Muchas leyes obligan a los empleadores a conservar registros de nómina, horas, gastos y kilometraje durante varios años (por ejemplo, en EE. UU., la Ley de Normas Laborales Justas (FLSA) y las reglas del IRS). El Servicio te ayuda a llevar esos registros, pero eres responsable de cumplir tus propias obligaciones de conservación, laborales, fiscales y de aviso a los trabajadores, incluido cualquier aviso o consentimiento necesario antes de usar el reloj con GPS (por ejemplo en Connecticut, Nueva York o Delaware, o según las leyes de protección de datos o laborales de tu país).</p>
@@ -89,12 +89,14 @@ export const termsEs: LegalDoc = {
       title: "6. Suscripción y facturación",
       content: (
         <>
-          <p>6.1. Stroyka ofrece un plan gratis sin límite de tiempo para cuadrillas de hasta 5 trabajadores. No se necesita tarjeta para usar el plan gratis. Los planes de pago (Starter y Pro) desbloquean funciones adicionales y límites de trabajadores más altos.</p>
+          <p>6.1. <strong>Plan gratis.</strong> Stroyka ofrece un plan gratis sin límite de tiempo. No se necesita tarjeta. Cubre una obra activa a la vez, al dueño de la empresa y a otra persona, una factura por mes calendario (UTC) y un cliente guardado. Si una Cuenta de Empresa en el plan gratis tiene más obras o personas, las de más quedan en pausa: sus registros se conservan y se pueden ver, pero no se les puede añadir trabajo nuevo hasta que vuelvan a estar activas. Los planes de pago (Starter y Pro) amplían o eliminan estos límites y desbloquean funciones adicionales.</p>
           <p>6.2. Las suscripciones de pago son opcionales. Si no te suscribes a un plan de pago, puedes seguir usando el plan gratis el tiempo que quieras.</p>
           <p>6.3. Las suscripciones se cobran por adelantado, mensual o anualmente según el ciclo que elijas. El precio y la moneda se muestran antes de comprar.</p>
           <p>6.4. <strong>Compras en las apps.</strong> Las compras en la app de iPhone las vende y cobra Apple a través del App Store, y las compras en la app de Android las vende y cobra Google a través de Google Play. Ambas se renuevan automáticamente hasta que las canceles. Los términos de Apple o de Google rigen el pago, la renovación, la cancelación y los reembolsos de esas compras.</p>
           <p>6.5. <strong>Las compras en nuestro sitio web</strong> se cobran a través de Stripe, nuestro procesador de pagos, y se renuevan automáticamente al final de cada periodo hasta que las canceles. Tus datos de pago van directamente a Stripe y nunca se guardan en nuestros servidores.</p>
           <p>6.6. Nos reservamos el derecho de cambiar los precios con 30 días de aviso por escrito. Los cambios no se aplican a tu ciclo de facturación actual. Los precios conservados (por ejemplo, tarifas de primeros clientes) se respetan mientras tu suscripción esté activa y al corriente.</p>
+          <p>6.7. <strong>14 días de Starter.</strong> Una Cuenta de Empresa nueva recibe el plan Starter gratis durante sus primeros 14 días. No se necesita tarjeta y no se cobra nada cuando terminan los 14 días: la Cuenta de Empresa pasa al plan gratis salvo que te suscribas. Si te suscribes durante los 14 días, la suscripción de pago empieza y se cobra ese mismo día. Los 14 días se ofrecen una vez por persona.</p>
+          <p>6.8. <strong>Cuentas de Empresa creadas antes del {FREE_PLAN_FROM_ES}.</strong> Los límites del punto 6.1 se les aplican a partir del {FREE_PLAN_EXISTING_ES}. Las que estaban en el plan gratis el {FREE_PLAN_FROM_ES} reciben Starter gratis hasta entonces.</p>
         </>
       ),
     },
@@ -106,13 +108,13 @@ export const termsEs: LegalDoc = {
           <p>7.1. Puedes cancelar en cualquier momento. Una suscripción del App Store se cancela en los ajustes de suscripciones de tu Apple ID. Una suscripción de Google Play, en Google Play &rsaquo; Pagos y suscripciones &rsaquo; Suscripciones. Para una suscripción del sitio web, cancélala en línea en getstroyka.com/account (entra al portal de facturación con tu correo de facturación), o escríbenos a {SUPPORT} desde el correo de tu cuenta y la cancelaremos.</p>
           <p>7.2. Al cancelar, tu suscripción sigue activa hasta el final del periodo de facturación actual. No se te volverá a cobrar.</p>
           <p>7.3. En las suscripciones del sitio web no hacemos reembolsos prorrateados por periodos parciales; conservas el acceso hasta el final del periodo. Los reembolsos de compras del App Store y de Google Play los gestionan Apple o Google según sus políticas.</p>
-          <p>7.4. Cuando termina un plan de pago, tu Cuenta de Empresa pasa al plan gratis. Las funciones exclusivas de los planes de pago dejan de estar disponibles, pero <strong>tus datos no se eliminan</strong> y siguen accesibles y exportables.</p>
+          <p>7.4. Cuando termina un plan de pago, tu Cuenta de Empresa pasa al plan gratis. Las funciones exclusivas de los planes de pago dejan de estar disponibles, pero <strong>tus datos no se eliminan</strong> y siguen accesibles. Todavía puedes descargar una copia (4.3).</p>
           <h3>Eliminar tu cuenta o tu empresa</h3>
           <p>7.5. Cancelar no es eliminar. Para eliminar datos:</p>
           <p>7.6. <strong>Un Trabajador</strong> puede eliminar su cuenta en la app (Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Eliminar mi cuenta) o escribiendo a {SUPPORT} desde el correo de la cuenta. Se eliminan la cuenta, su inicio de sesión y los datos personales del Trabajador: datos de contacto (teléfono), tokens de notificaciones, configuración de notificaciones, consentimiento de ubicación y los puntos GPS registrados al marcar entrada y salida. <strong>A partir del {DATE}</strong>, los registros de trabajo que el Trabajador creó para la empresa (horas, gastos y compras de materiales, recibos, viajes, solicitudes, bitácoras diarias, mensajes de tareas, fotos y videos) son registros del negocio de la empresa: se quedan en la Cuenta de Empresa, con el nombre del Trabajador, como en 7.8. <strong>Hasta esa fecha</strong>, eliminar la cuenta de un Trabajador (en la app o por correo) oculta de inmediato sus horas, gastos y compras de materiales, viajes, solicitudes y bitácoras diarias, y los borra de forma permanente, con sus fotos, de nuestros servidores en un plazo de 31 días; sus recibos, mensajes de tareas con sus fotos y videos, y días libres se quedan con la empresa. Los detalles están en nuestra <Link href="/es/privacy">Política de Privacidad</Link> (punto 9.3).
             {/* remove when min app version ≥ 1.0.62 */}
             {" "}Una versión de la app anterior a la 1.0.62 elimina de la misma forma, incluso después del {DATE}, hasta que dejemos de admitir esas versiones.</p>
-          <p>7.7. <strong>Un Jefe</strong> no puede eliminar solo su propia cuenta. El Jefe puede eliminar toda la Cuenta de Empresa en la app (Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Eliminar mi empresa). Sus datos se ocultan de inmediato y se borran de forma permanente de nuestros servidores en un plazo de 31 días.</p>
+          <p>7.7. <strong>Un Jefe</strong> que no es el dueño de la empresa puede eliminar solo su propia cuenta en la app (Perfil &rarr; Ajustes &rarr; Privacidad y datos &rarr; Eliminar mi cuenta); la empresa y sus registros se conservan. <strong>El dueño de la empresa</strong> no puede eliminar solo su propia cuenta. Puede eliminar toda la Cuenta de Empresa en el mismo lugar (Eliminar mi empresa). Sus datos se ocultan de inmediato y se borran de forma permanente de nuestros servidores en un plazo de 31 días.</p>
           <p>7.8. Si una Cuenta de Empresa da de baja a un Trabajador, los registros que creó se quedan con la empresa como registros de su negocio, hasta que la empresa los elimine o elimine la Cuenta de Empresa.</p>
           <p>7.9. Los datos eliminados salen de nuestras copias de seguridad cifradas a medida que esas copias caducan (copias de la base de datos hasta 7 meses, copias de archivos hasta 13 meses). Los datos eliminados no se pueden recuperar desde la app.</p>
           <p>7.10. Eliminar una cuenta o una Cuenta de Empresa no cancela la suscripción. Cancélala como se indica en el punto 7.1.</p>
@@ -218,7 +220,7 @@ export const termsEs: LegalDoc = {
           <p>15.1. Podemos actualizar estos Términos de vez en cuando. Si los cambios son importantes, te avisaremos por correo o a través del Servicio al menos 30 días antes de que entren en vigor.</p>
           <p>15.2. <strong>A partir del {DATE}</strong>, el punto 15.1 se sustituye por esta regla: los cambios que reduzcan tus derechos o aumenten tus obligaciones entran en vigor al menos 30 días después de que te avisemos por correo o a través del Servicio. Los cambios que exija la ley, que corrijan un problema de seguridad o que no reduzcan tus derechos pueden entrar en vigor al publicarse. Los nuevos subencargados se notifican como indica el Anexo de Tratamiento de Datos.</p>
           <p>15.3. Si sigues usando el Servicio después de la fecha de entrada en vigor de los Términos revisados, aceptas los cambios. Si no estás de acuerdo, puedes cancelar tu suscripción y dejar de usar el Servicio antes de que entren en vigor.</p>
-          <p>15.4. <strong>Esta versión.</strong> Publicada el {LAST_UPDATED_ES}. Entra en vigor al publicarse, salvo los cambios de los puntos 7.6, 15.2, 16.7 y 17.3, que entran en vigor el {DATE}. Añade el Anexo de Tratamiento de Datos (4.7), las obligaciones de conservación de registros del empleador (4.6), la facturación de Google Play (6.4, 7.1, 7.3), los Trabajadores (2.6), sanciones y control de exportaciones (9), un límite de responsabilidad de al menos US$100 (13.2), una indemnización más acotada, solo frente a reclamaciones de terceros (14), la opción de tribunales de menor cuantía, ayuda con las tarifas y la posibilidad de excluirse del arbitraje (16), un plazo para exportar datos después de cualquier terminación (17.4) y los términos de las tiendas de apps (18.6).</p>
+          <p>15.4. <strong>Esta versión.</strong> Publicada el {FREE_PLAN_FROM_ES}. Cambia lo que cubre el plan gratis (6.1), añade 14 días de Starter para empresas nuevas (6.7), indica cuándo se aplica a las empresas existentes (6.8), aclara la exportación de datos (4.3, 7.4) y permite que un Jefe que no es el dueño elimine solo su propia cuenta (7.7).</p>
         </>
       ),
     },

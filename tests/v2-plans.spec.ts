@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { homeReady } from "./ready";
 
 test.describe("home pricing", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
@@ -16,8 +17,20 @@ test.describe("home pricing", () => {
     await expect(line).toContainText("$29");
     await expect(line).toContainText("474"); // Knowify Advanced: $329 + $29 × 5
     await expect(page.locator('#pricing [data-plan="starter"]')).toHaveAttribute("data-fits", "1");
-    for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowLeft"); // → 3: Free fits
+    for (let i = 0; i < 13; i++) await page.keyboard.press("ArrowLeft"); // → 2: still Starter
+    await expect(page.locator('#pricing [data-plan="starter"]')).toHaveAttribute("data-fits", "1");
+    await page.keyboard.press("ArrowLeft"); // → 1: Free fits
     await expect(page.locator('#pricing [data-plan="free"]')).toHaveAttribute("data-fits", "1");
+  });
+
+  test("Starter starts free in the app; buying today is the quiet link and keeps the billing choice", async ({ page }) => {
+    await page.goto("/");
+    const starter = page.locator('#pricing [data-plan="starter"]');
+    await starter.scrollIntoViewIfNeeded();
+    await expect(starter).toContainText("14 days free");
+    await expect(starter.getByRole("link", { name: /try it 14 days free/i })).toHaveAttribute("href", /^\/get/);
+    await page.locator("#pricing").getByRole("button", { name: /annual/i }).click();
+    await expect(starter.getByRole("link", { name: /buy it now/i })).toHaveAttribute("href", "/get-started?plan=starter&billing=annual");
   });
 
   test("flipping billing re-prices the tags", async ({ page }) => {
@@ -46,4 +59,19 @@ test("get-started on phones: hanging cards, no sideways scroll", async ({ page }
   await page.goto("/get-started");
   await expect(page.locator("[data-plan]")).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test("reduced motion: the pricing headline is there without any animation", async ({ browser }) => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await homeReady(page);
+  // Let the page settle first: the bug showed only when the preference was
+  // known before the heading scrolled into view.
+  await page.waitForTimeout(1500);
+  const line = page.locator("#pricing h2 > span > span").first();
+  await line.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  await expect(line).toHaveText(/flat monthly/i);
+  await expect(line).toHaveCSS("opacity", "1");
+  await page.close();
 });

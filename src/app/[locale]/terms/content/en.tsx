@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { LegalDoc } from "../../privacy/content/types";
-import { LAST_UPDATED_EN, NOTICE_EFFECTIVE_EN, POSTAL_ADDRESS, VENUE_COUNTY } from "@/lib/legal";
+import { FREE_PLAN_EXISTING_EN, FREE_PLAN_FROM_EN, LAST_UPDATED_EN, NOTICE_EFFECTIVE_EN, POSTAL_ADDRESS, VENUE_COUNTY } from "@/lib/legal";
 
 const SUPPORT = <a href="mailto:support@getstroyka.com">support@getstroyka.com</a>;
 const DATE = NOTICE_EFFECTIVE_EN;
@@ -13,7 +13,7 @@ const EULA = (
 export const termsEn: LegalDoc = {
   title: "Terms of Service",
   subtitle: "Please read these Terms of Service carefully before using the Stroyka platform.",
-  effectiveDate: `Effective Date: April 2026 · Last Updated: ${LAST_UPDATED_EN} · Dated changes take effect ${DATE}`,
+  effectiveDate: `Effective Date: April 2026 · Last Updated: ${LAST_UPDATED_EN} · Section 6.8 applies to existing companies from ${FREE_PLAN_EXISTING_EN}`,
   sections: [
     {
       id: "definitions",
@@ -64,7 +64,7 @@ export const termsEn: LegalDoc = {
         <>
           <p>4.1. <strong>You own your data.</strong> All Content that you or your workers upload, enter, or generate through the Service remains your property. Stroyka does not claim any ownership rights over your Content.</p>
           <p>4.2. You grant Stroyka a limited, non-exclusive license to store, process, transmit, and display your Content solely for the purpose of providing the Service to you.</p>
-          <p>4.3. You can download a copy of your data at any time (Profile &rarr; Settings &rarr; Privacy and data &rarr; Download my data), and Bosses can export reports, for example to PDF, CSV or Excel.</p>
+          <p>4.3. You can download a copy of your data at any time (Profile &rarr; Settings &rarr; Privacy and data &rarr; Download my data), and on paid plans Bosses can also export reports, for example to PDF, CSV or Excel.</p>
           <p>4.4. <strong>Personal information about other people.</strong> When you enter personal information about your workers or your clients (for example names, contact details, pay rates, hours, or locations), you are responsible for having the right to collect and use it and for telling those people where required. We process that information on your behalf to provide the Service, as described in our <Link href="/privacy">Privacy Policy</Link> and our Data Processing Addendum.</p>
           <p>4.5. Cancelling a paid plan does not delete your data (see Section 7). Deleting an account or a Company Account is covered in Sections 7.6 to 7.11.</p>
           <p>4.6. <strong>Your records and your legal duties.</strong> You decide what records to keep and for how long. Many laws require employers to keep payroll, time, expense and mileage records for several years (for example, in the US, the Fair Labor Standards Act and IRS rules). The Service helps you keep those records, but you are responsible for meeting your own record-keeping, wage-and-hour, tax and employee-notice obligations, including any notice or consent required before using the GPS time clock (for example in Connecticut, New York or Delaware, or under data protection or labor law in your country).</p>
@@ -89,12 +89,14 @@ export const termsEn: LegalDoc = {
       title: "6. Subscription & Billing",
       content: (
         <>
-          <p>6.1. Stroyka offers a free plan that is available indefinitely for crews of up to 5 workers. No credit card is required to use the free plan. Paid plans (Starter and Pro) unlock additional features and higher worker limits.</p>
+          <p>6.1. <strong>Free plan.</strong> Stroyka offers a free plan with no time limit. No credit card is required. It covers one active job at a time, the company owner and one other person, one invoice per calendar month (UTC) and one saved client. If a Company Account on the free plan has more jobs or people than that, the extra ones are paused: their records stay and you can still see them, but new work cannot be added to them until they are active again. Paid plans (Starter and Pro) raise or remove these limits and unlock additional features.</p>
           <p>6.2. Paid subscriptions are optional. If you do not subscribe to a paid plan, you may continue using the free plan for as long as you like.</p>
           <p>6.3. Subscription fees are billed monthly or annually in advance, depending on the billing cycle you select. The price and currency are shown to you before you buy.</p>
           <p>6.4. <strong>Purchases in the apps.</strong> Purchases in the iPhone app are sold and billed by Apple through the App Store, and purchases in the Android app are sold and billed by Google through Google Play. Both renew automatically until cancelled. Apple&rsquo;s or Google&rsquo;s terms govern payment, renewal, cancellation, and refunds for those purchases.</p>
           <p>6.5. <strong>Purchases on our website</strong> are billed through Stripe, our payment processor, and renew automatically at the end of each billing period until you cancel. Your payment details go directly to Stripe and are never stored on our servers.</p>
           <p>6.6. We reserve the right to change our pricing with 30 days&apos; written notice. Price changes will not apply to your current billing cycle. Grandfathered pricing (e.g., early adopter rates) will be honored for as long as your subscription remains active and in good standing.</p>
+          <p>6.7. <strong>14 days of Starter.</strong> A new Company Account gets the Starter plan free for its first 14 days. No credit card is required and nothing is charged when the 14 days end: the Company Account moves to the free plan unless you subscribe. If you subscribe during the 14 days, the paid subscription starts and is charged that day. The 14 days are offered once per person.</p>
+          <p>6.8. <strong>Company Accounts created before {FREE_PLAN_FROM_EN}.</strong> The limits in 6.1 apply to them from {FREE_PLAN_EXISTING_EN}. Those that were on the free plan on {FREE_PLAN_FROM_EN} get the Starter plan free until then.</p>
         </>
       ),
     },
@@ -106,13 +108,13 @@ export const termsEn: LegalDoc = {
           <p>7.1. You may cancel at any time. For an App Store subscription, cancel in your Apple ID subscription settings. For a Google Play subscription, cancel in Google Play &rsaquo; Payments &amp; subscriptions &rsaquo; Subscriptions. For a website subscription, cancel online at getstroyka.com/account (sign in to the billing portal with your billing email), or email us at {SUPPORT} from your account&rsquo;s email address and we will cancel it.</p>
           <p>7.2. Upon cancellation, your subscription remains active until the end of your current billing period. You will not be charged again after cancellation.</p>
           <p>7.3. For website subscriptions, we do not offer prorated refunds for partial billing periods; you keep access until the end of the period. Refunds for App Store and Google Play purchases are handled by Apple or Google under their policies.</p>
-          <p>7.4. When a paid plan ends, your Company Account moves to the free plan. Features exclusive to paid plans become unavailable, but <strong>your data is not deleted</strong> and remains accessible and exportable.</p>
+          <p>7.4. When a paid plan ends, your Company Account moves to the free plan. Features exclusive to paid plans become unavailable, but <strong>your data is not deleted</strong> and remains accessible. You can still download a copy of it (4.3).</p>
           <h3>Deleting your account or company</h3>
           <p>7.5. Cancelling is not deleting. To delete data:</p>
           <p>7.6. <strong>A Worker</strong> can delete their account in the app (Profile &rarr; Settings &rarr; Privacy and data &rarr; Delete my account) or by emailing {SUPPORT} from the account&rsquo;s email address. This deletes the account, its login and the Worker&rsquo;s personal data: contact details (phone), push tokens, notification settings, location consent and the GPS points recorded on clock-ins and clock-outs. <strong>From {DATE}</strong>, the work records the Worker created for the company (hours, costs and material purchases, receipts, trips, requests, daily logs, task messages, photos and videos) are the company&rsquo;s business records: they stay with the Company Account, shown under the Worker&rsquo;s name, as in 7.8. <strong>Until then</strong>, deleting a Worker account (in the app or by email) hides the Worker&rsquo;s hours, costs and material purchases, trips, requests and daily logs at once and permanently deletes them, with their photos, from our servers within 31 days; the Worker&rsquo;s receipts, task messages and their photos and videos, and days off stay with the company. Our <Link href="/privacy">Privacy Policy</Link> (section 9.3) gives the details.
             {/* remove when min app version ≥ 1.0.62 */}
             {" "}An app version older than 1.0.62 deletes the same way, even after {DATE}, until we retire those versions.</p>
-          <p>7.7. <strong>A Boss</strong> cannot delete only their own account. The Boss can delete the whole Company Account in the app (Profile &rarr; Settings &rarr; Privacy and data &rarr; Delete my company). Its data is hidden immediately and permanently deleted from our servers within 31 days.</p>
+          <p>7.7. <strong>A Boss</strong> who is not the company owner can delete only their own account in the app (Profile &rarr; Settings &rarr; Privacy and data &rarr; Delete my account); the company and its records stay. <strong>The company owner</strong> cannot delete only their own account. The owner can delete the whole Company Account in the same place (Delete my company). Its data is hidden immediately and permanently deleted from our servers within 31 days.</p>
           <p>7.8. If a Company Account removes a Worker, the records that Worker created remain with the company as its business records until the company deletes them or the Company Account.</p>
           <p>7.9. Deleted data leaves our encrypted backups as those copies expire (database copies up to 7 months, file copies up to 13 months). Deleted data cannot be recovered through the app.</p>
           <p>7.10. Deleting an account or a Company Account does not cancel a subscription. Cancel it as described in Section 7.1.</p>
@@ -218,7 +220,7 @@ export const termsEn: LegalDoc = {
           <p>15.1. We may update these Terms from time to time. When we make material changes, we will notify you by email or through the Service at least 30 days before the changes take effect.</p>
           <p>15.2. <strong>From {DATE}</strong>, 15.1 is replaced by this rule: changes that reduce your rights or add to your obligations take effect at least 30 days after we notify you by email or through the Service. Changes required by law, changes that fix a security problem, and changes that do not reduce your rights can take effect when we publish them. New sub-processors are notified as the Data Processing Addendum describes.</p>
           <p>15.3. Your continued use of the Service after the effective date of revised Terms constitutes your acceptance of the changes. If you do not agree with the revised Terms, you may cancel your subscription and stop using the Service before the changes take effect.</p>
-          <p>15.4. <strong>This version.</strong> Published {LAST_UPDATED_EN}. It takes effect when published, except the changes in 7.6, 15.2, 16.7 and 17.3, which take effect on {DATE}. It adds the Data Processing Addendum (4.7), employers&rsquo; record-keeping duties (4.6), Google Play billing (6.4, 7.1, 7.3), Workers (2.6), sanctions and export controls (9), a liability cap of at least US$100 (13.2), a narrower, third-party-only indemnity (14), a small-claims option, fee help and an opt-out for arbitration (16), a data export window after any termination (17.4) and the app-store terms (18.6).</p>
+          <p>15.4. <strong>This version.</strong> Published {FREE_PLAN_FROM_EN}. It changes what the free plan covers (6.1), adds 14 days of Starter for new companies (6.7), says when this applies to existing companies (6.8), clarifies exports (4.3, 7.4) and lets a Boss who is not the owner delete only their own account (7.7).</p>
         </>
       ),
     },

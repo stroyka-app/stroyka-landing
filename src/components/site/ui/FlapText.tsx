@@ -42,14 +42,20 @@ export default function FlapText({
         const d = delay + i * 0.11;
         return (
           <span key={i} className={`relative block w-fit ${lineClassName}`}>
-            <motion.span
-              className="block"
-              initial={reduced ? false : { opacity: 0 }}
-              animate={open ? { opacity: 1 } : undefined}
-              transition={{ duration: 0.01, delay: d + 0.12 }}
-            >
-              {line}
-            </motion.span>
+            {/* Plain text under reduced motion: `useReduced` turns true only after
+                mount, too late for `initial`, and the line stayed invisible. */}
+            {reduced ? (
+              <span className="block">{line}</span>
+            ) : (
+              <motion.span
+                className="block"
+                initial={{ opacity: 0 }}
+                animate={open ? { opacity: 1 } : undefined}
+                transition={{ duration: 0.01, delay: d + 0.12 }}
+              >
+                {line}
+              </motion.span>
+            )}
             {!reduced && (
               <span aria-hidden className="pointer-events-none absolute inset-0 [perspective:600px]">
                 <motion.span

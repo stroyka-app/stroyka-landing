@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { LegalDoc } from "../../privacy/content/types";
 import {
-  LAST_UPDATED_EN,
+  DPA_LAST_UPDATED_EN,
   NOTICE_EFFECTIVE_EN,
   POSTAL_ADDRESS,
   REPRESENTATIVES_INTERIM,
@@ -24,7 +24,7 @@ const UK_ADDENDUM = (
 export const dpaEn: LegalDoc = {
   title: "Data Processing Addendum",
   subtitle: "How we handle the personal information your company puts into Stroyka. It is part of our Terms of Service; there is nothing to sign.",
-  effectiveDate: `Last Updated: ${LAST_UPDATED_EN} · Section 4.3 changes ${DATE}`,
+  effectiveDate: `Last Updated: ${DPA_LAST_UPDATED_EN} · Section 4.3 changes ${DATE}`,
   sections: [
     {
       id: "scope",

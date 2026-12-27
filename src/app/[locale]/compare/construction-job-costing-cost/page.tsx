@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import CostContent from "./CostContent";
-import { COMPETITORS, STROYKA_PLANS } from "@/data/competitors";
+import { COMPETITORS, STROYKA_PLANS, crewWords } from "@/data/competitors";
 
 /**
  * English-authoritative, like the legal pages: the comparison quotes
@@ -83,9 +83,7 @@ function JsonLd() {
         price: String(p.monthly),
         priceCurrency: "USD",
         description:
-          p.maxWorkers === Infinity
-            ? `Unlimited workers. ${p.caps}.`
-            : `Up to ${p.maxWorkers} workers. ${p.caps}.`,
+          `${crewWords(p)}. ${p.caps}.`,
       })),
     },
   };

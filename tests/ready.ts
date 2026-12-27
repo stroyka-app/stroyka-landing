@@ -7,6 +7,6 @@ import type { Page } from "@playwright/test";
  */
 export const homeReady = (page: Page) =>
   page.waitForFunction(() => {
-    const main = document.querySelector("main.site-home") as HTMLElement | null;
+    const main = document.querySelector(".site-home") as HTMLElement | null;
     return !!main && main.offsetHeight > 5000 && document.documentElement.scrollHeight > 5000;
   }, undefined, { timeout: 15000 });

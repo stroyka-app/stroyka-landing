@@ -18,6 +18,7 @@ import {
   HIDDEN_PRICING_SOURCE,
   HIDDEN_PRICING_VERIFIED_ON,
   STROYKA_PLANS,
+  crewWords,
 } from "@/data/competitors";
 
 /**
@@ -237,7 +238,7 @@ export default function CostContent() {
                 expensive precisely when you take on more work.
               </p>
               <p className="font-medium text-site-paper">
-                Stroyka is flat. Free covers a crew of five, Starter covers
+                Stroyka is flat. Free covers you and one worker, Starter covers
                 fifteen, Pro is unlimited. Adding a labourer on Monday does not
                 change what you pay on the first.
               </p>
@@ -268,9 +269,7 @@ export default function CostContent() {
                 </p>
                 <div className="mt-5 border-t border-site-paper/10 pt-4">
                   <p className="text-[14px] font-medium leading-snug text-site-vis">
-                    {p.maxWorkers === Infinity
-                      ? "Unlimited workers"
-                      : `Up to ${p.maxWorkers} workers`}
+                    {crewWords(p)}
                   </p>
                   <p className="mt-1 text-[13px] leading-snug text-site-paper/70">{p.caps}</p>
                 </div>
@@ -434,8 +433,8 @@ export default function CostContent() {
             />
             <div className="mt-10 grid gap-8 md:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <p className="max-w-md text-[17px] leading-relaxed text-site-on-vis/80 md:text-[18px]">
-                Free covers three active jobs and a crew of five, with job costing
-                and invoicing included. No card, no call.
+                Every new company gets 14 days of Starter, free. After that, Free
+                covers one active job, you and one worker. No card, no call.
               </p>
               <div>
                 <VisButton

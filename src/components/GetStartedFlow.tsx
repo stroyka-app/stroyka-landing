@@ -9,6 +9,8 @@ import { PRICES } from "@/data/pricing";
 import FlapText from "@/components/site/ui/FlapText";
 import { useReduced } from "@/components/site/ui/useReduced";
 import { useCtaTracker } from "@/lib/hooks/useCtaTracker";
+import { useSignupHref } from "@/lib/hooks/useSignupHref";
+import { Link } from "@/i18n/navigation";
 import Hanging from "@/components/site/plans/Hanging";
 
 /* ─── Types ────────────────────────────────────────────────────── */
@@ -194,6 +196,7 @@ export default function GetStartedFlow() {
   // The language this buyer chose on OUR site. Sent to the checkout route so
   // Stripe bills and receipts them in it — see the note there.
   const locale = useLocale();
+  const signupHref = useSignupHref();
   const searchParams = useSearchParams();
   const reduced = useReduced();
   const track = useCtaTracker("get_started");
@@ -418,6 +421,14 @@ export default function GetStartedFlow() {
             )}
             {step === 2 && (
               <p className="mt-6 max-w-lg text-[16.5px] leading-relaxed text-site-paper/70">{t("enterDetails")}</p>
+            )}
+            {step < 3 && (
+              <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-site-paper/70">
+                {t("freeFirst")}{" "}
+                <Link href={signupHref} className="font-medium text-site-vis underline underline-offset-4">
+                  {t("freeFirstLink")}
+                </Link>
+              </p>
             )}
           </div>
 

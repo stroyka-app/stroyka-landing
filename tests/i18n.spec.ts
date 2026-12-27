@@ -48,12 +48,12 @@ for (const [loc, { path }] of Object.entries(HERO_CTA)) {
   });
 }
 
-// ── New: legal page shows english-only notice in Spanish ─────────────────────
+// ── The legal pages are translated (since 2026-11-24) ────────────────────────
 
-test("legal /es/privacy shows english-only notice", async ({ page }) => {
+test("legal /es/privacy is in Spanish, with no english-only notice", async ({ page }) => {
   await page.goto("/es/privacy");
-  // legal.englishOnlyTitle in es.json = "Disponible en inglés"
-  await expect(page.getByText("Disponible en inglés")).toBeVisible();
+  await expect(page.getByText("Eliminar una empresa.", { exact: false }).first()).toBeAttached();
+  await expect(page.getByText("Disponible en inglés")).toHaveCount(0);
 });
 
 // ── Regression: navbar stays transparent over the hero on EVERY locale home ───

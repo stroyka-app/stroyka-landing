@@ -36,10 +36,33 @@ export const NOTICE_EFFECTIVE_EN = "27 December 2026";
 export const NOTICE_EFFECTIVE_ES = "27 de diciembre de 2026";
 export const NOTICE_EFFECTIVE_RU = "27 декабря 2026 г.";
 
-/** The publication date shown as "Last updated". Set it to the deploy date. */
-export const LAST_UPDATED_EN = "25 November 2026";
-export const LAST_UPDATED_ES = "25 de noviembre de 2026";
-export const LAST_UPDATED_RU = "25 ноября 2026 г.";
+/**
+ * RELEASE DAY (app 1.1.0): the new free plan and the 14 days of Starter go
+ * live together with these Terms. FROM = the day the site and the app switch;
+ * EXISTING = 30 days later, when the limits reach companies that existed
+ * before (Terms 6.8; 15.2 promises them 30 days, so the notice email must go
+ * out on FROM). RU values end in "г." like the dates above. Fill in all six,
+ * and LAST_UPDATED below, before merging to main.
+ */
+export const FREE_PLAN_FROM_EN = "28 December 2026";
+export const FREE_PLAN_FROM_ES = "28 de diciembre de 2026";
+export const FREE_PLAN_FROM_RU = "28 декабря 2026 г.";
+export const FREE_PLAN_EXISTING_EN = "27 January 2027";
+export const FREE_PLAN_EXISTING_ES = "27 de enero de 2027";
+export const FREE_PLAN_EXISTING_RU = "27 января 2027 г.";
+
+/**
+ * "Last updated" of the DPA and the sub-processor list. Separate from
+ * LAST_UPDATED: a page keeps its date until its own text changes.
+ */
+export const DPA_LAST_UPDATED_EN = "25 November 2026";
+export const DPA_LAST_UPDATED_ES = "25 de noviembre de 2026";
+export const DPA_LAST_UPDATED_RU = "25 ноября 2026 г.";
+
+/** "Last updated" of the Terms, Privacy Policy and delete-account page. Set it to the deploy date. */
+export const LAST_UPDATED_EN = "28 December 2026";
+export const LAST_UPDATED_ES = "28 de diciembre de 2026";
+export const LAST_UPDATED_RU = "28 декабря 2026 г.";
 
 /**
  * How long PostHog keeps analytics events and Sentry keeps crash reports.
