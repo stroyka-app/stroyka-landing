@@ -39,16 +39,16 @@ test("the caption follows the screen that fills the gate", () => {
 
 test("eight screens on disk and eight captions in every locale", () => {
   for (const f of [
-    "01-home",
+    "01-jobs",
     "02-overrun",
-    "03-money",
+    "03-invoices",
     "04-invoice",
     "05-my-day",
     "06-timesheet",
     "07-to-buy",
     "08-receipts",
   ]) {
-    expect(existsSync(`public/screenshots/strip/${f}.webp`)).toBe(true);
+    expect(existsSync(`public/screenshots/strip/v110/${f}.webp`)).toBe(true);
   }
   for (const loc of ["en", "es", "ru"]) {
     const m = JSON.parse(readFileSync(`messages/${loc}.json`, "utf8"));
