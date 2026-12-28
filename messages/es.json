@@ -579,7 +579,7 @@
       "projects": {
         "label": "Obras",
         "note": "Todas las obras de un vistazo: cuánto queda, cuál está en riesgo, quién te necesita.",
-        "alt": "Pantalla principal del jefe: tres obras con presupuesto, una pasada, una en riesgo"
+        "alt": "Lista de obras: una $964 sobre el presupuesto, una factura vencida"
       },
       "costs": {
         "label": "Costos",
@@ -589,12 +589,12 @@
       "timesheet": {
         "label": "Horas",
         "note": "La semana de cada trabajador. Los días sin registrar saltan a la vista.",
-        "alt": "Horas de un trabajador: 20 horas esta semana, dos días sin registrar"
+        "alt": "Horas del equipo: 104 horas la semana pasada, con los días sin registrar marcados"
       },
       "tobuy": {
         "label": "Por comprar",
         "note": "La lista de compras de la cuadrilla. Una foto del recibo la tacha.",
-        "alt": "Lista Por comprar de Oak St. Kitchen Remodel: 4 cosas, 1 urgente"
+        "alt": "Lista Por comprar de Oak St. Kitchen Remodel: 5 cosas, 1 urgente"
       }
     },
     "desktopProof1Title": "Marca entrada en la obra",
@@ -1049,37 +1049,37 @@
         {
           "title": "Todas las obras, de un vistazo.",
           "line": "Dinero restante por obra, cuál se pasó y quién te espera.",
-          "alt": "Panel del jefe: tres obras, una $964 sobre el presupuesto, una factura vencida"
+          "alt": "Lista de obras: Riverside Deck Rebuild $964 sobre el presupuesto, una factura vencida"
         },
         {
           "title": "Agárralo en $964, no a fin de año.",
-          "line": "Toca la obra en rojo: cuánto costó, cuánto se pasó, qué falta cobrar.",
+          "line": "Toca la obra en rojo: cuánto costó, cuánto se pasó, cuánto ganaste.",
           "alt": "Riverside Deck Rebuild: $12,964 gastados contra $12,000 de presupuesto, $964 de más"
         },
         {
-          "title": "Quién te debe. A quién le debes.",
-          "line": "Cada factura y contrato de la obra: lo cobrado y lo que falta pagar.",
-          "alt": "Dinero que entra y sale en una obra: $322 por cobrar, $250 por pagar"
+          "title": "Quién te debe, y desde cuándo.",
+          "line": "Todas las facturas en una lista: vencidas, pendientes, pagadas.",
+          "alt": "Facturas: $7,900 por cobrar, $2,100 ya vencidos"
         },
         {
           "title": "Factura directo desde la obra.",
           "line": "Las horas y materiales que registraste se vuelven la factura. Envíala desde la obra.",
-          "alt": "Factura INV-2026-007: mano de obra y subcontratistas, $5,800 por cobrar"
+          "alt": "Factura INV-2026-016: mano de obra y materiales, $5,800 por cobrar"
         },
         {
-          "title": "Lo del equipo: un botón.",
-          "line": "Registrar horas y ver las tareas de hoy. Esa es toda la pantalla.",
-          "alt": "Pantalla Mi día del trabajador con botón para registrar horas y tareas"
+          "title": "Lo del equipo: una pantalla.",
+          "line": "Registrar las horas de hoy, ver tu obra y tus tareas. Esa es toda la pantalla.",
+          "alt": "Pantalla Mi día del trabajador: 24 horas la semana pasada, hoy sin registrar, dos tareas"
         },
         {
           "title": "Ve el día que nadie registró.",
           "line": "La semana de cada trabajador, con los días faltantes marcados antes del pago.",
-          "alt": "Horas de Mark Ellison: 20 horas esta semana, dos días sin registrar"
+          "alt": "Horas del equipo la semana pasada: 104 horas, con los días sin registrar marcados"
         },
         {
           "title": "La lista de compras del equipo.",
           "line": "Todos anotan lo que necesita la obra. Toca el círculo cuando se compra.",
-          "alt": "Lista Por comprar de Oak St. Kitchen Remodel: 4 cosas, 1 urgente"
+          "alt": "Lista Por comprar de Oak St. Kitchen Remodel: 5 cosas, 1 urgente"
         },
         {
           "title": "Cada recibo llega a la obra.",

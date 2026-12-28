@@ -105,7 +105,7 @@ export default function GetContent() {
     label: t(`desktopScreens.${key}.label`),
     note: t(`desktopScreens.${key}.note`),
     noteTop: [16, 30, 38, 22][i],
-    src: `/get/screens/${key}.jpg`,
+    src: `/get/screens/v110/${key}.jpg`,
     alt: t(`desktopScreens.${key}.alt`),
   }));
 

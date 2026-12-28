@@ -25,9 +25,9 @@ import { getLenis } from "@/lib/lenis";
 import { activeAt, progressFor, stripPos } from "./strip";
 
 const SCREENS = [
-  "01-home",
+  "01-jobs",
   "02-overrun",
-  "03-money",
+  "03-invoices",
   "04-invoice",
   "05-my-day",
   "06-timesheet",
@@ -35,7 +35,7 @@ const SCREENS = [
   "08-receipts",
 ] as const;
 const N = SCREENS.length;
-const SRC = (s: string) => `/screenshots/strip/${s}.webp`;
+const SRC = (s: string) => `/screenshots/strip/v110/${s}.webp`;
 /** Phone auto-advance on phones (ms). */
 const DWELL_MS = 3200;
 const pad = (n: number) => String(n).padStart(2, "0");

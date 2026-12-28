@@ -73,7 +73,7 @@ export default function StartHero({ locale }: { locale: string }) {
     // job actually made", and the overrun screen is that sentence as a
     // picture. The page and the creative have to say the same thing.
     noteTop: [30, 16, 38, 22][i],
-    src: `/get/screens/${key}.jpg`,
+    src: `/get/screens/v110/${key}.jpg`,
     alt: g(`desktopScreens.${key}.alt`),
   }));
 
