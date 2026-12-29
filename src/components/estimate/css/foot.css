@@ -1,5 +1,5 @@
-/* The end of the page: the contractor, our links, and who made it: on a phone in the
-   page's own width, on a wide window small, for the page is the contractor's. */
+/* The end of the page: the contractor and how to reach them, our links, and who made it. On a wide
+   window laid out like the website's own footer: columns, a line, our name from edge to edge. */
 footer {
   position: relative;
   margin-top: auto;
@@ -7,38 +7,81 @@ footer {
   font-size: 15px;
   color: var(--mute);
 }
-footer .co { display: grid; gap: 4px; margin-top: 72px; padding: 26px 0 24px; border-top: 1px solid rgba(23, 56, 43, 0.14); }
-footer .co b {
+.cols { display: grid; margin-top: 72px; padding-top: 26px; border-top: 1px solid rgba(23, 56, 43, 0.14); }
+footer .co {
   font: 560 21px/1.25 var(--flex);
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
-footer .co a, footer .co span { display: flex; align-items: center; min-height: 44px; font-size: 16px; }
-footer .co a { color: var(--forest); justify-self: start; }
-footer .ln {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(23, 56, 43, 0.14);
+.ways, footer .ln { display: grid; justify-items: start; align-content: start; }
+.ways { padding-bottom: 22px; font-size: 16px; }
+.ways > *, footer .ln > * { display: flex; align-items: center; min-height: 44px; }
+.ways > * { min-height: 58px; gap: 14px; font: 500 20px/1.2 var(--flex); letter-spacing: -0.018em; }
+.ways i {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #DCE9DD;
+  color: var(--forest);
+  transition: background 0.25s, color 0.25s, transform 0.45s var(--out);
 }
-footer .ln a, footer .ln button { display: flex; align-items: center; min-height: 44px; }
+.ways a + a i { background: #F9E7C2; }
+/* What can be pressed is green and underlined; what is only said is grey and is not. */
+footer a, footer button {
+  font-weight: 500;
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 56, 43, 0.36);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s;
+}
+footer a:active, footer button:active { text-decoration-color: var(--forest); }
 
 @media (hover: hover) and (pointer: fine) {
-  footer a:hover, footer button:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+  footer a:hover, footer button:hover { text-decoration-color: var(--forest); }
+  .ways a:hover i, .ways a + a:hover i { background: var(--forest); color: #fff; transform: rotate(-8deg) scale(1.06); }
 }
-footer .mk { margin-top: 22px; }
+footer .mk { margin-top: 26px; }
 footer .wm { display: block; width: 100%; height: auto; margin-top: 12px; fill: var(--forest); overflow: visible; }
 footer .wm text { font: 640 100px/1 var(--flex); font-stretch: 112%; }
+.wide-mark { display: none; }
 
-/* The bar with the two buttons lies over the end of the page. */
 @media (max-width: 899px) {
+  footer .ln { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 16px; border-top: 1px solid rgba(23, 56, 43, 0.14); }
+  /* The bar with the two buttons lies over the end of the page. */
   .page:not(.yes) footer { padding-bottom: calc(116px + var(--told, 0px) + env(safe-area-inset-bottom)); }
 }
+
 @media (min-width: 900px) {
-  footer .co { grid-template-columns: 1fr auto auto; gap: 8px 32px; align-items: center; margin-top: 40px; }
-  footer .co b { margin: 0; }
-  footer { padding-bottom: 56px; }
-  footer .wm { max-width: 420px; }
+  footer { padding-bottom: 0; overflow: hidden; }
+  .cols { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 24px clamp(48px, 7vw, 120px); margin-top: 88px; padding: 64px 0 68px; }
+  footer .co { font-size: clamp(34px, 3.7vw, 62px); line-height: 1.02; letter-spacing: -0.045em; margin: 0; color: var(--forest); }
+  /* 13 letters wide, or as wide as its longest word: that one breaks only when the column is too narrow. */
+  footer .co { width: min-content; min-width: min(13ch, 100%); max-width: 100%; overflow-wrap: break-word; word-break: normal; }
+  .ways { padding: 0; }
+  footer .ln > * { min-height: 40px; }
+  .ways > * { min-height: 66px; gap: 18px; font-size: clamp(21px, 1.8vw, 28px); letter-spacing: -0.025em; }
+  .ways i { width: 50px; height: 50px; }
+  footer .mk { margin: 0; padding-top: 28px; border-top: 1px solid rgba(23, 56, 43, 0.14); font-size: 16px; }
+  footer .wm { display: none; }
+  .wide-mark {
+    --size: calc((100vw - var(--left) - var(--right)) / 4.98);
+    display: flex;
+    justify-content: space-between;
+    /* The letters themselves, not the space round them, stand on the edges. */
+    margin: 30px calc(var(--size) * 0.023) calc(var(--size) * -0.03) calc(var(--size) * -0.043);
+    font-family: var(--flex);
+    font-size: var(--size);
+    font-variation-settings: "wght" 220, "wdth" 120, "opsz" 14;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    color: var(--forest);
+    user-select: none;
+    -webkit-user-select: none;
+  }
 }

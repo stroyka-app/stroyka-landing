@@ -27,7 +27,8 @@ html, body { background-color: var(--top); }
 @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
   .edge { display: block; }
 }
-html[data-bottom=evening] .edge { display: none; }
+/* A panel is white down to the edge: without the strip Safari asks the panel itself. */
+html[data-bottom=evening] .edge, html[data-dim] .edge { display: none; }
 
 .page {
   --near: max(560px, 62vw);

@@ -20,38 +20,47 @@ export interface Mark {
   box: [number, number, number, number];
 }
 
-/** Every text, icon and filled button in view, with its colour. */
-const marks = (page: Page): Promise<Mark[]> =>
-  page.evaluate(() => {
+/** Every text and icon in view inside `part`, with its colour. */
+const marks = (page: Page, part: string): Promise<Mark[]> =>
+  page.evaluate((root) => {
     const found: Mark[] = [];
     interface Mark { what: string; color: string; need: number; box: [number, number, number, number] }
     const add = (el: Element, r: DOMRect, color: string, need: number, out = 0) => {
       const box = [Math.max(0, r.left - out), Math.max(0, r.top - out), Math.min(innerWidth, r.right + out), Math.min(innerHeight, r.bottom + out)] as Mark["box"];
       if (box[2] - box[0] > 2 && box[3] - box[1] > 2) found.push({ what: `${el.getAttribute("class") ?? el.tagName}: ${(el.textContent ?? "").slice(0, 24)}`, color, need, box });
     };
-    const walk = document.createTreeWalker(document.querySelector(".page")!, NodeFilter.SHOW_TEXT);
+    const walk = document.createTreeWalker(document.querySelector(root)!, NodeFilter.SHOW_TEXT);
     const bar = document.querySelector(".bar")?.getBoundingClientRect();
+    /** Kept out of sight until a mouse comes, or there for screen readers only. */
+    const hidden = (el: Element | null): boolean => {
+      if (!el) return false;
+      const { opacity, clipPath } = getComputedStyle(el);
+      return opacity === "0" || clipPath.startsWith("inset(50%") || hidden(el.parentElement);
+    };
     while (walk.nextNode()) {
       const el = walk.currentNode.parentElement!;
-      if (!walk.currentNode.nodeValue?.trim() || el.closest(".sr, noscript, svg, textarea, .dg > i") || !el.checkVisibility()) continue;
+      if (!walk.currentNode.nodeValue?.trim() || el.closest(".sr, noscript, svg, textarea, .dg > i") || !el.checkVisibility() || hidden(el)) continue;
       const range = document.createRange();
       range.selectNodeContents(walk.currentNode);
       const r = range.getBoundingClientRect();
+      // Of a column of digits only the one that shows.
+      const roll = el.closest(".roll")?.getBoundingClientRect();
+      if (roll && (r.top + r.bottom < 2 * roll.top || r.top + r.bottom > 2 * roll.bottom)) continue;
       // Behind the bar the page fades out: that is not read there.
       if (bar && bar.height && !el.closest(".bar") && r.bottom > bar.top - 14) continue;
       add(el, r, getComputedStyle(el).color, 4.5);
     }
-    for (const icon of document.querySelectorAll(".page .ic")) {
+    for (const icon of document.querySelectorAll(`${root} .ic`)) {
       const r = icon.getBoundingClientRect();
-      if (!icon.closest(":disabled") && icon.checkVisibility() && !(bar && bar.height && r.bottom > bar.top - 14)) add(icon.parentElement!, r, getComputedStyle(icon).color, 3);
+      if (!icon.closest(":disabled") && icon.checkVisibility() && !hidden(icon) && !(bar && bar.height && r.bottom > bar.top - 14)) add(icon.parentElement!, r, getComputedStyle(icon).color, 3);
     }
-    for (const line of document.querySelectorAll(".page .ink path")) add(line, line.getBoundingClientRect(), getComputedStyle(line).stroke, 4.5);
+    for (const line of document.querySelectorAll(`${root} .ink path`)) add(line, line.getBoundingClientRect(), getComputedStyle(line).stroke, 4.5);
     return found;
-  });
+  }, part);
 
 /** The lowest contrast of each mark against every point behind it. */
-export async function contrasts(page: Page, browser: Browser): Promise<{ what: string; ratio: number; need: number }[]> {
-  const list = await marks(page);
+export async function contrasts(page: Page, browser: Browser, part = ".page"): Promise<{ what: string; ratio: number; need: number }[]> {
+  const list = await marks(page, part);
   const shot = await without(page, ".page * { color: transparent !important } .page .ic, .page .ink, .page .house { opacity: 0 !important }", () => page.screenshot({ scale: "css", caret: "initial" }));
   const desk = await browser.newPage();
   const ratios = await desk.evaluate(

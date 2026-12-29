@@ -3,7 +3,14 @@
 import { useId } from "react";
 import { motion } from "motion/react";
 import { GROUND, GROUND_LINE, GUIDES, PARTS } from "./houseParts";
+import { Lamps, type Pane } from "./Lamps";
 import { ends } from "./motion";
+
+/** The glass of every part, and where somebody is at home: the big window and the door. */
+const GLASS = new Map<string, readonly Pane[]>(
+  PARTS.map((part) => [part.name, [...(part.windows ?? []).map((p) => [p.x, p.y, p.w, p.h] as const), ...(part.name === "door" ? (part.lit ?? []) : [])]]),
+);
+const AT_HOME = new Set(["gable windows", "door"]);
 
 const DRAW: [number, number, number, number] = [0.65, 0, 0.25, 1];
 
@@ -98,8 +105,13 @@ export function House({ built = false, play = false }: { built?: boolean; play?:
                   fill={light}
                   {...fill(1, 1.1 + i * 0.06 + j * 0.12, 0.3)}
                 />
-                <motion.path d={w.d} {...line(part.at, 0.9, 0.9)} />
               </g>
+            ))}
+            {!built && !!GLASS.get(part.name)?.length && (
+              <Lamps panes={GLASS.get(part.name)!} light={light} glow={glow} home={AT_HOME.has(part.name)} />
+            )}
+            {part.windows?.map((w, j) => (
+              <motion.path key={j} d={w.d} {...line(part.at, 0.9, 0.9)} />
             ))}
             {part.d && <motion.path d={part.d} {...line(part.at, 1.15, 0.92)} />}
           </g>

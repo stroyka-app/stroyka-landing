@@ -22,7 +22,6 @@ interface Props {
 export function Work({ text, was, done, busy, lines }: Props) {
   const { w, say, paper, money } = text;
   const calm = useCalm();
-  const [hot, setHot] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const added = new Set(was?.new);
 
@@ -32,8 +31,8 @@ export function Work({ text, was, done, busy, lines }: Props) {
   };
 
   return (
-    <ul className="work" onPointerLeave={() => setHot(null)}>
-      {paper.work.map((line) => {
+    <ul className="work">
+      {paper.work.map((line, i) => {
         const isOpen = open === line.id && !done;
         const ask = lines.asks[line.id];
         const error = lines.failed(line.id);
@@ -41,21 +40,30 @@ export function Work({ text, was, done, busy, lines }: Props) {
           <li
             key={line.id}
             className={isOpen ? "open" : undefined}
-            onPointerEnter={(e) => e.pointerType === "mouse" && setHot(line.id)}
           >
-            {hot === line.id && !done && (
-              <motion.i layoutId="hot" className="hot" transition={{ type: "spring", duration: 0.4, bounce: 0.12 }} />
-            )}
+            <motion.i
+              className="rule mv"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.1, delay: Math.min(i, 5) * 0.07, ease: EASE }}
+            />
             <button type="button" disabled={done} aria-expanded={done ? undefined : isOpen} onClick={() => toggle(line.id)}>
-              <span>
+              <motion.span
+                className="mv"
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.12 + Math.min(i, 5) * 0.07, ease: EASE }}
+              >
                 <bdi>{line.text}</bdi>
                 {added.has(line.id) && <mark>{w.newL}</mark>}
-              </span>
+              </motion.span>
               {line.price !== undefined && <b>{money(line.price)}</b>}
               {!done && (
                 <em>
+                  <span>{w.askL}</span>
                   <Icon name="ask" />
-                  <span className="sr">{w.askL}</span>
                 </em>
               )}
             </button>

@@ -5,29 +5,29 @@ import { parse, type AtRule, type Container, type Declaration, type Rule } from 
 // it up, then add it here or give it a fallback.
 
 const KNOWN = new Set(
-  `align-items animation ascent-override background background-color border border-bottom border-collapse border-radius border-top bottom
+  `align-content align-items animation ascent-override background background-color border border-bottom border-collapse border-radius border-top bottom
   box-shadow box-sizing break-inside clip-path color content cursor descent-override display fill flex flex-direction
-  flex-wrap font font-display font-family font-size font-stretch font-style font-variant-numeric font-weight gap
-  grid-column grid-row grid-template-columns height inset isolation justify-content justify-self left letter-spacing
+  flex-wrap font font-display font-family font-size font-stretch font-style font-variant-numeric font-variation-settings font-weight gap
+  column-gap grid-column grid-row grid-template-columns height inset isolation justify-content justify-items justify-self left letter-spacing
   line-gap-override line-height list-style margin margin-block margin-bottom margin-left margin-top max-height max-width
   min-height min-width opacity order outline outline-color outline-offset overflow overflow-wrap padding padding-bottom
-  padding-left padding-right padding-top place-items pointer-events position right row-gap size size-adjust src stroke
-  stroke-dasharray stroke-linecap stroke-linejoin stroke-width text-align text-decoration text-transform
-  text-underline-offset top touch-action transform transition unicode-range vector-effect vertical-align visibility
+  padding-left padding-right padding-top place-items pointer-events position right row-gap scroll-padding size size-adjust src stroke
+  stroke-dasharray stroke-linecap stroke-linejoin stroke-width text-align text-decoration text-decoration-color text-decoration-thickness text-transform
+  text-underline-offset top touch-action transform transform-origin transition transition-delay unicode-range vector-effect vertical-align visibility
   white-space width word-break z-index`.split(/\s+/),
 );
 /** Too new, and nothing is lost without them. container-type: the drawing stays as a scrap. */
 const HARMLESS = new Set(["container-type", "overscroll-behavior", "resize", "scrollbar-width", "text-size-adjust", "text-wrap"]);
 /** Known to 15.0 under the older name only, which has to stand in the same rule. */
-const PREFIXED = new Set(["appearance", "backdrop-filter", "print-color-adjust"]);
+const PREFIXED = new Set(["appearance", "backdrop-filter", "print-color-adjust", "user-select"]);
 
 const FUNCTIONS = new Set(
-  `blur calc clamp cubic-bezier env format inset linear-gradient local max min minmax radial-gradient rgba scale translateX translateY
+  `blur calc clamp cubic-bezier env format inset linear-gradient local max min minmax radial-gradient repeat rgba rotate scale translateX translateY
   url var`.split(/\s+/),
 );
 const UNITS = new Set(["%", "ch", "deg", "em", "fr", "in", "ms", "px", "rem", "s", "vh", "vw"]);
 const PSEUDOS = new Set(
-  `:after :before :checked :disabled :empty :first-child :focus :focus-within :hover :last-child :not :nth-last-child :root
+  `:active :after :before :checked :disabled :empty :first-child :focus :focus-within :hover :last-child :not :nth-child :nth-last-child :root
   ::placeholder ::-moz-placeholder`.split(/\s+/),
 );
 const AT_RULES = new Set(["font-face", "keyframes", "media", "page", "supports"]);
@@ -61,11 +61,14 @@ function inRule(rule: Rule): string[] {
   if (parent?.type === "atrule" && parent.name === "keyframes") return [];
   const pseudos = (selector: string) => [...selector.matchAll(/::?[a-z-]+/g)].map((m) => m[0]);
   const visible = rule.selectors.filter((s) => s.includes(":focus-visible"));
+  const having = rule.selectors.filter((s) => s.includes(":has("));
   return [
     ...(rule.selector.includes("&") || rule.nodes.some((n) => n.type === "rule") ? [`nested: ${rule.selector}`] : []),
     // 15.4: the browser's own ring stands in. But one unknown selector drops the whole rule.
     ...(visible.length > 0 && visible.length < rule.selectors.length ? [`:focus-visible not by itself: ${rule.selector}`] : []),
-    ...pseudos(rule.selector).filter((p) => p !== ":focus-visible" && !PSEUDOS.has(p)),
+    // 15.4: the bar stays while a question is written. Not together with others either.
+    ...(having.length > 0 ? [`:has: ${rule.selector}`] : []),
+    ...pseudos(rule.selector).filter((p) => p !== ":focus-visible" && p !== ":has" && !PSEUDOS.has(p)),
   ];
 }
 

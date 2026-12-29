@@ -6,6 +6,7 @@ import type { View } from "@/lib/estimate/schema";
 import { EASE } from "./motion";
 import { Roll } from "./Roll";
 import type { Text } from "./text";
+import { useLight } from "./useLight";
 import { WithoutScript } from "./WithoutScript";
 
 /** The length of the price sets its size: it always fits on one line. */
@@ -24,14 +25,17 @@ export function PriceCard({ view, text, children, ref }: Props) {
   const { was, snapshot: s, state } = view;
   const expired = state === "expired";
   const before = was?.total_with_tax;
+  const light = useLight();
   return (
     <aside ref={ref}>
       <motion.div
         className="card mv"
+        {...light.card}
         initial={{ opacity: 0, y: 36 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.45, ease: EASE }}
       >
+        <motion.i className="shine" style={light.shine} aria-hidden="true" />
         <p className="lab">{w.total}</p>
         <p className="price" style={sized(price)}>
           <Roll text={price} />

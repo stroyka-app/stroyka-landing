@@ -1,0 +1,112 @@
+/* What answers to the hand: the work, line by line, the steps with their drawings, the light on the
+   price, the lamps in the house. Everything here also stands well when nothing moves. */
+h2 { font-size: 31px; line-height: 1.08; letter-spacing: -0.035em; }
+
+/* The work. */
+.work { position: relative; margin: 18px 0 0; }
+.work li { position: relative; transition: opacity 0.35s; }
+.work li > .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(23, 56, 43, 0.2); transform-origin: 0 50%; }
+.work li > button { font: 480 21px/1.28 var(--flex); letter-spacing: -0.018em; padding: 20px 0; }
+.work li bdi, .work mark { display: inline-block; transition: transform 0.45s var(--out); }
+.work em {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 99px;
+  background: #E3EADF;
+  color: var(--forest);
+  font: 500 15px/1 var(--sans);
+  letter-spacing: 0;
+}
+.work em span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.work em .ic { width: 18px; height: 18px; }
+
+.out { margin-top: 40px; }
+
+/* The steps. */
+.steps { gap: 12px; margin-top: 22px; }
+.steps li { align-items: center; gap: 18px; padding: 18px 20px 18px 14px; border-radius: 22px; background: var(--tone); }
+.steps li:nth-child(1) { --tone: #DCE9DD; }
+.steps li:nth-child(2) { --tone: #F9E7C2; }
+.steps li:nth-child(3) { --tone: #DDE6EC; }
+.steps p { padding: 0; font-size: 16px; line-height: 1.42; }
+.sketch { flex: none; width: 104px; height: auto; overflow: visible; }
+
+/* The smallest phones: beside the drawing a long word still stands whole. */
+@media (max-width: 359px) {
+  .steps li { gap: 12px; }
+  .sketch { width: 80px; }
+}
+
+/* Who is talking. */
+.talk .faced { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; }
+.talk .faced > span { grid-column: 2; }
+.face {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  color: #F9E7C2;
+  font: 600 15px/1 var(--flex);
+  letter-spacing: 0.01em;
+}
+
+/* The light on the card (useLight.ts). */
+.shine { position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; }
+
+/* The house while it is a drawing (Lamps.tsx). */
+.lamp .near { opacity: 0; transition: opacity 1.4s ease 0.25s; }
+.lamp.on .near { opacity: 1; transition: opacity 0.25s ease; }
+
+/* With a mouse the button to ask lies on the line under the row: it takes no room from the words or the
+   price, whatever their length, and covers neither. */
+@media (hover: hover) and (pointer: fine) {
+  .work:hover li:not(:hover):not(.open) { opacity: 0.42; }
+  .work li:hover { z-index: 1; }
+  .work li > button:not(:disabled):hover bdi, .work li > button:not(:disabled):hover mark { transform: translateX(14px); }
+  .work em {
+    position: absolute;
+    right: 0;
+    bottom: -19px;
+    opacity: 0;
+    transform: translateY(8px);
+    padding: 0 16px 0 18px;
+    gap: 10px;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.4s var(--out);
+  }
+  .work em span { position: static; width: auto; height: auto; clip-path: none; }
+  /* Pressed itself while it shows: its lower half lies over the next row. */
+  .work li:hover em { opacity: 1; transform: none; pointer-events: auto; }
+  /* By itself: Safari before 15.4 drops a whole rule with :focus-visible in it. */
+  .work button:focus-visible em { opacity: 1; transform: none; }
+  /* The field to ask in is open: there is nothing left to offer. */
+  .work li.open button em { opacity: 0; transform: translateY(8px); pointer-events: none; }
+}
+
+@media (min-width: 900px) {
+  h2 { font-size: clamp(38px, 3.3vw, 54px); letter-spacing: -0.042em; }
+  section { margin-top: 104px; }
+  section:first-child { margin-top: 64px; }
+  .work { margin: 26px 0 0; }
+  .work li > button { font-size: clamp(25px, 2vw, 33px); line-height: 1.2; letter-spacing: -0.028em; padding: 27px 0; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+  .steps li { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 34px; padding: 26px 24px 26px; border-radius: 26px; min-height: 270px; }
+  .steps p { font-size: 17px; max-width: none; }
+  .talk p { font-size: 18px; padding: 15px 22px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 0; gap: 22px; padding: 18px 24px 18px 16px; }
+  .sketch { width: 120px; }
+}
+@media (min-width: 1200px) {
+  /* Each drawing starts where the words under it start. */
+  .sketch { width: 190px; margin-left: -14px; }
+  .steps li:nth-child(2) .sketch { margin-left: -38px; }
+  .steps li:nth-child(3) .sketch { margin-left: -62px; }
+}

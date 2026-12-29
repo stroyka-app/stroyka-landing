@@ -98,7 +98,7 @@ test("a name inside a sentence stands in the line, not as a part set apart", asy
     page.evaluate(() =>
       [...document.querySelectorAll("bdi")]
         .map((b) => b.parentElement!)
-        .filter((p) => /flex|grid/.test(getComputedStyle(p).display) && p.childNodes.length > 1)
+        .filter((p) => /flex|grid/.test(getComputedStyle(p).display) && [...p.childNodes].some((c) => c.nodeName !== "BDI" && c.textContent))
         .map((p) => p.textContent),
     );
   await open(page, e.path);

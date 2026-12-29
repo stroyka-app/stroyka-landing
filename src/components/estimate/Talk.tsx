@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { day } from "@/lib/estimate/format";
 import type { View } from "@/lib/estimate/schema";
 import { Day } from "./Day";
+import { initials } from "./initials";
 import { EASE } from "./motion";
 import type { Text } from "./text";
 import type { Aside } from "./useAnswers";
@@ -30,6 +31,7 @@ export function Talk({ view, text, draft, moved, asides, onDraft, onSend, busy, 
   const { w, say, paper, lang } = text;
   const note = paper.note ? [{ from: "company" as const, text: paper.note, line: undefined, at: view.snapshot.date }] : [];
   const messages = [...note, ...view.chat];
+  const face = initials(view.company.name);
   return (
     <section ref={ref}>
       <h2>{w.msgs}</h2>
@@ -41,11 +43,16 @@ export function Talk({ view, text, draft, moved, asides, onDraft, onSend, busy, 
             {messages.map((m, i) => (
               <motion.li
                 key={i}
-                className={m.from === "client" ? "me mv" : "mv"}
+                className={m.from === "client" ? "me mv" : face ? "faced mv" : "mv"}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: EASE }}
               >
+                {m.from !== "client" && face && (
+                  <i className="face" aria-hidden="true">
+                    {face}
+                  </i>
+                )}
                 <p>
                   {m.line && say(w.about, { x: m.line })}
                   <bdi>{m.text}</bdi>

@@ -26,6 +26,7 @@ import { useAnswers } from "./useAnswers";
 import { useEstimate } from "./useEstimate";
 import { useReport } from "./useReport";
 import { useSeen } from "./useSeen";
+import { useWriting } from "./useWriting";
 import { Work } from "./Work";
 
 /** How much stands in the header decides how soon it gives way on a low screen (css/small.css). */
@@ -64,6 +65,7 @@ function Page({ code, view, ...page }: PageProps) {
   const text = textOf(view);
   const { w, say, paper } = text;
   const calm = useCalm();
+  const writing = useWriting();
   const { state, version, snapshot: s } = view;
   const approved = state === "approved";
   const expired = state === "expired";
@@ -147,7 +149,7 @@ function Page({ code, view, ...page }: PageProps) {
 
   return (
     <>
-      <div className={done ? "page yes" : problem ? "page told" : "page"} inert={(playing && approved) || open !== null}>
+      <div className={`page${done ? " yes" : problem ? " told" : ""}${writing ? " writing" : ""}`} inert={(playing && approved) || open !== null}>
         {done ? (
           <Done view={view} text={text} copyHref={copyHref} focus={cameNow} />
         ) : (

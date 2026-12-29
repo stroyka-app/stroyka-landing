@@ -9,6 +9,7 @@ import "./css/done.css";
 import "./css/foot.css";
 import "./css/wide.css";
 import "./css/small.css";
+import "./css/life.css";
 import "./css/still.css";
 
 /** Fonts and styles of the client's page, for the page and for its error screen. */

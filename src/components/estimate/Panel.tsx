@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useIsPresent } from "motion/react";
 import { Icon } from "./Icon";
+import { useKeyboard } from "./useKeyboard";
 
 const SLIDE = { type: "spring" as const, duration: 0.5, bounce: 0 };
 const REACHABLE = "button:not(:disabled), input, textarea, a[href]";
@@ -21,6 +22,7 @@ interface Props {
  */
 export function Panel({ children, onClose, closeLabel, opener }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  useKeyboard(ref);
   const close = useRef(onClose);
   useEffect(() => {
     close.current = onClose;

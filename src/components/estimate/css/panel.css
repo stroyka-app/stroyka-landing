@@ -11,6 +11,15 @@
   border-radius: 26px 26px 0 0;
   padding: 30px 22px calc(22px + env(safe-area-inset-bottom));
 }
+/* A keyboard is open (useKeyboard.ts): the sheet hangs from the top of what is seen, its ground runs on
+   behind the keys, and the last button can still be scrolled above them. */
+.panel.typing {
+  top: calc(var(--seen-top, 0px) + max(10px, env(safe-area-inset-top)));
+  max-height: none;
+  /* 92px: Safari's own bar with the arrows and the address lies over the last of what is seen. */
+  padding-bottom: calc(var(--keys, 0px) + 92px);
+  scroll-padding: 76px 0 calc(var(--keys, 0px) + 92px);
+}
 .panel h2 { padding-right: 52px; font-size: 28px; }
 .panel .mute { margin-top: 8px; }
 .x {
