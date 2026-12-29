@@ -13,6 +13,12 @@ const TITLES: Record<string, string> = {
   short: "Deck",
   words: "Реконструкция и водоснабжение",
   long: LONG.snapshot!.title!,
+  "capital EN": "WHOLE HOUSE WATERPROOFING",
+  "capital RU": "ГИДРОИЗОЛЯЦИЯ ФУНДАМЕНТА",
+  "capital ES": "REMODELACIÓN DE COCINA",
+  "M and W": "WWMMWWMMWW mmwwmmwwmmww",
+  emoji: "🏠🔨🪚🚿🛁🪟🚪👨‍👩‍👧❤️🇺🇸 Deck",
+  chinese: "厨房翻新和浴室防水工程项目",
   word: "Abschlussbeschichtungsarbeitenverzeichnisse",
 };
 
@@ -35,6 +41,8 @@ const broken = (page: Page) =>
         const probe = document.createElement("span");
         probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
         probe.textContent = word;
+        // A title gets smaller first, down to 24px. Only what is too wide even then may break.
+        if (el.closest("h1")) probe.style.fontSize = `${Math.min(24, parseFloat(getComputedStyle(el).fontSize))}px`;
         el.append(probe);
         const wide = probe.getBoundingClientRect().width;
         probe.remove();

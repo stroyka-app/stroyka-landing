@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { WayBack } from "@/components/estimate/WayBack";
+import { NOWHERE } from "@/lib/estimate/path";
 import { readEstimate } from "@/lib/estimate/read";
 
 // The client's page of an estimate. A layout of its own: none of the website's analytics, pixels,
@@ -25,10 +28,13 @@ export default async function EstimateLayout({
   children: React.ReactNode;
   params: Promise<{ code: string }>;
 }) {
-  const read = await readEstimate((await params).code);
+  const { code } = await params;
+  const read = await readEstimate(code);
+  const nowhere = NOWHERE.endsWith(`/${code}`);
   const evening = read.kind === "estimate" && read.view.state === "approved";
   return (
     <html lang={read.lang} data-top={evening ? "evening" : "morning"} data-bottom={evening ? "evening" : "bone"}>
+      <head>{nowhere && <WayBack nonce={(await headers()).get("x-nonce") ?? undefined} />}</head>
       <body>{children}</body>
     </html>
   );

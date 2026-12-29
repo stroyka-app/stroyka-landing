@@ -14,7 +14,9 @@ export const test = base.extend<{ guard: void }>({
       page.on("console", (m) => {
         if (/Content.Security.Policy|hydrat|Minified React error/i.test(m.text())) refused.push(m.text());
       });
-      page.on("pageerror", (e) => refused.push(e.message));
+      // WebKit calls it an error when a page is left while it reads its own estimate.
+      const left = /\/api\/e due to access control checks\.$/;
+      page.on("pageerror", (e) => void (left.test(e.message) || refused.push(e.message)));
       await use();
       expect(outside, "requests to another host").toEqual([]);
       expect(refused, "refused or broken").toEqual([]);

@@ -58,10 +58,9 @@ h1 {
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-/* The largest title whose longest word (--w letters) still stands on one line of --col. The widest
-   word in our languages takes 0.53 of the letter size for each letter. Below 24px a word may break:
-   that one is longer than any line. */
-.hero h1 { font-size: max(min(24px, var(--big)), min(var(--big), var(--col)/(var(--w)*0.56 + 0.3))); }
+/* The largest title whose longest word still stands on one line of --col. --w: the width of that word
+   in letter sizes (longest.ts). Below 24px a word may break: that one is longer than any line. */
+.hero h1 { font-size: max(min(24px, var(--big)), min(var(--big), var(--col)/(var(--w) + 0.3))); }
 h2 { font: 560 25px/1.2 var(--flex); font-stretch: 106%; letter-spacing: -0.025em; }
 h3 { font-size: 15px; font-weight: 600; }
 .mute { color: var(--mute); }

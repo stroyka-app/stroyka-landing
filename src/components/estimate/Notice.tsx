@@ -3,7 +3,7 @@
 import type { Lang } from "@/lib/estimate/schema";
 import { WORDS } from "@/lib/estimate/words";
 import { Pull } from "./Pull";
-import { longest } from "./Rise";
+import { longest } from "./longest";
 
 /**
  * The page without an estimate. "gone": an unknown, closed or mistyped link, always the same words,

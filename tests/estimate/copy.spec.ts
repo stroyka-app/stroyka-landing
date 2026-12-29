@@ -238,4 +238,71 @@ test.describe("the address on the paper", () => {
     expect(during).toBe("/e");
     expect(await address(page)).toBe(`${e.path}/copy`);
   });
+
+  /** Leaves the page as it stands while the printer works: print() answers nothing. */
+  const hidden = async (page: Page, path: string) => {
+    await stub(page, false);
+    await page.goto(`${path}/copy`);
+    await expect.poll(() => address(page)).toBe("/e");
+  };
+
+  test("a reload while it is hidden leads back to the copy, and nothing else is shown", async ({ page }) => {
+    const e = await putEstimate({});
+    await page.addInitScript(() => {
+      new MutationObserver(() => {
+        const h1 = document.querySelector<HTMLElement>("h1");
+        if (h1?.textContent?.includes("available") && h1.checkVisibility()) console.log("SHOWN");
+      }).observe(document, { childList: true, subtree: true });
+    });
+    const shown: string[] = [];
+    page.on("console", (m) => void (m.text() === "SHOWN" && shown.push(m.text())));
+    await hidden(page, e.path);
+    await page.reload().catch(() => undefined);
+    await expect(page.locator(".sheet")).toBeVisible();
+    await expect.poll(() => address(page), { timeout: 6000 }).toBe(`${e.path}/copy`);
+    expect(shown).toEqual([]);
+    expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie.includes("copy")])).toEqual([0, 0, false]);
+    expect(await page.evaluate(() => JSON.stringify(history.state) ?? "")).not.toContain("estimateCopy");
+  });
+
+  test("going away while it is hidden, back and forward: the copy", async ({ page }) => {
+    const e = await putEstimate({});
+    await page.goto(e.path);
+    await hidden(page, e.path);
+    await page.goBack();
+    await expect(page.locator(".hero h1")).toContainText("Kitchen remodel");
+    await page.goForward().catch(() => undefined);
+    await expect(page.locator(".sheet")).toBeVisible();
+    await expect.poll(() => address(page), { timeout: 6000 }).toBe(`${e.path}/copy`);
+  });
+
+  test("the way back leads to a copy only", async ({ page }) => {
+    for (const path of ["https://evil.example/", "//evil.example/copy", "/e/../ru/copy", "/pricing", 5]) {
+      await page.goto("/e");
+      await page.evaluate((to) => history.replaceState({ estimateCopy: to }, "", "/e"), path);
+      await page.reload();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("This estimate isn’t available");
+      expect(await address(page)).toBe("/e");
+    }
+  });
+
+  test("printed from the browser's menu, it comes back without afterprint: with the focus, or in time", async ({ page }) => {
+    await page.clock.install();
+    await stub(page, true);
+    const e = await putEstimate({});
+    await page.goto(`${e.path}/copy`);
+    await expect(page.locator(".sheet")).toBeVisible();
+    await page.clock.runFor(5000);
+    expect(await address(page)).toBe(`${e.path}/copy`);
+    const send = (name: string) => page.evaluate((n) => void window.dispatchEvent(new Event(n)), name);
+    await send("beforeprint");
+    expect(await address(page)).toBe("/e");
+    await send("focus");
+    expect(await address(page)).toBe(`${e.path}/copy`);
+    await send("beforeprint");
+    await page.clock.runFor(30_000);
+    expect(await address(page), "the preview may still be open").toBe("/e");
+    await page.clock.runFor(31_000);
+    expect(await address(page)).toBe(`${e.path}/copy`);
+  });
 });

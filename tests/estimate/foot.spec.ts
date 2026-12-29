@@ -69,14 +69,16 @@ test("phone and email: links when they can be used, text when not, nothing when 
   await expect(ways).toHaveCount(0);
 });
 
-test("the name of the maker is as wide as the page's text, at every size, and not on the copy", async ({ page }) => {
+test("the name of the maker: on a phone as wide as the page's text, on a wide window small; not on the copy", async ({ page }) => {
   await page.addInitScript(() => void (window.print = () => undefined));
   const e = await putEstimate();
   await open(page, e.path);
   for (const width of [320, 390, 768, 900, 1280, 1920, 2560]) {
     await page.setViewportSize({ width, height: 800 });
     const [mark, line] = await page.evaluate(() => [".wm text", ".ln"].map((s) => document.querySelector(s)!.getBoundingClientRect()));
-    expect(Math.abs(mark.width / line.width - 1), `${width}`).toBeLessThan(0.02);
+    const wide = width < 900 ? line.width : 420;
+    expect(Math.abs(mark.width / wide - 1), `${width}`).toBeLessThan(0.02);
+    expect(Math.abs(mark.left - line.left), `${width}`).toBeLessThan(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
   await page.goto(`${e.path}/copy`);
