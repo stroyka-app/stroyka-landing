@@ -39,6 +39,3 @@ export function estimateHeaders(csp: string): Record<string, string> {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   };
 }
-
-/** A redirect has nothing to run or to load. */
-export const REDIRECT_CSP = "default-src 'none'; frame-ancestors 'none'";

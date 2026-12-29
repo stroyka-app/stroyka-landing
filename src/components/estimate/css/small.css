@@ -1,14 +1,15 @@
 /* On a phone the whole amount stands above the bar at the bottom when the page opens. All of it is
    measured in svh, the height that is left with Safari's bars showing: it does not change while
-   scrolling. From 760px on the header is as approved. Below, in this order: the drawing gets lower,
-   then the gaps, then the title; the drawing goes only when it would be a scrap. */
+   scrolling. From 760px on, or 840px with much to say, the header is as approved. Below, in this
+   order: the drawing gets lower, then the gaps, then the title; the drawing goes only when it would
+   be a scrap. */
 @media (max-width: 899px) {
   .hero {
-    /* 1px or more below 760px of height, otherwise nothing. */
-    --short: clamp(0px, (760px - 100svh) * 1000, 100000px);
+    /* 1px or more on a low screen, otherwise nothing. */
+    --short: clamp(0px, (var(--low, 760px) - 100svh) * 1000, 100000px);
     --drawing: min(200px, (100vw - 44px) * 0.45);
     /* The bar, the card down to the amount, less what the card overlaps, and a little air. */
-    --free: calc(100svh - 84px - env(safe-area-inset-bottom) - 61px - 5px);
+    --free: calc(100svh - 84px - env(safe-area-inset-bottom) - 61px - 5px - var(--told, 0px));
     gap: clamp(8px, 8px + (100svh - 560px) * 0.1, 18px);
     padding-bottom: clamp(66px, 66px + (100svh - 560px) * 0.25, 92px);
   }
@@ -23,6 +24,7 @@
     font-size: min(clamp(42px, 12vw, 62px), max(30px, 34px + (100svh - 553px) * 0.115));
   }
   /* Much to say (Estimate.tsx): gaps and title give way earlier, so that the drawing can stay. */
+  .hero.full { --low: 840px; }
   .hero.full:not(.done) {
     gap: clamp(8px, 8px + (100svh - 680px) * 0.125, 18px);
     padding-bottom: clamp(66px, 66px + (100svh - 680px) * 0.325, 92px);
@@ -49,6 +51,13 @@
   @container (max-height: 39px) {
     .house { visibility: hidden; }
   }
+}
+
+/* The bar is two lines higher while it tells that an answer did not go through. The drawing makes
+   room for them, not the amount. */
+@media (max-width: 899px) {
+  .page.told { --told: 58px; }
+  .page.told .hero.full { --low: 900px; }
 }
 
 @media (max-width: 359px) {

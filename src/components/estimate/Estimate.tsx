@@ -147,7 +147,7 @@ function Page({ code, view, busy, answer }: PageProps) {
 
   return (
     <>
-      <div className={done ? "page yes" : "page"} inert={(playing && approved) || open !== null}>
+      <div className={done ? "page yes" : problem ? "page told" : "page"} inert={(playing && approved) || open !== null}>
         {done ? (
           <Done view={view} text={text} copyHref={copyHref} focus={cameNow} />
         ) : (

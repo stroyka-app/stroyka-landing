@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
-import { createNonce, estimateCsp, estimateHeaders, REDIRECT_CSP } from "./lib/estimate/headers";
+import { createNonce, estimateCsp, estimateHeaders } from "./lib/estimate/headers";
 import { isEstimatePage, isEstimatePath, NOWHERE } from "./lib/estimate/path";
 import { GEO_COOKIE } from "./lib/geo";
 
@@ -51,15 +51,10 @@ function estimate(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
   const nonce = createNonce();
   const csp = estimateCsp(nonce, process.env.NODE_ENV === "development");
-  const send = (response: NextResponse, policy = csp) => {
-    Object.entries(estimateHeaders(policy)).forEach(([k, v]) => response.headers.set(k, v));
+  const send = (response: NextResponse) => {
+    Object.entries(estimateHeaders(csp)).forEach(([k, v]) => response.headers.set(k, v));
     return response;
   };
-  if (pathname.endsWith("/")) {
-    const url = new URL(request.url);
-    url.pathname = pathname.replace(/\/+$/, "");
-    return send(NextResponse.redirect(url, 308), REDIRECT_CSP);
-  }
   // Opening does nothing, and there is nothing to post here: answers go to /api/e.
   if (request.method !== "GET" && request.method !== "HEAD") {
     return send(new NextResponse(null, { status: 405, headers: { Allow: "GET, HEAD" } }));

@@ -25,8 +25,7 @@ test("codes and addresses", () => {
 test("the website's own headers skip exactly the estimate's addresses", () => {
   const rule = new RegExp(`^${EXCEPT_ESTIMATES}$`);
   for (const yes of ["/", "/es", "/en/start", "/estimate", "/api/e", "/e.png"]) expect(rule.test(yes), yes).toBe(true);
-  // A path that ends with a slash is only a redirect.
-  for (const no of ["/e", "/e/x", "/ru/e/x", "/start/"]) expect(rule.test(no), no).toBe(false);
+  for (const no of ["/e", "/e/x", "/ru/e/x"]) expect(rule.test(no), no).toBe(false);
 });
 
 test("headers: a nonce of its own each time, nothing from another host, nothing inline", () => {

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { dialog, expect, open, test, visible } from "./page";
+import { approveButton, dialog, expect, open, test, visible, WRONG } from "./page";
 import { type Changes, LONG, putEstimate, RUSSIAN, SPANISH } from "./seeds";
 
 // When the page opens, the whole amount stands above the bar with ordinary long data. Only a
@@ -21,7 +21,7 @@ const ORDINARY_LONG: Record<string, Changes> = {
   },
 };
 /** 390 x 664 and 375 x 553 are an iPhone's Safari with its bars showing. */
-const LOW = [[320, 568], [375, 553], [390, 664], [393, 659], [430, 739]] as const;
+const LOW = [[320, 568], [375, 553], [390, 664], [393, 659], [430, 739], [390, 761], [412, 780], [412, 839]] as const;
 
 const box = async (page: Page, selector: string) => (await page.locator(selector).first().boundingBox())!;
 
@@ -45,6 +45,25 @@ for (const [lang, changes] of Object.entries(ORDINARY_LONG)) {
     }
   });
 }
+
+test("after a failed try the error by the buttons leaves the amount in sight", async ({ page }) => {
+  for (const [width, height] of [...LOW, [390, 844]] as const) {
+    await page.setViewportSize({ width, height });
+    for (const changes of [{}, ORDINARY_LONG.en]) {
+      const e = await putEstimate(changes);
+      await open(page, e.path);
+      await approveButton(page).click();
+      await page.getByRole("button", { name: "Type it instead" }).click();
+      await e.next("down");
+      await approveButton(page).click();
+      await expect(dialog(page).getByText(WRONG)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(page.locator(".bar .err")).toBeVisible();
+      await expectAmountAboveBar(page, `${width} x ${height}, ${changes === ORDINARY_LONG.en ? "long" : "short"}`);
+    }
+  }
+});
 
 test("one extreme value alone needs no scroll", async ({ page }) => {
   const { title, client } = LONG.snapshot!;

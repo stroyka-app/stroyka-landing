@@ -91,30 +91,20 @@ test("other methods are refused", async ({ request }) => {
   expect((await request.get("/api/e")).status()).toBe(405);
 });
 
-test("a slash at the end, and capitals: under the estimate's headers too", async ({ request }) => {
+test("a slash at the end leads to the page under its headers, and capitals have them too", async ({ request }) => {
   const e = await putEstimate();
-  const get = (path: string) => request.get(path, { maxRedirects: 0 });
-  for (const path of [`${e.path}/`, `${e.path}/copy/`, `/ru${e.path}/`, "/e/a.b/", "/e/"]) {
-    const res = await get(path);
-    expect(res.status(), path).toBe(308);
-    expect(res.headers().location, path).toBe(path.slice(0, -1));
-    expect(res.headers(), path).toMatchObject({
-      "cache-control": "no-store",
-      "referrer-policy": "no-referrer",
-      "x-robots-tag": "noindex, nofollow",
-      "x-frame-options": "DENY",
-      "x-content-type-options": "nosniff",
-      "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
-    });
-  }
+  // The redirect itself is Next's own, the same as for the whole website.
+  const redirect = await request.get(`${e.path}/`, { maxRedirects: 0 });
+  expect(redirect.status()).toBe(308);
+  expect(redirect.headers().location).toBe(e.path);
+  const page = await request.get(`${e.path}/`);
+  expect(page.status()).toBe(200);
+  expect(new URL(page.url()).pathname).toBe(e.path);
+  expect(await page.text()).toContain("Whitfield Carpentry");
+  expectHeaders(page);
   for (const path of ["/E/a.b", "/RU/E/a.b", `/E/${e.code}`]) {
-    const res = await get(path);
+    const res = await request.get(path, { maxRedirects: 0 });
     expect(res.status(), path).toBe(404);
     expectHeaders(res);
   }
-  // The website's own stay as they were.
-  const other = await get("/start/?utm_source=x");
-  expect(other.status()).toBe(308);
-  expect(other.headers().location).toBe("/start?utm_source=x");
-  expect(other.headers()["content-security-policy"]).toBeUndefined();
 });
