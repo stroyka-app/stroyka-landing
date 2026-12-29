@@ -1,0 +1,25 @@
+/* Everything that moves carries the class mv and, in --o, how visible it is in the end. Here it is
+   shown in its final state at once: for people who asked for less motion, and for a page whose
+   scripts never came (after 6 seconds; with scripts switched off StillWithoutScript does it now). */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .mv { opacity: var(--o, 1) !important; transform: none !important; stroke-dasharray: none !important; }
+  .dg i { visibility: visible; }
+  .dg b { display: none; }
+}
+
+@keyframes still { to { opacity: var(--o, 1); transform: none; stroke-dasharray: none; } }
+@keyframes seen { to { visibility: visible; } }
+@keyframes unseen { to { visibility: hidden; } }
+html:not([data-live]) .mv { animation: still 1ms 6s forwards; }
+html:not([data-live]) .dg i { animation: seen 1ms 6s forwards; }
+html:not([data-live]) .dg b { animation: unseen 1ms 6s forwards; }

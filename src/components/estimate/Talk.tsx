@@ -1,0 +1,66 @@
+"use client";
+
+import type { Ref } from "react";
+import { motion } from "motion/react";
+import { day } from "@/lib/estimate/format";
+import type { View } from "@/lib/estimate/schema";
+import { Day } from "./Day";
+import { EASE } from "./motion";
+import type { Text } from "./text";
+import { Write } from "./Write";
+
+interface Props {
+  view: View;
+  text: Text;
+  draft: string;
+  onDraft: (words: string) => void;
+  onSend: () => void;
+  busy: boolean;
+  error?: string;
+  ref?: Ref<HTMLElement>;
+}
+
+/** Questions and answers. The contractor's note is the first message. Always plain text. */
+export function Talk({ view, text, draft, onDraft, onSend, busy, error, ref }: Props) {
+  const { w, say, paper, lang } = text;
+  const note = paper.note ? [{ from: "company" as const, text: paper.note, line: undefined, at: view.snapshot.date }] : [];
+  const messages = [...note, ...view.chat];
+  return (
+    <section ref={ref}>
+      <h2>{w.msgs}</h2>
+      {messages.length === 0 && <p className="mute">{w.none}</p>}
+      {messages.length > 0 && (
+        <ol className="talk">
+          {messages.map((m, i) => (
+            <motion.li
+              key={i}
+              className={m.from === "client" ? "me mv" : "mv"}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: EASE }}
+            >
+              <p>{m.line ? say(w.about, { x: m.line }) + m.text : m.text}</p>
+              <span>
+                {m.from === "client" ? w.you : view.company.name}
+                {day(m.at, lang) && (
+                  <>
+                    , <Day at={m.at} lang={lang} style="short" />
+                  </>
+                )}
+              </span>
+            </motion.li>
+          ))}
+        </ol>
+      )}
+      <Write
+        label={say(w.ph)}
+        sendLabel={w.send}
+        value={draft}
+        onChange={onDraft}
+        onSend={onSend}
+        busy={busy}
+        error={error}
+      />
+    </section>
+  );
+}

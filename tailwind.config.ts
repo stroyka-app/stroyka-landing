@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  // The client's estimate has its own style sheet; its class names are not Tailwind's.
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}", "!./src/components/estimate/**", "!./src/lib/estimate/**", "!./src/app/e/**"],
   theme: {
     extend: {
       colors: {

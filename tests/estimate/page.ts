@@ -1,0 +1,55 @@
+import { expect, test as base, type Locator, type Page } from "@playwright/test";
+import { SIGNATURE } from "./seeds";
+
+/** Every test: nothing may leave our own site, and nothing may be refused by our own headers. */
+export const test = base.extend<{ guard: void }>({
+  guard: [
+    async ({ page, baseURL }, use) => {
+      const outside: string[] = [];
+      const refused: string[] = [];
+      page.on("request", (r) => {
+        const url = new URL(r.url());
+        if (/^https?:$/.test(url.protocol) && url.origin !== new URL(baseURL!).origin) outside.push(r.url());
+      });
+      page.on("console", (m) => {
+        if (/Content.Security.Policy|hydrat|Minified React error/i.test(m.text())) refused.push(m.text());
+      });
+      page.on("pageerror", (e) => refused.push(e.message));
+      await use();
+      expect(outside, "requests to another host").toEqual([]);
+      expect(refused, "refused or broken").toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+export { expect };
+
+export const visible = (page: Page, selector: string): Locator => page.locator(selector).filter({ visible: true }).first();
+export const approveButton = (page: Page) => page.getByRole("button", { name: /^Approve \$/ }).filter({ visible: true }).last();
+export const dialog = (page: Page) => page.getByRole("dialog");
+export const approved = (page: Page) => page.getByRole("heading", { level: 1, name: "Approved" });
+export const NOT_SENT = "Not sent. Check your connection and try again.";
+
+export async function open(page: Page, path: string) {
+  await page.goto(path);
+  await expect(page.locator("html[data-live]")).toHaveCount(1);
+}
+
+export async function draw(page: Page) {
+  // The panel slides in: the box is only true once it stands.
+  await expect.poll(async () => page.locator(".panel").evaluate((p) => getComputedStyle(p).transform)).toBe("none");
+  await page.locator(".pad").scrollIntoViewIfNeeded();
+  const box = (await page.locator(".pad svg").boundingBox())!;
+  for (const [first, ...rest] of SIGNATURE) {
+    await page.mouse.move(box.x + first[0], box.y + first[1]);
+    await page.mouse.down();
+    for (const [x, y] of rest) await page.mouse.move(box.x + x, box.y + y);
+    await page.mouse.up();
+  }
+}
+
+/** Opens the panel and signs, up to the last press. */
+export async function sign(page: Page) {
+  await approveButton(page).click();
+  await draw(page);
+}

@@ -1,0 +1,36 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { send } from "@/lib/estimate/send";
+
+const SEEN_AFTER_MS = 2000;
+
+/**
+ * Tells the contractor that this version was opened, once it has been on screen for two seconds.
+ * A tab in the background does not count, nor does a page the browser prepares in advance.
+ */
+export function useSeen(code: string, version: number, off: boolean) {
+  const told = useRef(0);
+  useEffect(() => {
+    if (off) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tell = async () => {
+      if (told.current >= version) return;
+      const before = told.current;
+      told.current = version;
+      const { reply } = await send(code, { do: "seen", version });
+      // Not known whether it arrived: tried again when the page is next looked at.
+      if (reply === "unavailable" && told.current === version) told.current = before;
+    };
+    const look = () => {
+      clearTimeout(timer);
+      if (document.visibilityState === "visible") timer = setTimeout(tell, SEEN_AFTER_MS);
+    };
+    look();
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", look);
+    };
+  }, [code, version, off]);
+}

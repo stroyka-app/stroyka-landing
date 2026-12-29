@@ -1,6 +1,8 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
+import { createNonce, estimateCsp, estimateHeaders } from "./lib/estimate/headers";
+import { isEstimatePage, isEstimatePath, NOWHERE } from "./lib/estimate/path";
 import { GEO_COOKIE } from "./lib/geo";
 
 const intlMiddleware = createMiddleware(routing);
@@ -41,6 +43,33 @@ function missingPage(pathname: string): { locale: string; rest: string[] } | nul
 }
 
 /**
+ * A client's estimate, /e/<code>. No language redirect, no cookie, its own headers, and a nonce per
+ * request: Next reads it from the request's policy and puts it on its scripts. Any other address
+ * under /e, or behind a language, gets the same "not available" page as an unknown code.
+ */
+function estimate(request: NextRequest): NextResponse {
+  const { pathname } = request.nextUrl;
+  const nonce = createNonce();
+  const csp = estimateCsp(nonce, process.env.NODE_ENV === "development");
+  const send = (response: NextResponse) => {
+    Object.entries(estimateHeaders(csp)).forEach(([k, v]) => response.headers.set(k, v));
+    return response;
+  };
+  // Opening does nothing, and there is nothing to post here: answers go to /api/e.
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return send(new NextResponse(null, { status: 405, headers: { Allow: "GET, HEAD" } }));
+  }
+  const headers = new Headers(request.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("Content-Security-Policy", csp);
+  return send(
+    isEstimatePage(pathname)
+      ? NextResponse.next({ request: { headers } })
+      : NextResponse.rewrite(new URL(NOWHERE, request.url), { status: 404, request: { headers } })
+  );
+}
+
+/**
  * next-intl's middleware, plus the visitor's country in a cookie.
  *
  * WHY A COOKIE AND NOT `headers()` IN THE LAYOUT: every page here is
@@ -55,6 +84,7 @@ function missingPage(pathname: string): { locale: string; rest: string[] } | nul
  * to stop us setting someone else's cookies where that needs consent.
  */
 export default function middleware(request: NextRequest) {
+  if (isEstimatePath(request.nextUrl.pathname)) return estimate(request);
   const missing = missingPage(request.nextUrl.pathname);
   const response = missing
     ? NextResponse.rewrite(
@@ -75,5 +105,6 @@ export default function middleware(request: NextRequest) {
 
 export const config = {
   // Match everything except api, next internals, and files with an extension.
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  // Under /e a dot matters too: a mistyped code still needs that page's headers.
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/e/:path*", "/(en|es|ru)/e/:path*"],
 };

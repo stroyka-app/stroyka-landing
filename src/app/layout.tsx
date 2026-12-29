@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
 
+// globals.css is imported by [locale]/layout.tsx, not here: the client's estimate, /e/<code>, has a
+// layout and a look of its own.
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.getstroyka.com"),
 };
