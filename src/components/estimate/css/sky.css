@@ -1,0 +1,77 @@
+/* The light of the page. Morning: mint, honey and sage on bone, the house in forest lines. Once the
+   estimate is approved it is evening: soft greens and a warm light round the house. The colours with
+   no light (…, 0) are the same colour, not "transparent": Safari before 15.4 goes through grey.
+   html[data-top] and [data-bottom]: what stands at the two edges of the page (Edges.tsx). */
+:root { --top: #D3DCC2; }
+html[data-top=evening] { --top: #17382B; }
+html[data-top=bone] { --top: #F4F2EA; }
+/* The same three under .shade, while a panel is open. */
+html[data-dim] { --top: #778271; }
+html[data-dim][data-top=evening] { --top: #11291F; }
+html[data-dim][data-top=bone] { --top: #888E87; }
+/* Safari paints the area round the clock in the colour of body, and the overscroll in that of html. */
+html, body { background-color: var(--top); }
+/* The strip that tells Safari the tone behind its own bar. Safari asks the topmost thing at the edge,
+   so it lies over .bar, and under a panel. Only there: elsewhere it is not shown. */
+.edge {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 12px;
+  background-color: #F4F2EA;
+  pointer-events: none;
+  display: none;
+}
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  .edge { display: block; }
+}
+html[data-bottom=evening] .edge { display: none; }
+
+.page {
+  --near: max(560px, 62vw);
+  background:
+    linear-gradient(180deg, #D3DCC2 0, rgba(211, 220, 194, 0.74) 40px, rgba(211, 220, 194, 0.3) 85px, rgba(211, 220, 194, 0.08) 125px, rgba(211, 220, 194, 0) 170px),
+    linear-gradient(180deg, rgba(244, 242, 234, 0) 0, #F4F2EA 900px, #F4F2EA 100%),
+    radial-gradient(var(--near) 520px at -4% 40px, #B8D4BD 0, rgba(184, 212, 189, 0.55) 55%, rgba(184, 212, 189, 0) 100%),
+    radial-gradient(var(--near) 520px at 106% 60px, #FFD696 0, rgba(255, 214, 150, 0.5) 52%, rgba(255, 214, 150, 0) 100%),
+    radial-gradient(520px 420px at 50% 560px, #CFE1CF 0, rgba(207, 225, 207, 0) 100%),
+    #F1EDE1;
+}
+.page.yes { background: #F4F2EA; }
+
+.hero {
+  color: var(--ink);
+  --sky: #EDEEDD;
+  --pencil: #17382B;
+}
+.hero h1 { color: var(--forest); }
+.hero.done {
+  color: var(--ivory);
+  --sky: #17382B;
+  --pencil: #F6F3EA;
+  background:
+    linear-gradient(180deg, #17382B 0, rgba(23, 56, 43, 0.74) 40px, rgba(23, 56, 43, 0.3) 85px, rgba(23, 56, 43, 0.08) 125px, rgba(23, 56, 43, 0) 170px),
+    radial-gradient(60% 55% at 50% 30%, rgba(255, 206, 120, 0.16), rgba(255, 206, 120, 0) 72%),
+    radial-gradient(70% 70% at 0 0, rgba(138, 170, 145, 0.3), rgba(138, 170, 145, 0) 70%),
+    linear-gradient(180deg, #143126 0, #17382B 55%, #1E4636 100%);
+}
+.hero.done h1 { color: var(--ivory); }
+.hero.done :focus-visible { outline-color: var(--ivory); }
+
+@media (min-width: 900px) {
+  .page {
+    background:
+      linear-gradient(180deg, rgba(244, 242, 234, 0) 0, #F4F2EA 1100px, #F4F2EA 100%),
+      radial-gradient(max(900px, 62vw) 760px at 2% 0, #B8D4BD 0, rgba(184, 212, 189, 0.5) 55%, rgba(184, 212, 189, 0) 100%),
+      radial-gradient(max(900px, 62vw) 760px at 98% 40px, #FFD696 0, rgba(255, 214, 150, 0.45) 52%, rgba(255, 214, 150, 0) 100%),
+      #F1EDE1;
+  }
+  .hero.done {
+    background:
+      radial-gradient(60% 55% at 74% 62%, rgba(255, 206, 120, 0.2), rgba(255, 206, 120, 0) 72%),
+      radial-gradient(70% 70% at 0 0, rgba(138, 170, 145, 0.3), rgba(138, 170, 145, 0) 70%),
+      linear-gradient(180deg, #143126 0, #17382B 55%, #1E4636 100%);
+  }
+}

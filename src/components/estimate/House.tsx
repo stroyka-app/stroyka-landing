@@ -21,7 +21,7 @@ export function House({ built = false, play = false }: { built?: boolean; play?:
     className: "mv",
     style: ends(opacity),
     fill: "none",
-    stroke: "#F6F3EA",
+    stroke: "var(--pencil)",
     strokeWidth: width,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,

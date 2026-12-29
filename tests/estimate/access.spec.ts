@@ -134,8 +134,9 @@ test("what a boss or a client typed is text: no link, no markup", async ({ page 
   for (const path of [e.path, `${e.path}/copy`]) {
     await page.goto(path);
     await expect(page.locator("body")).toContainText('<a href="https://evil.example">here</a>');
-    const links = await page.locator("a").evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).protocol));
-    expect(links.filter((p) => p !== "tel:")).toEqual([]);
+    // Ours: the call button, phone and email in the footer, and our two pages.
+    const links = await page.locator("a").evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+    expect(links.filter((to) => !/^(tel:[\d+,]+|mailto:office@example\.com|\/privacy|\/terms)$/.test(to ?? ""))).toEqual([]);
     await expect(page.locator("img, iframe")).toHaveCount(0);
   }
 });

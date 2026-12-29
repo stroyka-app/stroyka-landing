@@ -7,7 +7,7 @@
   .hero {
     /* 1px or more on a low screen, otherwise nothing. */
     --short: clamp(0px, (var(--low, 760px) - var(--screen)) * 1000, 100000px);
-    --drawing: min(200px, (100vw - 44px) * 0.45);
+    --drawing: min(200px, (100vw - var(--left) - var(--right)) * 0.45);
     /* The bar, the card down to the amount, less what the card overlaps, and a little air. */
     --free: calc(var(--screen) - 84px - env(safe-area-inset-bottom) - 61px - 5px - var(--told, 0px));
     gap: clamp(8px, 8px + (var(--screen) - 560px) * 0.1, 18px);
@@ -20,8 +20,8 @@
   .hero:not(.done):not(.gone) {
     min-height: max(min(var(--screen) * 0.5, 440px), min(var(--short), var(--free), 560px));
   }
-  .hero:not(.done):not(.long) h1 {
-    font-size: min(clamp(42px, 12vw, 62px), max(30px, 34px + (var(--screen) - 553px) * 0.115));
+  .hero:not(.done):not(.long) {
+    --big: min(clamp(42px, 12vw, 62px), max(30px, 34px + (var(--screen) - 553px) * 0.115));
   }
   /* Much to say (Estimate.tsx): gaps and title give way earlier, so that the drawing can stay. */
   .hero.full { --low: 840px; }
@@ -33,8 +33,8 @@
     margin-top: clamp(10px, 10px + (var(--screen) - 680px) * 0.15, 22px);
     row-gap: clamp(4px, 4px + (var(--screen) - 680px) * 0.15, 16px);
   }
-  .hero.full:not(.done):not(.long) h1 {
-    font-size: min(clamp(42px, 12vw, 62px), max(30px, 34px + (var(--screen) - 620px) * 0.13));
+  .hero.full:not(.done):not(.long) {
+    --big: min(clamp(42px, 12vw, 62px), max(30px, 34px + (var(--screen) - 620px) * 0.13));
   }
   /* The drawing takes the room that is left, up to its full size. */
   .lot {
@@ -63,7 +63,7 @@
 @media (max-width: 359px) {
   .hero dl { font-size: 14.5px; line-height: 1.35; }
   .hero dt { font-size: 13px; }
-  .hero.long h1 { font-size: 22px; }
+  .hero.long { --big: 22px; }
 }
 
 /* An answer that did not go through, by the buttons. */

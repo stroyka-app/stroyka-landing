@@ -5,7 +5,7 @@ import { parse, type AtRule, type Container, type Declaration, type Rule } from 
 // it up, then add it here or give it a fallback.
 
 const KNOWN = new Set(
-  `align-items animation ascent-override background border border-bottom border-collapse border-radius border-top bottom
+  `align-items animation ascent-override background background-color border border-bottom border-collapse border-radius border-top bottom
   box-shadow box-sizing break-inside clip-path color content cursor descent-override display fill flex flex-direction
   flex-wrap font font-display font-family font-size font-stretch font-style font-variant-numeric font-weight gap
   grid-column grid-row grid-template-columns height inset isolation justify-content justify-self left letter-spacing
@@ -22,10 +22,10 @@ const HARMLESS = new Set(["container-type", "overscroll-behavior", "resize", "sc
 const PREFIXED = new Set(["appearance", "backdrop-filter", "print-color-adjust"]);
 
 const FUNCTIONS = new Set(
-  `blur calc clamp cubic-bezier env format inset local max min minmax radial-gradient rgba scale translateX translateY
+  `blur calc clamp cubic-bezier env format inset linear-gradient local max min minmax radial-gradient rgba scale translateX translateY
   url var`.split(/\s+/),
 );
-const UNITS = new Set(["%", "ch", "em", "fr", "in", "ms", "px", "rem", "s", "vh", "vw"]);
+const UNITS = new Set(["%", "ch", "deg", "em", "fr", "in", "ms", "px", "rem", "s", "vh", "vw"]);
 const PSEUDOS = new Set(
   `:after :before :checked :disabled :empty :first-child :focus :focus-within :hover :last-child :not :nth-last-child :root
   ::placeholder ::-moz-placeholder`.split(/\s+/),

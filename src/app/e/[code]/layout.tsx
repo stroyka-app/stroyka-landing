@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { readEstimate } from "@/lib/estimate/read";
 
 // The client's page of an estimate. A layout of its own: none of the website's analytics, pixels,
@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, date: false, address: false, email: false, url: false },
 };
 
+/** The page goes on under Safari's bars and round the clock (css/sky.css). */
+export const viewport: Viewport = { viewportFit: "cover", colorScheme: "light" };
+
 export default async function EstimateLayout({
   children,
   params,
@@ -22,9 +25,10 @@ export default async function EstimateLayout({
   children: React.ReactNode;
   params: Promise<{ code: string }>;
 }) {
-  const { lang } = await readEstimate((await params).code);
+  const read = await readEstimate((await params).code);
+  const evening = read.kind === "estimate" && read.view.state === "approved";
   return (
-    <html lang={lang}>
+    <html lang={read.lang} data-top={evening ? "evening" : "morning"} data-bottom={evening ? "evening" : "bone"}>
       <body>{children}</body>
     </html>
   );

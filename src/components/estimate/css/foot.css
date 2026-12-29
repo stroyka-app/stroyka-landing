@@ -1,0 +1,42 @@
+/* The end of the page: the contractor, our links, and who made it, in the page's own width. */
+footer {
+  position: relative;
+  margin-top: auto;
+  padding: 0 var(--right) calc(26px + env(safe-area-inset-bottom)) var(--left);
+  font-size: 15px;
+  color: var(--mute);
+}
+footer .co { display: grid; gap: 4px; margin-top: 72px; padding: 26px 0 24px; border-top: 1px solid rgba(23, 56, 43, 0.14); }
+footer .co b {
+  font: 560 21px/1.25 var(--flex);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+footer .co a, footer .co span { display: flex; align-items: center; min-height: 44px; font-size: 16px; }
+footer .co a { color: var(--forest); justify-self: start; }
+footer .ln {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(23, 56, 43, 0.14);
+}
+footer .ln a, footer .ln button { display: flex; align-items: center; min-height: 44px; }
+
+@media (hover: hover) and (pointer: fine) {
+  footer a:hover, footer button:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+}
+footer .mk { margin-top: 22px; }
+footer .wm { display: block; width: 100%; height: auto; margin-top: 12px; fill: var(--forest); overflow: visible; }
+footer .wm text { font: 640 100px/1 var(--flex); font-stretch: 112%; }
+
+/* The bar with the two buttons lies over the end of the page. */
+@media (max-width: 899px) {
+  .page:not(.yes) footer { padding-bottom: calc(116px + var(--told, 0px) + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 900px) {
+  footer .co { grid-template-columns: 1fr auto auto; gap: 8px 32px; align-items: center; margin-top: 40px; }
+  footer .co b { margin: 0; }
+  footer { padding-bottom: 40px; }
+}

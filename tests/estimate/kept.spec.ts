@@ -167,7 +167,7 @@ test("a panel closed while its answer fails: the page tells it, and everything i
   await page.keyboard.press("Escape");
   await expect(dialog(page)).toHaveCount(0);
   await e.release();
-  await expect(page.locator("main > .err")).toHaveText(WRONG);
+  await expect(page.locator("footer .err")).toHaveText(WRONG);
   await page.getByRole("button", { name: "Report a problem" }).click();
   await expect(dialog(page).locator("textarea")).toHaveValue("I do not know them");
 });

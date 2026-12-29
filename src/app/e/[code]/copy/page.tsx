@@ -13,7 +13,7 @@ import "@/components/estimate/css/copy.css";
 type Props = { params: Promise<{ code: string }> };
 
 /** A phone shows the whole sheet, as it would a PDF. */
-export const viewport: Viewport = { width: 872, initialScale: undefined };
+export const viewport: Viewport = { width: 872, initialScale: undefined, viewportFit: "auto" };
 
 /** The title is the name a browser gives the saved file. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

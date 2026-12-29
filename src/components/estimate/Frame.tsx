@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 import { pageFonts } from "./fonts";
 import "./css/base.css";
+import "./css/sky.css";
 import "./css/page.css";
+import "./css/cards.css";
 import "./css/panel.css";
 import "./css/done.css";
+import "./css/foot.css";
 import "./css/wide.css";
 import "./css/small.css";
 import "./css/still.css";

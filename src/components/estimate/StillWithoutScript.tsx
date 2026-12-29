@@ -5,7 +5,6 @@ const CSS = `
 .mv { opacity: var(--o, 1) !important; transform: none !important; stroke-dasharray: none !important; animation: none !important; }
 .dg i { visibility: visible !important; }
 .dg b, .bar, .act, .write, .work em, footer button { display: none !important; }
-main { padding-bottom: 48px !important; }
 `;
 
 export function StillWithoutScript({ nonce }: { nonce?: string }) {

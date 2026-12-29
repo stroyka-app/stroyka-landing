@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import type { View } from "@/lib/estimate/schema";
 import { Done } from "./Done";
+import { Edges } from "./Edges";
+import { Foot } from "./Foot";
 import { House } from "./House";
 import { Moment, type Spot } from "./Moment";
 import { joined } from "./joined";
@@ -222,20 +224,16 @@ function Page({ code, view, ...page }: PageProps) {
               busy={busy}
               error={mine.failed.talk}
             />
-            <footer>
-              <span>{w.made}</span>
-              <button type="button" onClick={() => show("report")}>
-                {w.rep}
-              </button>
-            </footer>
-            {report.error && open !== "report" && (
-              <p className="err" role="alert">
-                {report.error.why}
-              </p>
-            )}
           </main>
         </div>
+        <Foot
+          company={view.company}
+          text={text}
+          onReport={() => show("report")}
+          problem={open !== "report" ? report.error?.why : undefined}
+        />
         {!done && <div className="bar">{buttons}</div>}
+        <Edges evening={approved} dim={open !== null} />
       </div>
       {playing && approved && (
         <Moment

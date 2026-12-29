@@ -53,3 +53,11 @@ export function telOf(phone: string | undefined): string | null {
   const number = numbers.find((n) => /^\+?\d{5,15}$/.test(n));
   return number ? `tel:${number}${extension ? `,${extension}` : ""}` : null;
 }
+
+/** The href of an email address a boss typed, or null when it is none. */
+export function mailOf(email: string | undefined): string | null {
+  const typed = (email ?? "").trim();
+  if (!isEmail(typed)) return null;
+  const at = typed.lastIndexOf("@");
+  return `mailto:${encodeURIComponent(typed.slice(0, at))}@${typed.slice(at + 1)}`;
+}

@@ -10,7 +10,7 @@ import { Ink } from "./Ink";
 import { EASE } from "./motion";
 import { sized } from "./PriceCard";
 import { Pull } from "./Pull";
-import { Rise } from "./Rise";
+import { longest, Rise } from "./Rise";
 import { Script } from "./Script";
 import type { Text } from "./text";
 import { Top } from "./Top";
@@ -48,7 +48,7 @@ export function Done({ view, text, copyHref, play = false, focus = false }: Prop
       <Top company={view.company} text={text} />
       <div className="fin">
         <div className="say" role="status" ref={head}>
-          {play ? <Rise text={title} delay={0.75} /> : <h1 tabIndex={-1}>{title}</h1>}
+          {play ? <Rise text={title} delay={0.75} /> : <h1 tabIndex={-1} style={longest(title)}>{title}</h1>}
           <motion.p className="mv" {...come(1.15)}>
             {say(w.okP)}
           </motion.p>
