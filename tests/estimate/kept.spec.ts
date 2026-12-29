@@ -209,7 +209,7 @@ test("a question's id: new once a read shows it is not there, the same while nob
   const press = async (count: number) => {
     await send(page).click();
     await expect.poll(async () => (await e.calls("ask")).length).toBe(count);
-    await expect(page.locator(".send").last()).not.toHaveAttribute("aria-busy", "true");
+    await expect(page.locator(".send").last()).not.toHaveAttribute("aria-disabled", "true");
   };
   await e.next("down");
   await press(1);

@@ -41,7 +41,8 @@ export function NotNow({ text: { w, say }, value, onChange, onSend, busy, error 
       </p>
       <div className="sub">
         <Pull type="submit" className="go" busy={busy}>
-          {say(w.nB)}
+          {/* One piece: the button sets its parts apart. */}
+          <span>{say(w.nB)}</span>
         </Pull>
       </div>
     </form>

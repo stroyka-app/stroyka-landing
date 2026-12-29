@@ -91,3 +91,26 @@ test("every currency shows its sign and fits at 320 px", async ({ page }) => {
     expect(price.x + price.width, currency).toBeLessThanOrEqual(card.x + card.width);
   }
 });
+
+test("a name inside a sentence stands in the line, not as a part set apart", async ({ page }) => {
+  const e = await putEstimate();
+  const apart = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll("bdi")]
+        .map((b) => b.parentElement!)
+        .filter((p) => /flex|grid/.test(getComputedStyle(p).display) && p.childNodes.length > 1)
+        .map((p) => p.textContent),
+    );
+  await open(page, e.path);
+  expect(await apart()).toEqual([]);
+  await page.getByRole("button", { name: "Not now" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  expect(await apart()).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await visible(page, ".go").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  expect(await apart()).toEqual([]);
+  await page.goto(`${e.path}/copy`);
+  expect(await apart()).toEqual([]);
+});
