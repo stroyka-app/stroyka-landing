@@ -209,7 +209,7 @@ function Page({ code, view, ...page }: PageProps) {
                 </div>
               )}
             </motion.section>
-            {!approved && !expired && <Steps text={text} />}
+            {!approved && !expired && <Steps text={text} talked={view.chat.length > 0} />}
             <Talk
               ref={talk}
               view={view}

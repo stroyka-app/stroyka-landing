@@ -9,8 +9,8 @@ const STEP = {
   on: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 };
 
-/** "After you approve": three steps, one after another as they come into view. */
-export function Steps({ text: { w, say } }: { text: Text }) {
+/** "After you approve": three steps, one after another as they come into view. `talked`: there are messages, and the copy will hold them. */
+export function Steps({ text: { w, say }, talked }: { text: Text; talked: boolean }) {
   return (
     <section>
       <h2>{w.next}</h2>
@@ -21,7 +21,7 @@ export function Steps({ text: { w, say } }: { text: Text }) {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ staggerChildren: 0.14 }}
       >
-        {[w.s1, w.s2, w.s3].map((step, i) => (
+        {[w.s1, w.s2, talked ? w.s3m : w.s3].map((step, i) => (
           <motion.li key={i} className="mv" variants={STEP}>
             <span>{i + 1}</span>
             <p>{say(step)}</p>

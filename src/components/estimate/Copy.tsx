@@ -4,6 +4,7 @@ import { paperOf } from "@/lib/estimate/paper";
 import type { View } from "@/lib/estimate/schema";
 import { inkOf, type InkShape } from "@/lib/estimate/signature";
 import { WORDS } from "@/lib/estimate/words";
+import { CopyEnd } from "./CopyEnd";
 import { Day } from "./Day";
 import { joined } from "./joined";
 
@@ -29,7 +30,7 @@ function Drawn({ ink }: { ink: InkShape }) {
   );
 }
 
-/** The copy to keep: one sheet, set like our invoices. */
+/** The copy to keep, set like our invoices: the estimate, then the messages up to the approval. */
 export function Copy({ view }: { view: View }) {
   const { snapshot: s, company, answer, state } = view;
   const paper = paperOf(s);
@@ -38,6 +39,29 @@ export function Copy({ view }: { view: View }) {
   const prices = paper.work.some((l) => l.price !== undefined);
   const ink = answer?.by_phone ? null : inkOf(answer?.signature);
   const contact = [company.address, company.phone, company.email].filter((c) => !!c);
+  // What stands under the work. The last of these may have to hold the footer (CopyEnd).
+  const parts = [
+    <div key="total" className="sum">
+      <span>{w.total}</span>
+      <span>{amount(s.total_with_tax)}</span>
+    </div>,
+    ...(paper.excluded.length > 0
+      ? [
+          <div key="out" className="more">
+            <div className="k">{w.out}</div>
+            <p>{joined(paper.excluded, ", ")}</p>
+          </div>,
+        ]
+      : []),
+    ...(paper.note
+      ? [
+          <div key="note" className="more">
+            <div className="k">{w.note}</div>
+            <p>{paper.note}</p>
+          </div>,
+        ]
+      : []),
+  ];
   return (
     <main className="sheet">
       <header className="h">
@@ -98,26 +122,17 @@ export function Copy({ view }: { view: View }) {
           <span>{amount(s.tax)}</span>
         </div>
       )}
-      <div className="sum">
-        <span>{w.total}</span>
-        <span>{amount(s.total_with_tax)}</span>
-      </div>
-      {paper.excluded.length > 0 && (
-        <div className="more">
-          <div className="k">{w.out}</div>
-          <p>{joined(paper.excluded, ", ")}</p>
-        </div>
-      )}
-      {paper.note && (
-        <div className="more">
-          <div className="k">{w.note}</div>
-          <p>{paper.note}</p>
-        </div>
-      )}
-      <footer className="f">
-        <span>{joined([company.name, s.number ?? ""].filter(Boolean), " · ")}</span>
-        <span>{w.made}</span>
-      </footer>
+      {parts.slice(0, -1)}
+      <CopyEnd
+        view={view}
+        before={parts[parts.length - 1]}
+        footer={
+          <footer className="f">
+            <span>{joined([company.name, s.number ?? ""].filter(Boolean), " · ")}</span>
+            <span>{w.made}</span>
+          </footer>
+        }
+      />
     </main>
   );
 }

@@ -94,6 +94,13 @@ tr { break-inside: avoid; }
 .sum.small { font-size: 12.5px; font-weight: 400; }
 .more { margin-top: 26px; max-width: 520px; }
 .more p { margin-top: 3px; white-space: pre-wrap; }
+.thread { margin-top: 26px; }
+.thread h2 { font-weight: 400; }
+.m { margin-top: 10px; max-width: 600px; }
+.m p + p { white-space: pre-wrap; }
+.m .who { font-size: 11px; color: #4F5C55; }
+/* On the screen the footer stands at the foot of the sheet. */
+.thread, .last { flex: 1 0 auto; display: flex; flex-direction: column; }
 .f {
   margin-top: auto;
   border-top: 1px solid #dcd8cb;
@@ -104,13 +111,30 @@ tr { break-inside: avoid; }
   font-size: 9.5px;
   color: #4F5C55;
 }
-.sheet > :nth-last-child(2) { margin-bottom: 30px; }
+.last > :nth-last-child(2) { margin-bottom: 30px; }
 .f span + span { flex: none; }
 
+/* Paper. No page margins and no height of our own. Safari keeps its margins (with the address, the
+   day and the number in them) and adds ours to them, so a sheet that counts on a certain room prints
+   a second page with nothing but its footer. Every browser has good margins itself; the footer
+   follows the text, and the spaces are closer than on the screen, so that a short copy is one page.
+   Blocks, not flex boxes, round what may go over a page: WebKit does not break the others well. */
 @media print {
   body { padding: 0; background: none; }
   .print { display: none; }
-  /* The margins belong to the page, so that a second one has them too. */
-  .sheet { background: none; width: auto; min-height: 9.95in; padding: 0 61px; }
-  @page { size: letter; margin: 0.5in 0; }
+  .sheet { display: block; background: none; width: auto; min-height: 0; padding: 0; }
+  .thread, .last { display: block; }
+  .first, .last, .m { break-inside: avoid; }
+  .h { padding-bottom: 10px; }
+  .i { padding: 12px 0 13px; }
+  .band { padding: 12px 20px; }
+  table { margin-top: 14px; }
+  td { padding: 6px 3px; }
+  /* WebKit breaks a row all the same; a block inside it is kept whole. */
+  td > bdi { display: block; break-inside: avoid; }
+  .sum { margin-top: 11px; }
+  .more, .thread { margin-top: 16px; }
+  .m { margin-top: 8px; }
+  .f { padding-top: 8px; }
+  .last > :nth-last-child(2) { margin-bottom: 14px; }
 }
