@@ -152,7 +152,8 @@ export async function putEstimate(changes: Changes = {}) {
       }
       throw new Error("no call is waiting");
     },
-    release: () => call(`${code}/release`, "POST"),
+    /** Lets all of them go on, or the first so many. */
+    release: (count?: number) => call(`${code}/release`, "POST", count),
     /** The boss sends a changed estimate. */
     newVersion: (snapshot: Partial<View["snapshot"]>, was?: View["was"]) =>
       call(code, "PATCH", { state: "open", version: 2, snapshot: estimate({ snapshot: { ...changes.snapshot, ...snapshot } }).snapshot, was, answer: undefined }),

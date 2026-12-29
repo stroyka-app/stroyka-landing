@@ -21,7 +21,7 @@ import { Talk } from "./Talk";
 import { textOf } from "./text";
 import { Top } from "./Top";
 import { useAnswers } from "./useAnswers";
-import { useEstimate } from "./useEstimate";
+import { useEstimate, type Place } from "./useEstimate";
 import { useReport } from "./useReport";
 import { useSeen } from "./useSeen";
 import { Work } from "./Work";
@@ -48,7 +48,7 @@ export function Estimate({ code, first }: { code: string; first: View }) {
   if (gone) return <Notice kind="gone" lang={view.snapshot.reads} />;
   return (
     <MotionConfig reducedMotion="user">
-      <Page code={code} view={view} busy={busy !== null} answer={answer} />
+      <Page code={code} view={view} busy={busy} answer={answer} />
     </MotionConfig>
   );
 }
@@ -56,11 +56,12 @@ export function Estimate({ code, first }: { code: string; first: View }) {
 interface PageProps {
   code: string;
   view: View;
-  busy: boolean;
+  busy: Place | null;
   answer: ReturnType<typeof useEstimate>["answer"];
 }
 
-function Page({ code, view, busy, answer }: PageProps) {
+function Page({ code, view, busy: place, answer }: PageProps) {
+  const busy = place !== null;
   const text = textOf(view);
   const { w, say, paper } = text;
   const calm = useCalm();
@@ -75,7 +76,7 @@ function Page({ code, view, busy, answer }: PageProps) {
   const opener = useRef<Element | null>(null);
   const talk = useRef<HTMLElement>(null);
   const card = useRef<HTMLElement>(null);
-  const mine = useAnswers(view, text, answer);
+  const mine = useAnswers(view, text, { busy: place, answer });
   const report = useReport(code, text);
 
   // What the server says has changed: the page follows in the same render.
@@ -127,7 +128,7 @@ function Page({ code, view, busy, answer }: PageProps) {
           onClick={() => {
             if (busy) return;
             talk.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
-            void mine.askDate();
+            mine.askDate();
           }}
         >
           {w.expB}
@@ -217,8 +218,9 @@ function Page({ code, view, busy, answer }: PageProps) {
               view={view}
               text={text}
               draft={mine.draft}
-              onDraft={mine.setDraft}
-              onSend={() => void mine.talk()}
+              moved={mine.moved}
+              onDraft={mine.write}
+              onSend={mine.talk}
               busy={busy}
               error={mine.failed.talk}
             />
@@ -258,7 +260,7 @@ function Page({ code, view, busy, answer }: PageProps) {
                 onChange={mine.setSigning}
                 onApprove={(from) => {
                   pressed.current = from;
-                  void mine.approve();
+                  mine.approve();
                 }}
                 busy={busy}
                 error={mine.failed.sign}
@@ -270,7 +272,7 @@ function Page({ code, view, busy, answer }: PageProps) {
                 text={text}
                 value={mine.declining}
                 onChange={mine.setDeclining}
-                onSend={() => void mine.decline()}
+                onSend={mine.decline}
                 busy={busy}
                 error={mine.failed.no}
               />

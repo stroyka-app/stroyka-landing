@@ -12,6 +12,11 @@
   --sage: #E4EAE3;
   --bad: #9A3B22;
   --out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* The height with Safari's bars showing. Safari before 15.4 has no svh. */
+  --screen: 100vh;
+}
+@supports (height: 100svh) {
+  :root { --screen: 100svh; }
 }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); scrollbar-width: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

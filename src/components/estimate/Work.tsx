@@ -78,9 +78,10 @@ export function Work({ text, was, done, busy, lines }: Props) {
                         sendLabel={w.send}
                         value={ask?.text ?? ""}
                         onChange={(words) => lines.write(line.id, line.text, words)}
-                        onSend={() => void lines.send(line.id)}
+                        onSend={() => lines.send(line.id)}
                         busy={busy}
                         error={ask?.error}
+                        tooLong={w.long}
                         focus
                       />
                     )}

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createNonce, estimateCsp, estimateHeaders } from "../../src/lib/estimate/headers";
-import { nextView, paperOf, wasSaid } from "../../src/lib/estimate/paper";
+import { clean, nextView, paperOf, sameWords, wasSaid } from "../../src/lib/estimate/paper";
 import { EXCEPT_ESTIMATES, isCode, isEstimatePage, isEstimatePath } from "../../src/lib/estimate/path";
 import { requestFor } from "../../src/lib/estimate/request";
 import { callSchema, viewSchema } from "../../src/lib/estimate/schema";
@@ -145,4 +145,32 @@ test("a question counts as sent only when it is there once more than before", ()
   expect(wasSaid(before, before, "When?")).toBe(false);
   expect(wasSaid(before, estimate({ chat: [said, said] }), " When? ")).toBe(true);
   expect(wasSaid(before, estimate({ chat: [said, { ...said, line: "Tile" }] }), "When?")).toBe(false);
+});
+
+test("a question about one line is not taken for the same question about another", () => {
+  const before = estimate();
+  const about = (line: string) => estimate({ chat: [{ from: "client", text: "How much?", line, at: "2026-12-28T10:00:00Z" }] });
+  expect(wasSaid(before, about("Tile backsplash"), "How much?", "d")).toBe(true);
+  expect(wasSaid(before, about("Tile backsplash"), "How much?", "b")).toBe(false);
+  // The line was reworded or taken out in the meantime: the version it was asked in still knows it.
+  expect(wasSaid(before, { ...about("Tile backsplash"), version: 2, snapshot: estimate({ snapshot: { work: [] } }).snapshot }, "How much?", "d")).toBe(true);
+});
+
+test("words are compared the way the door stores them", () => {
+  expect(clean(" \u202ACall me\u202C\u2028tomorrow\r\nor\rFriday\u0007 ")).toBe("Call me\ntomorrow\nor\nFriday");
+  expect(clean("a\tb \u2066x\u2069")).toBe("a\tb x");
+  expect(clean("half \uD83D, whole \u{1F642}")).toBe("half \uFFFD, whole \u{1F642}");
+  expect(sameWords("\u202A512 555 0190\u202C", "512 555 0190")).toBe(true);
+  expect(sameWords("one\u2028two", "one\ntwo")).toBe(true);
+  // Joiners and direction marks that languages need stay, as at the door.
+  expect(clean("\u0645\u06CC\u200C\u062E")).toBe("\u0645\u06CC\u200C\u062E");
+  const was = estimate();
+  const now = estimate({ chat: [{ from: "client", text: "Call me\ntomorrow", at: "2026-12-28T10:00:00Z" }] });
+  expect(wasSaid(was, now, "\u202ACall me\u202C\u2028tomorrow")).toBe(true);
+});
+
+test("the page's limit counts what the door counts", () => {
+  const call = (text: string) => callSchema.safeParse({ do: "ask", code: CODE, version: 1, request: "a".repeat(32), text }).success;
+  expect(call(`\u202A${"a".repeat(1000)}\u202C`)).toBe(true);
+  expect(call("a".repeat(1001))).toBe(false);
 });

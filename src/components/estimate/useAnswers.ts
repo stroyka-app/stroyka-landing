@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { hasSaid, sameWords, wasSaid } from "@/lib/estimate/paper";
+import { useEffect, useState } from "react";
+import { sameWords, says } from "@/lib/estimate/paper";
 import { nameToSign } from "@/lib/estimate/person";
 import type { View } from "@/lib/estimate/schema";
 import { fitSignature } from "@/lib/estimate/signature";
@@ -23,13 +23,15 @@ export interface LineAsk {
 type Failed = Partial<Record<"sign" | "no" | "date" | "talk", string>>;
 
 const NOT_NOW: Declining = { reason: null, words: "" };
-const add = (draft: string, more: string) => (draft.trim() ? `${draft}\n${more}` : more);
+const add = (draft: string, more: string) => (says(draft) ? `${draft}\n${more}` : more);
+
+type Page = Pick<ReturnType<typeof useEstimate>, "busy" | "answer">;
 
 /**
  * What the client is writing, and sending it. It lives here, above the panels and the lines, so that
  * closing or folding one never loses a word. A reply clears only what was sent.
  */
-export function useAnswers(view: View, text: Text, answer: ReturnType<typeof useEstimate>["answer"]) {
+export function useAnswers(view: View, text: Text, { busy, answer }: Page) {
   const { state, version } = view;
   const [signing, setSigning] = useState<Signing>({
     name: nameToSign(view.snapshot.client.name), lines: [], typed: false, words: "", withWords: false,
@@ -37,6 +39,8 @@ export function useAnswers(view: View, text: Text, answer: ReturnType<typeof use
   const [declining, setDeclining] = useState<Declining>(NOT_NOW);
   const [asks, setAsks] = useState<Record<string, LineAsk>>({});
   const [draft, setDraft] = useState("");
+  /** Words that came to the message field from another place, and did not go out. */
+  const [moved, setMoved] = useState(false);
   const [failed, setFailed] = useState<Failed>({});
 
   const [last, setLast] = useState({ state, version });
@@ -47,67 +51,66 @@ export function useAnswers(view: View, text: Text, answer: ReturnType<typeof use
     if (last.version !== version) setSigning({ ...signing, lines: [] });
   }
 
-  // A form that is no longer offered: what was written in it and not sent goes to the message field.
-  const settled = useRef({ state, version });
+  // A form that is no longer offered: what is left in it did not go out and moves to the message
+  // field. Not while an answer is on its way: its words may just be arriving.
   useEffect(() => {
-    const before = settled.current;
-    if (before.state === state && before.version === version) return;
-    settled.current = { state, version };
-    const approved = state === "approved";
+    if (busy) return;
+    const noSigning = state === "approved" || state === "expired";
+    const noDeclining = state !== "open";
     const here = new Set(view.snapshot.work.map((l) => l.id));
-    const lost = Object.entries(asks).filter(([id]) => approved || !here.has(id));
-    const words = [
-      ...(approved ? [signing.words] : []),
-      ...(approved || state === "declined" ? [declining.words] : []),
-    ].filter((said) => said.trim() && !hasSaid(view, said));
-    const questions = lost
-      .filter(([, ask]) => ask.text.trim() && !hasSaid(view, ask.text))
-      .map(([, ask]) => fill(text.w.about, { x: ask.about }) + ask.text);
-    [...words, ...questions].forEach((one) => setDraft((d) => add(d, one)));
-    if (approved) setSigning((s) => ({ ...s, words: "" }));
-    if (approved || state === "declined") setDeclining(NOT_NOW);
+    const lost = Object.entries(asks).filter(([id]) => state === "approved" || !here.has(id));
+    const left = [
+      ...(noSigning ? [signing.words] : []),
+      ...(noDeclining ? [declining.words] : []),
+      ...lost.map(([, ask]) => (says(ask.text) ? fill(text.w.about, { x: ask.about }) + ask.text : "")),
+    ].filter(says);
+    if (left.length > 0) {
+      setDraft((now) => left.reduce(add, now));
+      setMoved(true);
+    }
+    if (noSigning && signing.words) setSigning((s) => ({ ...s, words: "" }));
+    if (noDeclining && declining !== NOT_NOW) setDeclining(NOT_NOW);
     if (lost.length > 0) {
       const gone = new Set(lost.map(([id]) => id));
       setAsks((all) => Object.fromEntries(Object.entries(all).filter(([id]) => !gone.has(id))));
     }
-  }, [state, version, view, asks, signing.words, declining.words, text.w.about]);
+  }, [busy, state, view, asks, signing.words, declining, text.w.about]);
 
   const fail = (what: keyof Failed, why?: string) => setFailed((all) => ({ ...all, [what]: why }));
   /** Nothing to say when the page itself has changed: it shows what the server says. */
-  const problem = ({ reply, now }: Sent) => {
-    if (reply === "waiting" || (now && (now.version !== version || now.state !== state))) return undefined;
-    return text.why(reply);
-  };
+  const problem = ({ reply, now }: Sent) =>
+    now && (now.version !== version || now.state !== state) ? undefined : text.why(reply);
+  const whyNot = ({ reply, saved }: Sent) => (saved ? undefined : text.why(reply));
 
-  const approve = async () => {
+  const approve = () => {
     fail("sign");
     const { name, lines, typed, words } = signing;
-    const sent = await answer({
-      do: "approve",
+    const content = {
+      do: "approve" as const,
       version,
       name: name.trim(),
       ...(typed ? {} : { signature: fitSignature(lines) }),
-      ...(words.trim() ? { words } : {}),
+      ...(says(words) ? { words } : {}),
+    };
+    void answer(content, "sign", (sent) => {
+      if (sent.saved) setSigning((now) => (sameWords(now.words, words) ? { ...now, words: "" } : now));
+      fail("sign", problem(sent));
     });
-    fail("sign", problem(sent));
   };
 
-  const decline = async () => {
+  const decline = () => {
     fail("no");
     const { reason, words } = declining;
-    const sent = await answer({
-      do: "decline",
+    const content = {
+      do: "decline" as const,
       version,
       ...(reason ? { reason } : {}),
-      ...(words.trim() ? { words } : {}),
+      ...(says(words) ? { words } : {}),
+    };
+    void answer(content, "no", (sent) => {
+      if (sent.saved) setDeclining((now) => (sameWords(now.words, words) ? { ...now, words: "" } : now));
+      fail("no", problem(sent));
     });
-    fail("no", problem(sent));
-  };
-
-  const ask = async (words: string, line?: string) => {
-    const sent = await answer({ do: "ask", version, text: words, ...(line ? { line } : {}) });
-    const saved = sent.reply === "ok" || (!!sent.now && wasSaid(view, sent.now, words, line));
-    return { saved, why: saved || sent.reply === "waiting" ? undefined : text.why(sent.reply) };
   };
 
   const setAsk = (id: string, change: (ask: LineAsk) => LineAsk) =>
@@ -118,32 +121,43 @@ export function useAnswers(view: View, text: Text, answer: ReturnType<typeof use
     write: (id: string, about: string, words: string) => setAsks((all) => ({ ...all, [id]: { text: words, about } })),
     /** Another question can follow the one that was sent. */
     again: (id: string) => setAsk(id, ({ sent, ...rest }) => (sent ? { ...rest, text: "" } : rest)),
-    send: async (id: string) => {
+    send: (id: string) => {
       const words = asks[id]?.text ?? "";
-      if (!words.trim()) return;
+      if (!says(words)) return;
       setAsk(id, (now) => ({ ...now, error: undefined }));
-      const { saved, why } = await ask(words, id);
-      setAsk(id, (now) => {
-        if (!saved) return { ...now, error: why };
-        return sameWords(now.text, words) ? { about: now.about, text: "", sent: true } : { ...now, error: undefined };
-      });
+      void answer({ do: "ask", version, text: words, line: id }, `line:${id}`, (sent) =>
+        setAsk(id, (now) => {
+          if (!sent.saved) return { ...now, error: whyNot(sent) };
+          return sameWords(now.text, words) ? { about: now.about, text: "", sent: true } : { ...now, error: undefined };
+        }),
+      );
     },
   };
 
-  const talk = async () => {
-    if (!draft.trim()) return;
+  const write = (words: string) => {
+    setDraft(words);
+    if (!says(words)) setMoved(false);
+  };
+
+  const talk = () => {
+    if (!says(draft)) return;
     const words = draft;
     fail("talk");
-    const { saved, why } = await ask(words);
-    if (saved) setDraft((now) => (sameWords(now, words) ? "" : now));
-    fail("talk", why);
+    void answer({ do: "ask", version, text: words }, "talk", (sent) => {
+      if (sent.saved) {
+        setDraft((now) => (sameWords(now, words) ? "" : now));
+        setMoved(false);
+      }
+      fail("talk", whyNot(sent));
+    });
   };
 
-  const askDate = async () => {
+  const askDate = () => {
     fail("date");
-    const { why } = await ask(text.w.expM);
-    fail("date", why);
+    void answer({ do: "ask", version, text: text.w.expM }, "date", (sent) => fail("date", whyNot(sent)));
   };
 
-  return { signing, setSigning, declining, setDeclining, draft, setDraft, failed, approve, decline, lines, talk, askDate };
+  return {
+    signing, setSigning, declining, setDeclining, draft, moved, write, failed, approve, decline, lines, talk, askDate,
+  };
 }

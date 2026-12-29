@@ -4,7 +4,7 @@
   --sky: #17382B;
   background: var(--sky);
   overflow: hidden;
-  min-height: min(50svh, 440px);
+  min-height: min(var(--screen) * 0.5, 440px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -86,7 +86,9 @@ section { margin-top: 44px; }
 @media (hover: hover) and (pointer: fine) {
   .work li > button:not(:disabled):hover > span { transform: translateX(4px); }
   .work em { opacity: 0; transition: opacity 0.2s; }
-  .work li:hover em, .work .open em, .work button:focus-visible em { opacity: 1; color: var(--forest); }
+  .work li:hover em, .work .open em { opacity: 1; color: var(--forest); }
+  /* By itself: Safari before 15.4 drops a whole rule with :focus-visible in it. */
+  .work button:focus-visible em { opacity: 1; color: var(--forest); }
 }
 .fold { overflow: hidden; }
 .fold > div { padding: 2px 0 18px; }

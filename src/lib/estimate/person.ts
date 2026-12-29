@@ -36,7 +36,8 @@ export function nameProblem(raw: string, onEstimate?: string): "empty" | "messag
 export const isEmail = (s: string) =>
   s.length <= 254 && /^[A-Za-z0-9.!#$%'*+/=^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(s);
 
-const EXTENSION = /(?:\bext(?:ension)?\b\.?|доб\.?|\bx|#|,|(?<=\d)x)\s*:?\s*(\d{1,6})\s*$/iu;
+/** The digit before an "x" is part of the number and is put back. No lookbehind: Safari before 16.4 has none. */
+const EXTENSION = /(?:\bext(?:ension)?\b\.?|доб\.?|\bx|#|,|(\d)x)\s*:?\s*(\d{1,6})\s*$/iu;
 
 /**
  * The href of a phone a boss typed, or null when it is no number one can call. An extension is
@@ -44,9 +45,9 @@ const EXTENSION = /(?:\bext(?:ension)?\b\.?|доб\.?|\bx|#|,|(?<=\d)x)\s*:?\s*(
  */
 export function telOf(phone: string | undefined): string | null {
   const typed = (phone ?? "").trim();
-  const extension = EXTENSION.exec(typed)?.[1];
+  const extension = EXTENSION.exec(typed)?.[2];
   const numbers = typed
-    .replace(extension ? EXTENSION : /$^/, "")
+    .replace(EXTENSION, "$1")
     .split(/[/;,]|\p{L}{2,}\.?/u)
     .map((part) => part.trim().replace(/(?!^\+)\D/g, ""));
   const number = numbers.find((n) => /^\+?\d{5,15}$/.test(n));

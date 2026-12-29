@@ -13,6 +13,8 @@ interface Props {
   view: View;
   text: Text;
   draft: string;
+  /** Some of the draft was written elsewhere on the page and did not go out. */
+  moved: boolean;
   onDraft: (words: string) => void;
   onSend: () => void;
   busy: boolean;
@@ -21,7 +23,7 @@ interface Props {
 }
 
 /** Questions and answers. The contractor's note is the first message. Always plain text. */
-export function Talk({ view, text, draft, onDraft, onSend, busy, error, ref }: Props) {
+export function Talk({ view, text, draft, moved, onDraft, onSend, busy, error, ref }: Props) {
   const { w, say, paper, lang } = text;
   const note = paper.note ? [{ from: "company" as const, text: paper.note, line: undefined, at: view.snapshot.date }] : [];
   const messages = [...note, ...view.chat];
@@ -66,6 +68,8 @@ export function Talk({ view, text, draft, onDraft, onSend, busy, error, ref }: P
         onSend={onSend}
         busy={busy}
         error={error}
+        note={moved ? w.notYet : undefined}
+        tooLong={w.long}
       />
     </section>
   );

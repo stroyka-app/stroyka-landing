@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { lengthOf } from "./paper";
 import { isCode } from "./path";
 
 // Both sides of the door (job-costing-app supabase/functions/estimate-page, contract at the top of
@@ -84,9 +85,8 @@ export type DeclineReason = (typeof DECLINE_REASONS)[number];
 export const REPORT_REASONS = ["unknown_company", "asks_for_money", "impersonation", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
-/** Length as Postgres counts it: in characters, not in UTF-16 halves. */
 const atMost = (max: number) =>
-  z.string().refine((s) => [...s.trim()].length <= max, { message: "too long" });
+  z.string().refine((s) => lengthOf(s) <= max, { message: "too long" });
 
 const base = { code: z.string().refine(isCode) };
 const version = z.number().int().min(1).max(100000);

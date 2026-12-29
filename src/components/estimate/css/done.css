@@ -1,5 +1,5 @@
 .moment { position: fixed; inset: 0; z-index: 9; overflow: hidden; background: var(--deep); }
-.hero.done { min-height: 100svh; padding-bottom: 20px; gap: 20px; background: var(--deep); }
+.hero.done { min-height: var(--screen); padding-bottom: 20px; gap: 20px; background: var(--deep); }
 .fin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .fin > * { min-width: 0; }
 .done h1 { font-size: clamp(50px, 16vw, 78px); }
@@ -26,6 +26,6 @@
 .by b { font-weight: 550; }
 .by span { color: var(--mute); }
 .keep .light { width: 100%; }
-.hero.gone { padding-bottom: 40px; min-height: 100svh; justify-content: flex-end; }
+.hero.gone { padding-bottom: 40px; min-height: var(--screen); justify-content: flex-end; }
 .gone p { margin-top: 18px; font-size: 18px; }
 .again { margin-top: 28px; }

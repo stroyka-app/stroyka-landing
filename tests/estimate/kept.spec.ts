@@ -202,31 +202,6 @@ test("the same question asked twice on purpose is stored twice", async ({ page }
   }
 });
 
-test("a question's id: new once a read shows it is not there, the same while nobody knows", async ({ page }) => {
-  const e = await putEstimate();
-  await open(page, e.path);
-  await message(page).fill("Any news?");
-  const press = async (count: number) => {
-    await send(page).click();
-    await expect.poll(async () => (await e.calls("ask")).length).toBe(count);
-    await expect(page.locator(".send").last()).not.toHaveAttribute("aria-disabled", "true");
-  };
-  await e.next("down");
-  await press(1);
-  await expect(page.getByText(WRONG)).toBeVisible();
-  // Saved this time, but neither the reply nor the read gets through.
-  await e.next("lost");
-  await e.nextRead("down");
-  await press(2);
-  await expect(page.getByText(WRONG)).toBeVisible();
-  await press(3);
-  await expect(message(page)).toHaveValue("");
-  await expect(page.locator(".talk .me")).toHaveCount(1);
-  const ids = (await e.calls("ask")).map((c) => c.request);
-  expect(ids[1]).not.toBe(ids[0]);
-  expect(ids[2]).toBe(ids[1]);
-});
-
 test("each refusal has its own sentence", async ({ page }) => {
   const e = await putEstimate();
   await open(page, e.path);

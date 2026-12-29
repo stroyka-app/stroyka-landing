@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  max-height: 94svh;
+  max-height: calc(var(--screen) * 0.94);
   overflow: auto;
   overscroll-behavior: contain;
   background: #fff;
@@ -97,6 +97,7 @@
 .pad > .script { bottom: 38px; font-size: clamp(30px, 10vw, 46px); color: #15305E; white-space: nowrap; }
 .err { color: var(--bad); font-size: 14.5px; margin-top: 8px; }
 .err:empty { display: none; }
+.aside { color: var(--mute); font-size: 14.5px; margin-top: 8px; }
 .link { min-height: 48px; font-weight: 500; color: var(--forest); margin-top: 4px; }
 .sub { margin-top: 18px; }
 .sub .go { width: 100%; }

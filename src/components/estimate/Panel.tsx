@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { motion, useIsPresent } from "motion/react";
 import { Icon } from "./Icon";
 
 const SLIDE = { type: "spring" as const, duration: 0.5, bounce: 0 };
@@ -47,6 +47,19 @@ export function Panel({ children, onClose, closeLabel, opener }: Props) {
       if (before instanceof HTMLElement && before.isConnected) before.focus({ preventScroll: true });
     };
   }, [before]);
+
+  // Where the browser has no inert (Safari before 15.5) the page behind can be reached: Safari's Tab
+  // passes over buttons and would walk out of the panel. Not while it slides away.
+  const present = useIsPresent();
+  useEffect(() => {
+    if (!present) return;
+    const onFocus = (e: FocusEvent) => {
+      const panel = ref.current;
+      if (panel && e.target instanceof Node && !panel.contains(e.target)) panel.focus({ preventScroll: true });
+    };
+    document.addEventListener("focusin", onFocus);
+    return () => document.removeEventListener("focusin", onFocus);
+  }, [present]);
 
   return (
     <>
