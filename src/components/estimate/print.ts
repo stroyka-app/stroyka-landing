@@ -7,10 +7,11 @@ export const COPY_KEY = "estimateCopy";
  * papers on an iPhone still had the old one, after 0.4 seconds none of twelve (simulator, iOS 26.4).
  */
 const NOTICED_MS = 500;
-/** A print that never begins (Safari may ask him first, and he may say no) must not cost him his address. */
-const GIVE_UP_MS = 3000;
-/** From the browser's own menu the preview may stay open for long, and a new paper size prints again. */
-const MENU_GIVE_UP_MS = 60_000;
+/**
+ * Without "afterprint" the address returns after this time. Long, for the paper may be made late: Safari
+ * may ask him first, and a preview may stay open while he looks for another paper size.
+ */
+const GIVE_UP_MS = 60_000;
 
 /** The browser's own replaceState: Next's one would tell the router that the page has changed. */
 const show = (address: string, state: unknown) => History.prototype.replaceState.call(window.history, state, "", address);
@@ -20,7 +21,8 @@ const show = (address: string, state: unknown) => History.prototype.replaceState
  * the estimate. So it is changed for the time of printing. Safari on the iPhone takes the address before
  * "beforeprint", so print() has to change it itself; the event is for a print from the browser's own
  * menu, where others still notice (the iPhone does not). "afterprint" comes with a cancelled print too;
- * should it not come, the address returns when the page has the focus again or after a time.
+ * should it not come, the address returns after a time, and from the menu already with the focus. Not so
+ * for our own button: Safari's question gives the focus back before it prints.
  */
 export function privatePrint() {
   let real: { address: string; state: unknown } | null = null;
@@ -43,7 +45,7 @@ export function privatePrint() {
     if (real) return;
     hide();
     fromMenu = true;
-    timer = window.setTimeout(restore, MENU_GIVE_UP_MS);
+    timer = window.setTimeout(restore, GIVE_UP_MS);
   };
   const focused = () => {
     if (fromMenu) restore();

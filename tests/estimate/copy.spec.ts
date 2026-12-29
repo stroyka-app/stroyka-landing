@@ -202,6 +202,13 @@ test.describe("the address on the paper", () => {
     }, answers);
   const seen = (page: Page) => page.evaluate(() => (window as unknown as { seen: string[] }).seen);
 
+  /** Leaves the page as it stands while the printer works: print() answers nothing. */
+  const hidden = async (page: Page, path: string) => {
+    await stub(page, false);
+    await page.goto(`${path}/copy`);
+    await expect.poll(() => address(page)).toBe("/e");
+  };
+
   test("is without the code while printing, and the page's own afterwards; a reload works", async ({ page }) => {
     await stub(page, true);
     const e = await putEstimate({});
@@ -215,12 +222,26 @@ test.describe("the address on the paper", () => {
     await expect(page.locator(".sheet")).toBeVisible();
   });
 
-  test("comes back when nothing was printed at all", async ({ page }) => {
-    await stub(page, false);
+  test("after our own button only afterprint or a minute brings it back, not the focus", async ({ page }) => {
+    await page.clock.install();
     const e = await putEstimate({});
-    await page.goto(`${e.path}/copy`);
+    await hidden(page, e.path);
     await expect.poll(() => seen(page)).toEqual(["/e"]);
-    await expect.poll(() => address(page), { timeout: 6000 }).toBe(`${e.path}/copy`);
+    const send = (name: string) => page.evaluate((n) => void window.dispatchEvent(new Event(n)), name);
+    await send("focus");
+    expect(await address(page), "Safari's question gives the focus back before it prints").toBe("/e");
+    await send("beforeprint");
+    await send("focus");
+    await page.clock.runFor(50_000);
+    expect(await address(page)).toBe("/e");
+    await page.clock.runFor(11_000);
+    expect(await address(page)).toBe(`${e.path}/copy`);
+
+    await page.locator("button.print").click();
+    await page.clock.runFor(1000);
+    expect(await address(page)).toBe("/e");
+    await send("afterprint");
+    expect(await address(page)).toBe(`${e.path}/copy`);
   });
 
   test("is without the code when printed from the browser's own menu", async ({ page }) => {
@@ -239,14 +260,8 @@ test.describe("the address on the paper", () => {
     expect(await address(page)).toBe(`${e.path}/copy`);
   });
 
-  /** Leaves the page as it stands while the printer works: print() answers nothing. */
-  const hidden = async (page: Page, path: string) => {
-    await stub(page, false);
-    await page.goto(`${path}/copy`);
-    await expect.poll(() => address(page)).toBe("/e");
-  };
-
   test("a reload while it is hidden leads back to the copy, and nothing else is shown", async ({ page }) => {
+    await page.clock.install();
     const e = await putEstimate({});
     await page.addInitScript(() => {
       new MutationObserver(() => {
@@ -259,13 +274,16 @@ test.describe("the address on the paper", () => {
     await hidden(page, e.path);
     await page.reload().catch(() => undefined);
     await expect(page.locator(".sheet")).toBeVisible();
-    await expect.poll(() => address(page), { timeout: 6000 }).toBe(`${e.path}/copy`);
+    await expect.poll(() => seen(page)).toEqual(["/e"]);
+    await page.clock.runFor(61_000);
+    expect(await address(page)).toBe(`${e.path}/copy`);
     expect(shown).toEqual([]);
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie.includes("copy")])).toEqual([0, 0, false]);
     expect(await page.evaluate(() => JSON.stringify(history.state) ?? "")).not.toContain("estimateCopy");
   });
 
   test("going away while it is hidden, back and forward: the copy", async ({ page }) => {
+    await page.clock.install();
     const e = await putEstimate({});
     await page.goto(e.path);
     await hidden(page, e.path);
@@ -273,7 +291,9 @@ test.describe("the address on the paper", () => {
     await expect(page.locator(".hero h1")).toContainText("Kitchen remodel");
     await page.goForward().catch(() => undefined);
     await expect(page.locator(".sheet")).toBeVisible();
-    await expect.poll(() => address(page), { timeout: 6000 }).toBe(`${e.path}/copy`);
+    await expect.poll(() => seen(page)).toEqual(["/e"]);
+    await page.clock.runFor(61_000);
+    expect(await address(page)).toBe(`${e.path}/copy`);
   });
 
   test("the way back leads to a copy only", async ({ page }) => {

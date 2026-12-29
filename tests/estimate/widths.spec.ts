@@ -18,6 +18,8 @@ const TITLES: Record<string, string> = {
   "capital ES": "REMODELACIÓN DE COCINA",
   "M and W": "WWMMWWMMWW mmwwmmwwmmww",
   emoji: "🏠🔨🪚🚿🛁🪟🚪👨‍👩‍👧❤️🇺🇸 Deck",
+  "older emoji": "⌛⌚⏰⌛⌚⏰⌛⌚⏰⌛",
+  "double letters": "ÆŒÆŒÆŒÆŒÆŒ ǅǅǅǅǅǅǅǅ æœæœæœæœæœæœ",
   chinese: "厨房翻新和浴室防水工程项目",
   word: "Abschlussbeschichtungsarbeitenverzeichnisse",
 };
