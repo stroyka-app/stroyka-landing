@@ -1,6 +1,6 @@
 /* The client's page of an estimate, /e/<code>. Ported from the approved mockup (job-costing-app
    test/scratch/estimates_preview/web/client.css). The files are imported in this order: base, page,
-   panel, done, wide, still. Its own look: nothing here comes from globals.css or Tailwind. */
+   panel, done, wide, small, still. Its own look: nothing here comes from globals.css or Tailwind. */
 :root {
   --forest: #17382B;
   --deep: #0F271E;

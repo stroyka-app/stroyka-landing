@@ -28,7 +28,12 @@ export const visible = (page: Page, selector: string): Locator => page.locator(s
 export const approveButton = (page: Page) => page.getByRole("button", { name: /^Approve \$/ }).filter({ visible: true }).last();
 export const dialog = (page: Page) => page.getByRole("dialog");
 export const approved = (page: Page) => page.getByRole("heading", { level: 1, name: "Approved" });
+/** No connection. */
 export const NOT_SENT = "Not sent. Check your connection and try again.";
+/** Our side failed. */
+export const WRONG = "Not sent. Something went wrong on our side. Please try again in a moment.";
+export const SLOW = "Not sent. Too many tries. Please try again later.";
+export const REFUSED = "Not sent. Please check what you wrote and try again.";
 
 export async function open(page: Page, path: string) {
   await page.goto(path);

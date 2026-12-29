@@ -48,9 +48,18 @@ export function nextView(old: View, now: View): View {
   return was ? { ...now, was } : now;
 }
 
+const plain = (s: string) => s.replace(/\r\n?/g, "\n").trim();
+
+/** The same words, as the door stores them. */
+export const sameWords = (a: string, b: string) => plain(a) === plain(b);
+
+/** True when the contractor has these words of the client's, whatever they came with. */
+export const hasSaid = (view: View, text: string) =>
+  view.chat.some((m) => m.from === "client" && sameWords(m.text, text));
+
 /** True when this text of the client's is in the thread once more than before: it was saved. */
 export function wasSaid(old: View, now: View, text: string, line?: string): boolean {
-  const same = (s: string) => s.replace(/\r\n?/g, "\n").trim() === text.replace(/\r\n?/g, "\n").trim();
-  const count = (v: View) => v.chat.filter((m) => m.from === "client" && !m.line === !line && same(m.text)).length;
+  const count = (v: View) =>
+    v.chat.filter((m) => m.from === "client" && !m.line === !line && sameWords(m.text, text)).length;
   return count(now) > count(old);
 }

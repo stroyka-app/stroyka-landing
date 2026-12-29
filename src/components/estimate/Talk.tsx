@@ -29,31 +29,37 @@ export function Talk({ view, text, draft, onDraft, onSend, busy, error, ref }: P
     <section ref={ref}>
       <h2>{w.msgs}</h2>
       {messages.length === 0 && <p className="mute">{w.none}</p>}
-      {messages.length > 0 && (
-        <ol className="talk">
-          {messages.map((m, i) => (
-            <motion.li
-              key={i}
-              className={m.from === "client" ? "me mv" : "mv"}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: EASE }}
-            >
-              <p>{m.line ? say(w.about, { x: m.line }) + m.text : m.text}</p>
-              <span>
-                {m.from === "client" ? w.you : view.company.name}
-                {day(m.at, lang) && (
-                  <>
-                    , <Day at={m.at} lang={lang} style="short" />
-                  </>
-                )}
-              </span>
-            </motion.li>
-          ))}
-        </ol>
-      )}
+      {/* Read out when one is added. */}
+      <div aria-live="polite">
+        {messages.length > 0 && (
+          <ol className="talk">
+            {messages.map((m, i) => (
+              <motion.li
+                key={i}
+                className={m.from === "client" ? "me mv" : "mv"}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: EASE }}
+              >
+                <p>
+                  {m.line && say(w.about, { x: m.line })}
+                  <bdi>{m.text}</bdi>
+                </p>
+                <span>
+                  {m.from === "client" ? w.you : <bdi>{view.company.name}</bdi>}
+                  {day(m.at, lang) && (
+                    <>
+                      , <Day at={m.at} lang={lang} style="short" />
+                    </>
+                  )}
+                </span>
+              </motion.li>
+            ))}
+          </ol>
+        )}
+      </div>
       <Write
-        label={say(w.ph)}
+        label={text.plain(w.ph)}
         sendLabel={w.send}
         value={draft}
         onChange={onDraft}

@@ -2,29 +2,36 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import { wasSaid } from "@/lib/estimate/paper";
-import { nameToSign } from "@/lib/estimate/person";
 import type { View } from "@/lib/estimate/schema";
-import { fitSignature } from "@/lib/estimate/signature";
 import { Done } from "./Done";
 import { House } from "./House";
 import { Moment, type Spot } from "./Moment";
+import { joined } from "./joined";
 import { EASE, useCalm } from "./motion";
-import { NotNow, type Declining } from "./NotNow";
+import { NotNow } from "./NotNow";
 import { Notice } from "./Notice";
 import { Panel } from "./Panel";
 import { PriceCard } from "./PriceCard";
 import { Pull } from "./Pull";
 import { Report } from "./Report";
 import { Rise } from "./Rise";
-import { Sign, type Signing } from "./Sign";
+import { Sign } from "./Sign";
 import { Steps } from "./Steps";
 import { Talk } from "./Talk";
 import { textOf } from "./text";
 import { Top } from "./Top";
-import { useEstimate, type Sent } from "./useEstimate";
+import { useAnswers } from "./useAnswers";
+import { useEstimate } from "./useEstimate";
+import { useReport } from "./useReport";
 import { useSeen } from "./useSeen";
 import { Work } from "./Work";
+
+/** How much stands in the header decides how soon it gives way on a low screen (css/small.css). */
+const heroOf = (title: string, { company, snapshot: { client } }: View) => {
+  const long = title.length > 44;
+  const full = long || title.length > 20 || company.name.length > 26 || (client.address ?? "").length > 34;
+  return `hero${full ? " full" : ""}${long ? " long" : ""}`;
+};
 
 type Open = "sign" | "no" | "report" | null;
 
@@ -62,111 +69,74 @@ function Page({ code, view, busy, answer }: PageProps) {
   const expired = state === "expired";
 
   const [open, setOpen] = useState<Open>(null);
-  const [error, setError] = useState<string>();
-  const [signing, setSigning] = useState<Signing>({
-    name: nameToSign(s.client.name), lines: [], typed: false, words: "", withWords: false,
-  });
-  const [declining, setDeclining] = useState<Declining>({ reason: null, words: "" });
-  const [draft, setDraft] = useState("");
-  const [talkError, setTalkError] = useState<string>();
   const [playing, setPlaying] = useState(false);
   const [cameNow, setCameNow] = useState(false);
   const pressed = useRef<Spot | null>(null);
+  const opener = useRef<Element | null>(null);
   const talk = useRef<HTMLElement>(null);
   const card = useRef<HTMLElement>(null);
+  const mine = useAnswers(view, text, answer);
+  const report = useReport(code, text);
 
   // What the server says has changed: the page follows in the same render.
   const [last, setLast] = useState({ state, version });
   if (last.state !== state || last.version !== version) {
     setLast({ state, version });
-    if (approved && last.state !== "approved") {
-      setOpen(null);
-      setPlaying(!calm);
-      setCameNow(true);
-    } else if (open === "sign" || open === "no") {
+    const nowApproved = approved && last.state !== "approved";
+    if (nowApproved) setCameNow(true);
+    // Something newer than the approval came while it was being shown: the page says that instead.
+    if (nowApproved || !approved) setPlaying(nowApproved && !calm);
+    // After a "not now" he can still sign. In every other case the form is about an older page.
+    if (nowApproved || open === "no" || (open === "sign" && !(state === "declined" && last.version === version))) {
       setOpen(null);
     }
-    // The name stays; a signature belongs to the version it was drawn for.
-    if (last.version !== version) setSigning({ ...signing, lines: [] });
   }
   const arrived = useRef({ state, version });
   useEffect(() => {
     const before = arrived.current;
     arrived.current = { state, version };
-    const smooth = calm ? "auto" : "smooth";
     if (state === "approved" && before.state !== "approved") {
       if (calm) window.scrollTo(0, 0);
     } else if (before.version !== version || (state !== before.state && state !== "open")) {
-      card.current?.scrollIntoView({ behavior: smooth, block: "center" });
+      card.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
     }
   }, [state, version, calm]);
 
   const show = (what: Open) => {
-    setError(undefined);
+    opener.current = document.activeElement;
+    if (what === "report") report.again();
     setOpen(what);
-  };
-  /** The words for an answer that did not go through. */
-  const why = ({ reply }: Sent) => (reply === "slow_down" ? w.slow : w.notSent);
-
-  const approve = async (from: Spot) => {
-    pressed.current = from;
-    setError(undefined);
-    const { name, lines, typed, words } = signing;
-    const sent = await answer({
-      do: "approve",
-      version,
-      name: name.trim(),
-      ...(typed ? {} : { signature: fitSignature(lines) }),
-      ...(words.trim() ? { words } : {}),
-    });
-    if (sent.reply !== "waiting" && sent.now?.state !== "approved") setError(why(sent));
-  };
-  const decline = async () => {
-    setError(undefined);
-    const sent = await answer({
-      do: "decline",
-      version,
-      ...(declining.reason ? { reason: declining.reason } : {}),
-      ...(declining.words.trim() ? { words: declining.words } : {}),
-    });
-    const saved = sent.now?.state === "declined" && (sent.reply === "ok" || sent.reply === "already" || state !== "declined");
-    if (saved) setOpen(null);
-    else if (sent.reply !== "waiting") setError(why(sent));
-  };
-  /** True when it is with the contractor; the words for the reader when not. */
-  const ask = async (words: string, line?: string): Promise<true | string> => {
-    const sent = await answer({ do: "ask", version, text: words, ...(line ? { line } : {}) });
-    if (sent.reply === "waiting") return "";
-    if (sent.reply === "ok" || (sent.now && wasSaid(view, sent.now, words, line))) return true;
-    return why(sent);
-  };
-  const askInTalk = async (words: string) => {
-    if (busy || !words.trim()) return;
-    setTalkError(undefined);
-    setDraft(words);
-    const result = await ask(words);
-    if (result === true) setDraft("");
-    else setTalkError(result || undefined);
   };
 
   const done = approved && !playing;
   const copyHref = `/e/${code}/copy`;
-  const buttons = expired ? (
-    <Pull
-      className="go"
-      busy={busy}
-      onClick={() => {
-        talk.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
-        void askInTalk(w.expM);
-      }}
-    >
-      {w.expB}
-    </Pull>
-  ) : (
+  // An answer that failed after its panel was closed is told here, by the buttons.
+  const problem =
+    mine.failed.date ?? (open === "sign" ? undefined : mine.failed.sign) ?? (open === "no" ? undefined : mine.failed.no);
+  const buttons = (
     <>
-      <Pull className="go" onClick={() => show("sign")}>
-        {say(w.go)}
-      </Pull>
+      {problem && (
+        <p className="err" role="alert">
+          {problem}
+        </p>
+      )}
+      {expired ? (
+        <Pull
+          className="go"
+          busy={busy}
+          onClick={() => {
+            if (busy) return;
+            talk.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+            void mine.askDate();
+          }}
+        >
+          {w.expB}
+        </Pull>
+      ) : (
+        <Pull className="go" onClick={() => show("sign")}>
+          {say(w.go)}
+        </Pull>
+      )}
       {state === "open" && (
         <Pull className="quiet" onClick={() => show("no")}>
           {w.no}
@@ -177,11 +147,11 @@ function Page({ code, view, busy, answer }: PageProps) {
 
   return (
     <>
-      <div className={done ? "page yes" : "page"} inert={playing}>
+      <div className={done ? "page yes" : "page"} inert={(playing && approved) || open !== null}>
         {done ? (
           <Done view={view} text={text} copyHref={copyHref} focus={cameNow} />
         ) : (
-          <header className={paper.title.length > 44 ? "hero long" : "hero"}>
+          <header className={heroOf(paper.title, view)}>
             <House />
             <Top company={view.company} text={text} />
             <div className="head">
@@ -195,13 +165,17 @@ function Page({ code, view, busy, answer }: PageProps) {
                 {s.client.name && (
                   <div>
                     <dt>{w.for}</dt>
-                    <dd>{s.client.name}</dd>
+                    <dd>
+                      <bdi>{s.client.name}</bdi>
+                    </dd>
                   </div>
                 )}
                 {s.client.address && (
                   <div>
                     <dt>{w.at}</dt>
-                    <dd>{s.client.address}</dd>
+                    <dd>
+                      <bdi>{s.client.address}</bdi>
+                    </dd>
                   </div>
                 )}
               </motion.dl>
@@ -223,7 +197,7 @@ function Page({ code, view, busy, answer }: PageProps) {
               transition={{ duration: 0.8, ease: EASE }}
             >
               <h2>{w.work}</h2>
-              <Work text={text} was={view.was} done={approved} busy={busy} onAsk={ask} />
+              <Work text={text} was={view.was} done={approved} busy={busy} lines={mine.lines} />
               {!!s.tax && (
                 <p className="tax">
                   <span>{w.tax}</span>
@@ -233,7 +207,7 @@ function Page({ code, view, busy, answer }: PageProps) {
               {paper.excluded.length > 0 && (
                 <div className="out">
                   <h3>{w.out}</h3>
-                  <p>{paper.excluded.join(", ")}</p>
+                  <p>{joined(paper.excluded, ", ")}</p>
                 </div>
               )}
             </motion.section>
@@ -242,11 +216,11 @@ function Page({ code, view, busy, answer }: PageProps) {
               ref={talk}
               view={view}
               text={text}
-              draft={draft}
-              onDraft={setDraft}
-              onSend={() => askInTalk(draft)}
+              draft={mine.draft}
+              onDraft={mine.setDraft}
+              onSend={() => void mine.talk()}
               busy={busy}
-              error={talkError}
+              error={mine.failed.talk}
             />
             <footer>
               <span>{w.made}</span>
@@ -254,6 +228,11 @@ function Page({ code, view, busy, answer }: PageProps) {
                 {w.rep}
               </button>
             </footer>
+            {report.error && open !== "report" && (
+              <p className="err" role="alert">
+                {report.error.why}
+              </p>
+            )}
           </main>
         </div>
         {!done && <div className="bar">{buttons}</div>}
@@ -271,22 +250,32 @@ function Page({ code, view, busy, answer }: PageProps) {
       )}
       <AnimatePresence>
         {open && (
-          <Panel key={open} onClose={() => setOpen(null)} closeLabel={w.close}>
+          <Panel key={open} onClose={() => setOpen(null)} closeLabel={w.close} opener={opener.current}>
             {open === "sign" && (
               <Sign
                 text={text}
-                value={signing}
-                onChange={setSigning}
-                onApprove={approve}
+                value={mine.signing}
+                onChange={mine.setSigning}
+                onApprove={(from) => {
+                  pressed.current = from;
+                  void mine.approve();
+                }}
                 busy={busy}
-                error={error}
+                error={mine.failed.sign}
                 clientName={s.client.name}
               />
             )}
             {open === "no" && (
-              <NotNow text={text} value={declining} onChange={setDeclining} onSend={decline} busy={busy} error={error} />
+              <NotNow
+                text={text}
+                value={mine.declining}
+                onChange={mine.setDeclining}
+                onSend={() => void mine.decline()}
+                busy={busy}
+                error={mine.failed.no}
+              />
             )}
-            {open === "report" && <Report code={code} text={text} onDone={() => setOpen(null)} />}
+            {open === "report" && <Report text={text} report={report} onDone={() => setOpen(null)} />}
           </Panel>
         )}
       </AnimatePresence>

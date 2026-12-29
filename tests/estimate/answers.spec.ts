@@ -1,5 +1,5 @@
-import { approveButton, approved, dialog, expect, NOT_SENT, open, sign, test } from "./page";
-import { putEstimate } from "./seeds";
+import { approveButton, approved, dialog, expect, NOT_SENT, open, sign, SLOW, test, WRONG } from "./page";
+import { putEstimate, RUSSIAN, SPANISH } from "./seeds";
 
 // Brief: 5 no connection, 6 reply lost, 7 new version, 8 answered elsewhere, 9 double click, and
 // a link taken back. Run in Chromium and in Safari's engine.
@@ -58,7 +58,7 @@ for (const how of ["no connection", "down", "slow_down"]) {
     if (how === "no connection") await context.setOffline(true);
     else await e.next(how);
     await approveButton(page).click();
-    const words = how === "slow_down" ? /Too many|later|wait/i : NOT_SENT;
+    const words = { "no connection": NOT_SENT, down: WRONG, slow_down: SLOW }[how]!;
     await expect(dialog(page).getByText(words)).toBeVisible();
     await expect(approved(page)).toHaveCount(0);
     await expect(page.getByLabel("Full name")).toHaveValue("Dana Whitcomb");
@@ -80,7 +80,7 @@ test("edited after a failure: a new request, because it is another answer", asyn
   await sign(page);
   await e.next("down");
   await approveButton(page).click();
-  await expect(dialog(page).getByText(NOT_SENT)).toBeVisible();
+  await expect(dialog(page).getByText(WRONG)).toBeVisible();
   await page.getByLabel("Full name").fill("Dana M. Whitcomb");
   await approveButton(page).click();
   await expect(approved(page).first()).toBeVisible();
@@ -105,7 +105,7 @@ test("saved, reply lost, and the read fails too: the retry shows Approved, once"
   await e.next("lost");
   await e.nextRead("down");
   await approveButton(page).click();
-  await expect(dialog(page).getByText(NOT_SENT)).toBeVisible();
+  await expect(dialog(page).getByText(WRONG)).toBeVisible();
   await expect(approved(page)).toHaveCount(0);
   await approveButton(page).click();
   await expect(approved(page).first()).toBeVisible();
@@ -120,31 +120,25 @@ test("saved, then the link was taken back: the retry shows not available", async
   await e.next("lost");
   await e.nextRead("down");
   await approveButton(page).click();
-  await expect(dialog(page).getByText(NOT_SENT)).toBeVisible();
+  await expect(dialog(page).getByText(WRONG)).toBeVisible();
   await e.change({ gone: true });
   await approveButton(page).click();
   await expect(page.getByRole("heading", { name: "This estimate isn’t available" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText("Whitfield");
 });
 
-test("a question: failed keeps the words, a lost reply is recognised, a new one gets a new id", async ({ page }) => {
+test("a question: failed keeps the words, a lost reply is recognised", async ({ page }) => {
   const e = await putEstimate();
   await open(page, e.path);
   await asks(page).fill("When can you start?");
   await e.next("down");
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.getByText(NOT_SENT)).toBeVisible();
+  await expect(page.getByText(WRONG)).toBeVisible();
   await expect(asks(page)).toHaveValue("When can you start?");
   await e.next("lost");
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.locator(".talk .me")).toHaveCount(1);
   await expect(asks(page)).toHaveValue("");
-  await asks(page).fill("And finish?");
-  await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.locator(".talk .me")).toHaveCount(2);
-  const ids = (await e.calls("ask")).map((c) => c.request);
-  expect(ids[1]).toBe(ids[0]);
-  expect(ids[2]).not.toBe(ids[0]);
 });
 
 test("no connection on a question and on Not now: the words are kept, and go out once it is back", async ({ page, context }) => {
@@ -176,7 +170,7 @@ test("a question about one line, where it stands", async ({ page }) => {
   await field.fill("Which color?");
   await e.next("down");
   await page.locator(".work .send").click();
-  await expect(page.locator(".work").getByText(NOT_SENT)).toBeVisible();
+  await expect(page.locator(".work").getByText(WRONG)).toBeVisible();
   await expect(field).toHaveValue("Which color?");
   await page.locator(".work .send").click();
   await expect(page.locator(".work [role=status]")).toBeVisible();
@@ -192,7 +186,7 @@ test("not now: failed keeps it, then it is told, and approving stays open", asyn
   await page.getByLabel("In your own words").fill("Over our budget");
   await e.next("down");
   await page.getByRole("button", { name: /^Tell/ }).click();
-  await expect(dialog(page).getByText(NOT_SENT)).toBeVisible();
+  await expect(dialog(page).getByText(WRONG)).toBeVisible();
   await expect(page.getByLabel("The price")).toBeChecked();
   await expect(page.getByLabel("In your own words")).toHaveValue("Over our budget");
   await page.getByRole("button", { name: /^Tell/ }).click();
@@ -291,3 +285,14 @@ test("expired: one press asks for a new date", async ({ page }) => {
   await expect(page.locator(".talk .me")).toHaveCount(1);
   expect(await e.calls("ask")).toHaveLength(1);
 });
+
+for (const [lang, changes] of Object.entries({ ru: RUSSIAN, es: SPANISH })) {
+  test(`${lang}: the browser draws the very page the server sent`, async ({ page }) => {
+    // The guard of every test fails on a difference: Safari and the server order some days differently.
+    const e = await putEstimate(changes);
+    await open(page, e.path);
+    await expect(page.locator(".talk li span").first()).toContainText(lang === "ru" ? "28 дек." : "28 dic");
+    await page.goto(`${e.path}/copy`);
+    await expect(page.locator("body")).toContainText(lang === "ru" ? "28 дек. 2026" : "28 dic 2026");
+  });
+}

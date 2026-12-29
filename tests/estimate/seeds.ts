@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { View } from "../../src/lib/estimate/schema";
 
-const DOOR = `http://127.0.0.1:${process.env.DOOR_PORT ?? 3911}/control`;
+const DOOR = `http://127.0.0.1:${process.env.DOOR_PORT ?? 3951}/control`;
 
 /** A partial estimate laid over the ordinary one. */
 export interface Changes extends Partial<Omit<View, "snapshot" | "company">> {
@@ -134,7 +134,7 @@ interface Call {
 export async function putEstimate(changes: Changes = {}) {
   const code = randomBytes(32).toString("base64url");
   await call(code, "PUT", estimate(changes));
-  const state = (): Promise<{ estimate: View; calls: Call[]; reports: Call[]; seen: number }> => call(code, "GET");
+  const state = (): Promise<{ estimate: View; calls: Call[]; reports: Call[]; seen: number; held: number }> => call(code, "GET");
   return {
     code,
     path: `/e/${code}`,
@@ -144,6 +144,15 @@ export async function putEstimate(changes: Changes = {}) {
     /** What happens to the next answers, or with `read` to the next reads. */
     next: (...how: string[]) => call(`${code}/next`, "POST", how),
     nextRead: (...how: string[]) => call(`${code}/next`, "POST", { read: how }),
+    /** Until this many calls wait at the door (see "hold"). */
+    async waitForHeld(count = 1) {
+      for (let i = 0; i < 100; i++) {
+        if ((await state()).held >= count) return;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error("no call is waiting");
+    },
+    release: () => call(`${code}/release`, "POST"),
     /** The boss sends a changed estimate. */
     newVersion: (snapshot: Partial<View["snapshot"]>, was?: View["was"]) =>
       call(code, "PATCH", { state: "open", version: 2, snapshot: estimate({ snapshot: { ...changes.snapshot, ...snapshot } }).snapshot, was, answer: undefined }),

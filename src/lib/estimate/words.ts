@@ -3,7 +3,8 @@ import type { Lang } from "./schema";
 // Every word on the client's page. The reader is a homeowner: "client", never "customer", and never
 // "contract". EN / RU / ES come from the approved mockup (job-costing-app
 // test/scratch/estimates_preview/web/src/words.js) and belong together: change all three.
-// {c} company, {f} client, {d} day, {p} price, {x} a work line, {a} {b} old and new price.
+// Russian names do not decline by themselves: {c}, {f} and {x} stand only where the base form is right.
+// {c} company, {f} client, {d} day, {p} price, {x} a work line, {r} a phone or email, {a} {b} old and new price.
 
 const en = {
   total: "Total",
@@ -77,12 +78,16 @@ const en = {
   close: "Close",
   call: "Call {c}",
   notSent: "Not sent. Check your connection and try again.",
+  wrong: "Not sent. Something went wrong on our side. Please try again in a moment.",
+  refused: "Not sent. Please check what you wrote and try again.",
+  moved: "Not sent. The estimate has changed. Look it over and try again.",
   slow: "Not sent. Too many tries. Please try again later.",
   eMail: "Check the email address.",
   failT: "The estimate didn’t load",
   failP: "Nothing is lost. Try again in a moment.",
   failB: "Try again",
-  noJs: "To approve or ask a question, contact {c}: {p}",
+  noJs: "To approve or ask a question, contact {c}: {r}",
+  noJs0: "To approve or ask a question, answer the person who sent you this link.",
   doc: "Estimate",
   job: "Job",
   date: "Date",
@@ -98,7 +103,7 @@ export type Words = typeof en;
 
 const ru: Words = {
   total: "Итого",
-  for: "Для",
+  for: "Клиент",
   at: "Адрес",
   until: "Действует до {d}",
   next: "После одобрения",
@@ -122,7 +127,7 @@ const ru: Words = {
   no: "Не сейчас",
   msgs: "Вопросы и ответы",
   none: "Спросите о работе или цене. Ответ появится здесь.",
-  ph: "Написать в {c}",
+  ph: "Ваше сообщение",
   send: "Отправить",
   you: "Вы",
   about: "О строке «{x}»: ",
@@ -130,7 +135,7 @@ const ru: Words = {
   sP: "{c} выполнит работу по этой цене. Сейчас ничего не списывается.",
   name: "Имя и фамилия",
   add: "Добавить сообщение",
-  msg: "Сообщение для {c}",
+  msg: "Ваше сообщение",
   eN: "Напишите имя, чтобы было понятно, кто одобрил.",
   eM: "Похоже на сообщение. Здесь нужно имя, а для слов есть «Добавить сообщение».",
   nT: "Что мешает?",
@@ -146,7 +151,7 @@ const ru: Words = {
   okBy: "Одобрено по телефону",
   okP: "{c} свяжется с вами о начале работ.",
   copy: "Сохранить копию",
-  updT: "Новая версия от {c}",
+  updT: "Новая версия сметы",
   updP: "Было {a}, стало {b}.",
   newL: "Новое",
   expB: "Попросить новый срок",
@@ -166,14 +171,18 @@ const ru: Words = {
   rB: "Отправить жалобу",
   rD: "Спасибо. Мы читаем каждую жалобу и можем убрать страницу.",
   close: "Закрыть",
-  call: "Позвонить в {c}",
+  call: "Позвонить: {c}",
   notSent: "Не отправлено. Проверьте связь и попробуйте ещё раз.",
+  wrong: "Не отправлено. Ошибка на нашей стороне, попробуйте чуть позже.",
+  refused: "Не отправлено. Проверьте, что вы написали, и попробуйте ещё раз.",
+  moved: "Не отправлено. Смета изменилась. Посмотрите её и попробуйте ещё раз.",
   slow: "Не отправлено. Слишком много попыток, попробуйте позже.",
   eMail: "Проверьте адрес почты.",
   failT: "Смета не загрузилась",
   failP: "Ничего не потерялось. Попробуйте ещё раз чуть позже.",
   failB: "Попробовать ещё раз",
-  noJs: "Чтобы одобрить смету или задать вопрос: {c}, {p}",
+  noJs: "Чтобы одобрить смету или задать вопрос, свяжитесь с компанией: {c}, {r}",
+  noJs0: "Чтобы одобрить смету или задать вопрос, ответьте тому, кто прислал вам ссылку.",
   doc: "Смета",
   job: "Объект",
   date: "Дата",
@@ -257,12 +266,16 @@ const es: Words = {
   close: "Cerrar",
   call: "Llamar a {c}",
   notSent: "No se envió. Revise su conexión e inténtelo de nuevo.",
+  wrong: "No se envió. Hubo un problema de nuestro lado. Inténtelo en un momento.",
+  refused: "No se envió. Revise lo que escribió e inténtelo de nuevo.",
+  moved: "No se envió. El presupuesto cambió. Revíselo e inténtelo de nuevo.",
   slow: "No se envió. Demasiados intentos, pruebe más tarde.",
   eMail: "Revise el correo.",
   failT: "El presupuesto no se cargó",
   failP: "No se perdió nada. Inténtelo de nuevo en un momento.",
   failB: "Intentar de nuevo",
-  noJs: "Para aprobar o hacer una pregunta, comuníquese con {c}: {p}",
+  noJs: "Para aprobar o hacer una pregunta, comuníquese con {c}: {r}",
+  noJs0: "Para aprobar o hacer una pregunta, responda a quien le envió este enlace.",
   doc: "Presupuesto",
   job: "Obra",
   date: "Fecha",
@@ -276,9 +289,21 @@ const es: Words = {
 
 export const WORDS: Record<Lang, Words> = { en, ru, es };
 
-/**
- * Puts values into a sentence, all in one pass: a company named "{p}" stays "{p}".
- */
-export function fill(sentence: string, values: Record<string, string | undefined>): string {
-  return sentence.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole);
+const MARK = /\{(\w+)\}/;
+
+export interface Piece {
+  text: string;
+  /** The mark it stood for; undefined for our own words. */
+  key?: string;
 }
+
+/** The sentence in pieces, values put in, all in one pass: a company named "{p}" stays "{p}". */
+export function pieces(sentence: string, values: Record<string, string | undefined>): Piece[] {
+  return sentence
+    .split(new RegExp(MARK.source, "g"))
+    .map((part, i): Piece => (i % 2 === 0 ? { text: part } : { text: values[part] ?? `{${part}}`, key: part }))
+    .filter((piece) => piece.text !== "");
+}
+
+export const fill = (sentence: string, values: Record<string, string | undefined>): string =>
+  pieces(sentence, values).map((piece) => piece.text).join("");

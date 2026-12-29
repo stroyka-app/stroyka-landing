@@ -60,7 +60,9 @@ export function Done({ view, text, copyHref, play = false, focus = false }: Prop
           </p>
           <div className="sigd">{ink ? <Ink ink={ink} play={play} delay={1.7} /> : !byPhone && <Script text={name} />}</div>
           <div className="by">
-            <b>{name}</b>
+            <b>
+              <bdi>{name}</bdi>
+            </b>
             <span>
               <Day at={answer?.at} lang={lang} fixed={byPhone} />
             </span>

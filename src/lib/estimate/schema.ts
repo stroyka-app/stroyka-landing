@@ -74,7 +74,7 @@ export type Snapshot = View["snapshot"];
 export type Was = NonNullable<View["was"]>;
 export type Signature = z.infer<typeof signatureSchema>;
 
-/** What the browser gets from /api/e. */
+/** What the browser gets from /api/e. "unavailable" and no reply at all: not known whether it was saved. */
 export type Reply =
   | { reply: "ok" | "changed" | "already"; view?: View }
   | { reply: "gone" | "slow_down" | "bad_input" | "unavailable" };

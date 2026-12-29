@@ -49,7 +49,11 @@ export function day(value: string | undefined, lang: Lang, style: DayStyle = "lo
   const at = new Date(value ?? "");
   if (!value || Number.isNaN(at.getTime())) return "";
   const timeZone = /^\d{4}-\d{2}-\d{2}$/.test(value) ? "UTC" : zone;
-  const words = new Intl.DateTimeFormat(LOCALE[lang], { ...STYLES[style], timeZone }).format(at);
-  // Without the Russian "г.", which would leave two full stops at the end of a sentence.
-  return oneSpace(words, " ").replace(/ г\.$/, "");
+  const parts = new Intl.DateTimeFormat(LOCALE[lang], { ...STYLES[style], timeZone }).formatToParts(at);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const [d, m, y] = [part("day"), part("month"), part("year")];
+  // The order is ours: Safari writes "dic 28" where the server writes "28 dic".
+  if (lang === "en") return y ? `${m} ${d}, ${y}` : `${m} ${d}`;
+  if (lang === "es" && style === "long") return `${d} de ${m} de ${y}`;
+  return [d, m, y].filter(Boolean).join(" ");
 }

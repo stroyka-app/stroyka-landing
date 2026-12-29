@@ -4,8 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
 // The site is built with made-up tracking ids, so that "nothing is tracked here" is tested on a
 // site that does track elsewhere. Every request to another host is caught before it leaves.
 
-const PORT = Number(process.env.PORT ?? 3910);
-const DOOR_PORT = Number(process.env.DOOR_PORT ?? 3911);
+const PORT = Number(process.env.PORT ?? 3950);
+const DOOR_PORT = Number(process.env.DOOR_PORT ?? 3951);
+// Always servers of its own: one that is already running may serve an older build.
 const SITE = `http://localhost:${PORT}`;
 const SECRET = "test-secret";
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
@@ -19,20 +20,20 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"], ...phone } },
     // Safari's engine, which most clients will have: the whole way to a yes.
-    { name: "webkit", use: { ...devices["Desktop Safari"], ...phone }, testMatch: /(answers|headers|access)\.spec/ },
+    { name: "webkit", use: { ...devices["Desktop Safari"], ...phone }, testMatch: /(answers|kept|fits|headers|access)\.spec/ },
   ],
   webServer: [
     {
       command: "node tests/estimate/door.mjs",
       url: `http://127.0.0.1:${DOOR_PORT}/control`,
       env: { DOOR_PORT: String(DOOR_PORT), ESTIMATE_PAGE_SECRET: SECRET },
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
     },
     {
       command: `npm run build && npm run start -- -p ${PORT}`,
       url: SITE,
       timeout: 240_000,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       env: {
         ESTIMATE_PAGE_URL: `http://127.0.0.1:${DOOR_PORT}`,
         ESTIMATE_PAGE_SECRET: SECRET,

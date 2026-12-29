@@ -5,12 +5,12 @@ import { putEstimate } from "./seeds";
 
 const HERE = { "Sec-Fetch-Site": "same-origin" };
 
-test("only our own page may call it, with JSON, within 64 KB", async ({ request }) => {
+test("only our own page may call it, with JSON, within 64 KB", async ({ request, baseURL }) => {
   const e = await putEstimate();
   const data = { do: "read", code: e.code };
   const post = (headers: Record<string, string>, body: unknown = data) => request.post("/api/e", { headers, data: body as object });
   expect((await post(HERE)).status()).toBe(200);
-  expect((await post({ Origin: "http://localhost:3910", Host: "localhost:3910" })).status()).toBe(200);
+  expect((await post({ Origin: baseURL! })).status()).toBe(200);
   for (const site of ["cross-site", "same-site", "none"]) expect((await post({ "Sec-Fetch-Site": site })).status(), site).toBe(403);
   expect((await post({ Origin: "https://evil.example" })).status()).toBe(403);
   expect((await post({})).status()).toBe(403);

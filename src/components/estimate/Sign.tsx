@@ -30,7 +30,7 @@ interface Props {
 }
 
 /** Approving is signing: a name, and a signature drawn or typed. */
-export function Sign({ text: { w, say, paper }, value, onChange, onApprove, busy, error, clientName }: Props) {
+export function Sign({ text: { w, say, plain, paper }, value, onChange, onApprove, busy, error, clientName }: Props) {
   const [bad, setBad] = useState<{ field: "name" | "signature"; why: string } | null>(null);
   const name = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLDivElement>(null);
@@ -44,7 +44,7 @@ export function Sign({ text: { w, say, paper }, value, onChange, onApprove, busy
     if (busy) return;
     const problem = nameProblem(value.name, clientName);
     if (problem) {
-      setBad({ field: "name", why: problem === "empty" ? say(w.eN) : w.eM });
+      setBad({ field: "name", why: problem === "empty" ? plain(w.eN) : w.eM });
       name.current?.focus();
       return;
     }

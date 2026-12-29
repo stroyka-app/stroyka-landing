@@ -20,7 +20,7 @@ export function useSeen(code: string, version: number, off: boolean) {
       told.current = version;
       const { reply } = await send(code, { do: "seen", version });
       // Not known whether it arrived: tried again when the page is next looked at.
-      if (reply === "unavailable" && told.current === version) told.current = before;
+      if ((reply === "unavailable" || reply === "no_connection") && told.current === version) told.current = before;
     };
     const look = () => {
       clearTimeout(timer);

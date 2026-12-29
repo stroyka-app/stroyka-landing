@@ -6,11 +6,13 @@
 //   PATCH /control/<code>           change it from the boss's side; {gone: true} takes the link back
 //   POST /control/<code>/next       [how, ...] what happens to the next calls that are not reads:
 //                                   "lost" saved, but the answer is 503; "down" 503, nothing saved;
-//                                   "slow_down"; "hang" no answer. {read: [how, ...]} for reads
+//                                   "slow_down"; "hang" no answer; "hold" or
+//                                   "hold:down" waits for the next line. {read: [how, ...]} for reads
+//   POST /control/<code>/release    lets every held call go on
 //   GET  /control/<code>            {estimate, calls}
 import { createServer } from "node:http";
 
-const PORT = Number(process.env.DOOR_PORT ?? 3911);
+const PORT = Number(process.env.DOOR_PORT ?? 3951);
 const SECRET = process.env.ESTIMATE_PAGE_SECRET ?? "test-secret";
 const STATUS = { ok: 200, changed: 200, already: 200, bad_input: 400, unauthorized: 401, gone: 404, slow_down: 429, unavailable: 503 };
 const estimates = new Map();
@@ -78,7 +80,7 @@ createServer(async (req, res) => {
   const body = await bodyOf(req);
   if (area === "control") {
     if (req.method === "PUT") {
-      estimates.set(code, { chat: [], seen: 0, requests: new Map(), reports: [], calls: [], next: [], nextRead: [], ...body });
+      estimates.set(code, { chat: [], seen: 0, requests: new Map(), reports: [], calls: [], next: [], nextRead: [], held: [], ...body });
       return send(200);
     }
     const e = estimates.get(code);
@@ -88,7 +90,8 @@ createServer(async (req, res) => {
       if (Array.isArray(body)) e.next.push(...body);
       else e.nextRead.push(...body.read);
     }
-    return send(200, { estimate: viewOf(e), calls: e.calls, reports: e.reports, seen: e.seen });
+    if (what === "release") e.held.splice(0).forEach((go) => go());
+    return send(200, { held: e.held.length, estimate: viewOf(e), calls: e.calls, reports: e.reports, seen: e.seen });
   }
   const reply = (name, view) => send(STATUS[name], { reply: name, ...view });
   if (req.headers["x-estimate-secret"] !== SECRET) return reply("unauthorized");
@@ -99,8 +102,15 @@ createServer(async (req, res) => {
     return reply("gone", { state: "gone" });
   }
   e.calls.push(body);
-  const how = body.do === "read" ? e.nextRead.shift() : body.do === "seen" ? undefined : e.next.shift();
+  let how = body.do === "read" ? e.nextRead.shift() : body.do === "seen" ? undefined : e.next.shift();
+  if (how?.startsWith("hold")) {
+    await new Promise((go) => e.held.push(go));
+    how = how.split(":")[1];
+    if (e.gone) return reply("gone", { state: "gone" });
+  }
   if (how === "down") return reply("unavailable");
+  if (how === "bad_input") return reply("bad_input");
+  if (how === "changed") return reply("changed", viewOf(e));
   if (how === "slow_down") return reply("slow_down");
   if (how === "hang") return undefined;
   const [name, view] = save(e, body);

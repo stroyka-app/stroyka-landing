@@ -2,7 +2,7 @@ import { readdirSync } from "fs";
 import path from "path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { EXCEPT_ESTIMATES } from "./src/lib/estimate/path";
+import { EXCEPT_ESTIMATES, SLASH_AT_END } from "./src/lib/estimate/path";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
     PAGE_PATHS: JSON.stringify(
       pagePaths(path.join(process.cwd(), "src/app/[locale]"))
     ),
+  },
+  // Next's own redirect of /x/ to /x cannot carry headers, and an estimate's must. The rule below is
+  // the same redirect for the website; the middleware does it for an estimate.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [{ source: SLASH_AT_END, destination: "/:path", permanent: true }];
   },
   async headers() {
     return [

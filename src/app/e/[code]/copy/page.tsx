@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Copy } from "@/components/estimate/Copy";
 import { copyFont } from "@/components/estimate/fonts";
 import { PrintButton } from "@/components/estimate/PrintButton";
+import { isolated } from "@/lib/estimate/direction";
 import { readEstimate } from "@/lib/estimate/read";
 import { WORDS } from "@/lib/estimate/words";
 import "@/components/estimate/css/copy.css";
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const read = await readEstimate((await params).code);
   if (read.kind !== "estimate") return { title: WORDS[read.lang].doc };
   const { company, snapshot } = read.view;
-  const file = [snapshot.number, company.name].filter(Boolean).join(" ");
-  return { title: file || WORDS[read.lang].doc, openGraph: { title: company.name } };
+  const file = [snapshot.number, isolated(company.name)].filter(Boolean).join(" ");
+  return { title: file || WORDS[read.lang].doc, openGraph: { title: isolated(company.name) } };
 }
 
 export default async function CopyPage({ params }: Props) {

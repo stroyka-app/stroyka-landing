@@ -1,0 +1,63 @@
+/* On a phone the whole amount stands above the bar at the bottom when the page opens. All of it is
+   measured in svh, the height that is left with Safari's bars showing: it does not change while
+   scrolling. From 760px on the header is as approved. Below, in this order: the drawing gets lower,
+   then the gaps, then the title; the drawing goes only when it would be a scrap. */
+@media (max-width: 899px) {
+  .hero {
+    /* 1px or more below 760px of height, otherwise nothing. */
+    --short: clamp(0px, (760px - 100svh) * 1000, 100000px);
+    --drawing: min(200px, (100vw - 44px) * 0.45);
+    /* The bar, the card down to the amount, less what the card overlaps, and a little air. */
+    --free: calc(100svh - 84px - env(safe-area-inset-bottom) - 61px - 5px);
+    gap: clamp(8px, 8px + (100svh - 560px) * 0.1, 18px);
+    padding-bottom: clamp(66px, 66px + (100svh - 560px) * 0.25, 92px);
+  }
+  .hero dl {
+    margin-top: clamp(10px, 10px + (100svh - 560px) * 0.12, 22px);
+    row-gap: clamp(4px, 4px + (100svh - 560px) * 0.12, 16px);
+  }
+  .hero:not(.done):not(.gone) {
+    min-height: max(min(50svh, 440px), min(var(--short), var(--free), 560px));
+  }
+  .hero:not(.done):not(.long) h1 {
+    font-size: min(clamp(42px, 12vw, 62px), max(30px, 34px + (100svh - 553px) * 0.115));
+  }
+  /* Much to say (Estimate.tsx): gaps and title give way earlier, so that the drawing can stay. */
+  .hero.full:not(.done) {
+    gap: clamp(8px, 8px + (100svh - 680px) * 0.125, 18px);
+    padding-bottom: clamp(66px, 66px + (100svh - 680px) * 0.325, 92px);
+  }
+  .hero.full:not(.done) dl {
+    margin-top: clamp(10px, 10px + (100svh - 680px) * 0.15, 22px);
+    row-gap: clamp(4px, 4px + (100svh - 680px) * 0.15, 16px);
+  }
+  .hero.full:not(.done):not(.long) h1 {
+    font-size: min(clamp(42px, 12vw, 62px), max(30px, 34px + (100svh - 620px) * 0.13));
+  }
+  /* The drawing takes the room that is left, up to its full size. */
+  .lot {
+    display: block;
+    order: 1;
+    container-type: size;
+    flex: 1 1 max(0px, var(--drawing) - var(--short));
+    min-height: 0;
+    max-height: var(--drawing);
+  }
+  .lot { position: relative; }
+  .lot .house { position: absolute; inset: 0; height: 100%; max-height: none; }
+  .done .lot { flex: 0 0 min(var(--drawing), max(84px, 100svh - 552px)); }
+  @container (max-height: 39px) {
+    .house { visibility: hidden; }
+  }
+}
+
+@media (max-width: 359px) {
+  .hero dl { font-size: 14.5px; line-height: 1.35; }
+  .hero dt { font-size: 13px; }
+  .hero.long h1 { font-size: 22px; }
+}
+
+/* An answer that did not go through, by the buttons. */
+.bar { flex-wrap: wrap; }
+.bar .err, .act .err { flex: 1 0 100%; margin: 0 0 8px; }
+.work li > .err { margin: -4px 0 14px; }

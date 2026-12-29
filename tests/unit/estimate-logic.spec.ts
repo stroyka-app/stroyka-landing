@@ -5,7 +5,7 @@ import { EXCEPT_ESTIMATES, isCode, isEstimatePage, isEstimatePath } from "../../
 import { requestFor } from "../../src/lib/estimate/request";
 import { callSchema, viewSchema } from "../../src/lib/estimate/schema";
 import { fitSignature, inkOf, longEnough, MAX_POINTS, MAX_STROKES, pathOf, type Point } from "../../src/lib/estimate/signature";
-import { visitorOf } from "../../src/lib/estimate/door";
+import { askDoor, visitorOf } from "../../src/lib/estimate/door";
 import { estimate, RUSSIAN, SIGNATURE } from "../estimate/seeds";
 
 const CODE = "a".repeat(43);
@@ -25,7 +25,8 @@ test("codes and addresses", () => {
 test("the website's own headers skip exactly the estimate's addresses", () => {
   const rule = new RegExp(`^${EXCEPT_ESTIMATES}$`);
   for (const yes of ["/", "/es", "/en/start", "/estimate", "/api/e", "/e.png"]) expect(rule.test(yes), yes).toBe(true);
-  for (const no of ["/e", "/e/x", "/ru/e/x"]) expect(rule.test(no), no).toBe(false);
+  // A path that ends with a slash is only a redirect.
+  for (const no of ["/e", "/e/x", "/ru/e/x", "/start/"]) expect(rule.test(no), no).toBe(false);
 });
 
 test("headers: a nonce of its own each time, nothing from another host, nothing inline", () => {
@@ -48,6 +49,18 @@ test("the visitor's address comes from Vercel's header only", () => {
   const all = { "x-forwarded-for": "6.6.6.6", "x-real-ip": "6.6.6.6", "cf-connecting-ip": "6.6.6.6" };
   expect(visitorOf(new Headers({ ...all, "x-vercel-forwarded-for": "203.0.113.9" }))).toBe("203.0.113.9");
   expect(visitorOf(new Headers(all))).toBe("127.0.0.1");
+});
+
+test("without its variables the door is not asked, and the page says it could not load", async () => {
+  const { ESTIMATE_PAGE_URL: url, ESTIMATE_PAGE_SECRET: secret } = process.env;
+  delete process.env.ESTIMATE_PAGE_URL;
+  delete process.env.ESTIMATE_PAGE_SECRET;
+  try {
+    expect(await askDoor({ do: "read", code: CODE }, "127.0.0.1")).toEqual({ reply: "unavailable" });
+  } finally {
+    if (url !== undefined) process.env.ESTIMATE_PAGE_URL = url;
+    if (secret !== undefined) process.env.ESTIMATE_PAGE_SECRET = secret;
+  }
 });
 
 test("a retry keeps its id only for unchanged content", () => {

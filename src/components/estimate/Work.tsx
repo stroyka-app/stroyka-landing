@@ -6,6 +6,7 @@ import type { Was } from "@/lib/estimate/schema";
 import { Icon } from "./Icon";
 import { EASE, useCalm } from "./motion";
 import type { Text } from "./text";
+import type { useAnswers } from "./useAnswers";
 import { Write } from "./Write";
 
 interface Props {
@@ -14,39 +15,27 @@ interface Props {
   /** Approved: the list stands, nothing opens. */
   done: boolean;
   busy: boolean;
-  /** Resolves to true when the question is with the contractor, or to the words of what went wrong. */
-  onAsk: (question: string, line: string) => Promise<true | string>;
+  lines: ReturnType<typeof useAnswers>["lines"];
 }
 
 /** The work, line by line. Every line can be asked about, right where it stands. */
-export function Work({ text, was, done, busy, onAsk }: Props) {
+export function Work({ text, was, done, busy, lines }: Props) {
   const { w, say, paper, money } = text;
   const calm = useCalm();
   const [hot, setHot] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const [question, setQuestion] = useState("");
-  const [asked, setAsked] = useState(false);
-  const [error, setError] = useState<string>();
   const added = new Set(was?.new);
 
   const toggle = (id: string) => {
     setOpen(open === id ? null : id);
-    setQuestion("");
-    setAsked(false);
-    setError(undefined);
-  };
-  const ask = async (id: string) => {
-    if (busy || !question.trim()) return;
-    setError(undefined);
-    const result = await onAsk(question, id);
-    if (result === true) setAsked(true);
-    else setError(result || undefined);
+    if (open !== id) lines.again(id);
   };
 
   return (
     <ul className="work" onPointerLeave={() => setHot(null)}>
       {paper.work.map((line) => {
         const isOpen = open === line.id && !done;
+        const ask = lines.asks[line.id];
         return (
           <li
             key={line.id}
@@ -58,7 +47,7 @@ export function Work({ text, was, done, busy, onAsk }: Props) {
             )}
             <button type="button" disabled={done} aria-expanded={done ? undefined : isOpen} onClick={() => toggle(line.id)}>
               <span>
-                {line.text}
+                <bdi>{line.text}</bdi>
                 {added.has(line.id) && <mark>{w.newL}</mark>}
               </span>
               {line.price !== undefined && <b>{money(line.price)}</b>}
@@ -79,7 +68,7 @@ export function Work({ text, was, done, busy, onAsk }: Props) {
                   transition={{ duration: calm ? 0 : 0.32, ease: EASE }}
                 >
                   <div>
-                    {asked ? (
+                    {ask?.sent ? (
                       <p className="mute" role="status">
                         {w.asked}
                       </p>
@@ -87,11 +76,11 @@ export function Work({ text, was, done, busy, onAsk }: Props) {
                       <Write
                         label={w.askL}
                         sendLabel={w.send}
-                        value={question}
-                        onChange={setQuestion}
-                        onSend={() => ask(line.id)}
+                        value={ask?.text ?? ""}
+                        onChange={(words) => lines.write(line.id, line.text, words)}
+                        onSend={() => void lines.send(line.id)}
                         busy={busy}
-                        error={error}
+                        error={ask?.error}
                         focus
                       />
                     )}
@@ -99,12 +88,19 @@ export function Work({ text, was, done, busy, onAsk }: Props) {
                 </motion.div>
               )}
             </AnimatePresence>
+            {!isOpen && ask?.error && (
+              <p className="err" role="alert">
+                {ask.error}
+              </p>
+            )}
           </li>
         );
       })}
       {was?.removed.map((gone, i) => (
         <li key={`gone${i}`} className="off">
-          <del>{gone}</del>
+          <del>
+            <bdi>{gone}</bdi>
+          </del>
           <span>{say(w.offL)}</span>
         </li>
       ))}

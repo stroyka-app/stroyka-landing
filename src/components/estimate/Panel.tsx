@@ -7,11 +7,19 @@ import { Icon } from "./Icon";
 const SLIDE = { type: "spring" as const, duration: 0.5, bounce: 0 };
 const REACHABLE = "button:not(:disabled), input, textarea, a[href]";
 
+interface Props {
+  children: ReactNode;
+  onClose: () => void;
+  closeLabel: string;
+  /** What had the keyboard before. The page behind is inert, so it cannot be asked any more. */
+  opener: Element | null;
+}
+
 /**
  * The sheet from below on a phone, the card at the right on a computer. The keyboard stays inside
  * while it is open and goes back to where it was; Esc closes.
  */
-export function Panel({ children, onClose, closeLabel }: { children: ReactNode; onClose: () => void; closeLabel: string }) {
+export function Panel({ children, onClose, closeLabel, opener }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   useEffect(() => {
@@ -19,8 +27,8 @@ export function Panel({ children, onClose, closeLabel }: { children: ReactNode; 
   });
   const [axis] = useState<"x" | "y">(() => (window.matchMedia("(min-width: 900px)").matches ? "x" : "y"));
 
+  const [before] = useState(opener);
   useEffect(() => {
-    const before = document.activeElement;
     const panel = ref.current;
     panel?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
@@ -38,7 +46,7 @@ export function Panel({ children, onClose, closeLabel }: { children: ReactNode; 
       document.removeEventListener("keydown", onKey);
       if (before instanceof HTMLElement && before.isConnected) before.focus({ preventScroll: true });
     };
-  }, []);
+  }, [before]);
 
   return (
     <>

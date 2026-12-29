@@ -43,7 +43,7 @@ export function Write({ label, sendLabel, value, onChange, onSend, busy, error, 
           aria-label={label}
           onChange={(e) => onChange(e.target.value)}
         />
-        <Pull className="send" label={sendLabel} disabled={!value.trim()} busy={busy} onClick={onSend}>
+        <Pull className="send" label={sendLabel} disabled={!value.trim()} busy={busy} onClick={() => !busy && onSend()}>
           <Icon name="up" />
         </Pull>
       </div>

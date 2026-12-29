@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nextView } from "@/lib/estimate/paper";
 import { requestFor, type Kept } from "@/lib/estimate/request";
-import type { Ask, Reply, View } from "@/lib/estimate/schema";
-import { send } from "@/lib/estimate/send";
+import type { Ask, View } from "@/lib/estimate/schema";
+import { send, type Answered } from "@/lib/estimate/send";
 
 type WithoutRequest<T> = T extends { request: string } ? Omit<T, "request"> : never;
 /** An answer as a form makes it. The request id is added here. */
@@ -12,7 +12,7 @@ export type Answer = WithoutRequest<Ask>;
 
 export interface Sent {
   /** What the door said to the answer itself. */
-  reply: Reply["reply"] | "waiting";
+  reply: Answered["reply"] | "waiting";
   /** The estimate now, whatever way we learned it. Null: we could not, or it is gone. */
   now: View | null;
 }
@@ -55,10 +55,14 @@ export function useEstimate(code: string, first: View) {
         const request = requestFor(kept.current[content.do] ?? null, content);
         kept.current = { ...kept.current, [content.do]: request };
         const reply = await send(code, { ...content, request: request.id });
-        if (reply.reply === "unavailable" || reply.reply === "slow_down") {
-          // It may have been saved all the same: ask, and draw what is there. The id is kept, so
-          // sending the same words again cannot save them twice.
-          return { reply: reply.reply, now: await read() };
+        if (reply.reply === "unavailable" || reply.reply === "slow_down" || reply.reply === "no_connection") {
+          // It may have been saved all the same: ask, and draw what is there.
+          const now = await read();
+          // Not known even now: the id is kept, so sending the same again cannot save it twice. A
+          // question we can look up is settled: asked again, it is another question. An approval or
+          // a "not now" keeps its id: the door answers a second one by itself.
+          if (now && content.do === "ask") kept.current = { ...kept.current, ask: undefined };
+          return { reply: reply.reply, now };
         }
         kept.current = { ...kept.current, [content.do]: undefined };
         settled.current = ++turn.current;

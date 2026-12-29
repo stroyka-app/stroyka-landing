@@ -9,9 +9,11 @@ export function Top({ company, text }: { company: View["company"]; text: Text })
   const tel = telOf(company.phone);
   return (
     <div className="top">
-      <b>{company.name}</b>
+      <b>
+        <bdi>{company.name}</bdi>
+      </b>
       {tel && (
-        <Pull className="call" href={tel} label={text.say(text.w.call)}>
+        <Pull className="call" href={tel} label={text.plain(text.w.call)}>
           <Icon name="phone" />
           <em>{company.phone}</em>
         </Pull>

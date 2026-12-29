@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { CURRENCY_SYMBOLS, day, money } from "../../src/lib/estimate/format";
+import { isolated } from "../../src/lib/estimate/direction";
 import { isEmail, nameProblem, nameToSign, telOf } from "../../src/lib/estimate/person";
 import { fill, WORDS } from "../../src/lib/estimate/words";
 
@@ -35,11 +36,11 @@ test("days: a day stays that day, a moment follows the time zone, nonsense is em
 });
 
 test("names: people's names pass, a message in the wrong field does not", () => {
-  for (const ok of ["Dana Whitcomb", "J. R. Ortiz", "Li", "Анна-Мария О'Нил", "Ana de la Cruz y Vega", "Tom Hale, Jr."]) {
+  for (const ok of ["Dana Whitcomb", "J. R. Ortiz", "Li", "Анна-Мария О'Нил", "Ana de la Cruz y Vega", "Tom Hale, Jr.", "Prof. Hale", "Dana Whitcomb, Tom Whitcomb", "Ana de la Cruz, Luis Vega, Jr.", "Проф. Белова"]) {
     expect(nameProblem(ok), ok).toBeNull();
   }
   for (const no of ["", "   ", "J", "...", "42"]) expect(nameProblem(no), no).toBe("empty");
-  for (const no of ["Looks good, thanks!", "Can you start on Monday?", "yes please go ahead and start next week ok"]) {
+  for (const no of ["Looks good, thanks!", "Can you start on Monday?", "yes please go ahead and start next week ok", "Dana, please call me first", "Looks good. Start Monday"]) {
     expect(nameProblem(no), no).toBe("message");
   }
   expect(nameProblem("Unit 5, Hale & Sons", "Unit 5, Hale & Sons")).toBeNull();
@@ -57,6 +58,12 @@ test("email and phone", () => {
   for (const no of ["dana", "dana@", "dana@example", "a b@example.com"]) expect(isEmail(no), no).toBe(false);
   expect(telOf("(512) 555-0190")).toBe("tel:5125550190");
   expect(telOf("+7 (999) 123-45-67")).toBe("tel:+79991234567");
+  for (const typed of ["(512) 555-0190 ext. 5", "512-555-0190 x5", "512-555-0190x5", "512 555 0190 #5", "512 555 0190, 5"]) {
+    expect(telOf(typed), typed).toBe("tel:5125550190,5");
+  }
+  expect(telOf("+7 999 123-45-67 доб. 12")).toBe("tel:+79991234567,12");
+  expect(telOf("512-555-0190 / 512-555-0191")).toBe("tel:5125550190");
+  expect(telOf("512-555-0190, 512-555-0191")).toBe("tel:5125550190");
   for (const no of [undefined, "", "call me", "javascript:alert(1)"]) expect(telOf(no)).toBeNull();
 });
 
@@ -78,4 +85,10 @@ test("words: the three languages say the same things and put in the same values"
 
 test("a company named like one of our marks is not filled in twice", () => {
   expect(fill("{c} will do it for {p}", { c: "{p} Bros", p: "$1" })).toBe("{p} Bros will do it for $1");
+});
+
+test("typed text is isolated only where it could turn the text beside it", () => {
+  expect(isolated("Whitfield Carpentry")).toBe("Whitfield Carpentry");
+  expect(isolated("Мастерская Орлова")).toBe("Мастерская Орлова");
+  for (const typed of ["Hale \u202Eylno", "שלום", "مرحبا"]) expect(isolated(typed)).toBe(`\u2068${typed}\u2069`);
 });

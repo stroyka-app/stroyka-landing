@@ -21,7 +21,8 @@ export async function askDoor(call: Call, visitor: string): Promise<Reply> {
   const secret = process.env.ESTIMATE_PAGE_SECRET;
   if (!url || !secret) {
     console.error("[estimate] ESTIMATE_PAGE_URL / ESTIMATE_PAGE_SECRET not set");
-    return { reply: "gone" };
+    // Our mistake, not a dead link: never "ask for a new one".
+    return { reply: "unavailable" };
   }
   try {
     const res = await fetch(url, {

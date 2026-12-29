@@ -5,12 +5,15 @@ import type { View } from "@/lib/estimate/schema";
 import { inkOf, type InkShape } from "@/lib/estimate/signature";
 import { WORDS } from "@/lib/estimate/words";
 import { Day } from "./Day";
+import { joined } from "./joined";
 
 function Fact({ label, value, below }: { label: string; value: ReactNode; below?: string }) {
   return (
     <div>
       <div className="k">{label}</div>
-      <b>{value}</b>
+      <b>
+        <bdi>{value}</bdi>
+      </b>
       {below && <span>{below}</span>}
     </div>
   );
@@ -34,13 +37,15 @@ export function Copy({ view }: { view: View }) {
   const amount = (v: number) => money(v, s.currency, paper.lang, true);
   const prices = paper.work.some((l) => l.price !== undefined);
   const ink = answer?.by_phone ? null : inkOf(answer?.signature);
-  const contact = [company.address, company.phone, company.email].filter(Boolean).join("  ·  ");
+  const contact = [company.address, company.phone, company.email].filter((c) => !!c);
   return (
     <main className="sheet">
       <header className="h">
         <div>
-          <h1>{company.name}</h1>
-          {contact && <p>{contact}</p>}
+          <h1>
+            <bdi>{company.name}</bdi>
+          </h1>
+          {contact.length > 0 && <p>{joined(contact, "  ·  ")}</p>}
         </div>
         <div className="r">
           <div className="k">{w.doc}</div>
@@ -79,7 +84,9 @@ export function Copy({ view }: { view: View }) {
         <tbody>
           {paper.work.map((l) => (
             <tr key={l.id}>
-              <td>{l.text}</td>
+              <td>
+                <bdi>{l.text}</bdi>
+              </td>
               {prices && <td>{l.price !== undefined && amount(l.price)}</td>}
             </tr>
           ))}
@@ -98,7 +105,7 @@ export function Copy({ view }: { view: View }) {
       {paper.excluded.length > 0 && (
         <div className="more">
           <div className="k">{w.out}</div>
-          <p>{paper.excluded.join(", ")}</p>
+          <p>{joined(paper.excluded, ", ")}</p>
         </div>
       )}
       {paper.note && (
@@ -108,7 +115,7 @@ export function Copy({ view }: { view: View }) {
         </div>
       )}
       <footer className="f">
-        <span>{[company.name, s.number].filter(Boolean).join(" · ")}</span>
+        <span>{joined([company.name, s.number ?? ""].filter(Boolean), " · ")}</span>
         <span>{w.made}</span>
       </footer>
     </main>

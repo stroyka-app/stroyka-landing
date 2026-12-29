@@ -97,6 +97,11 @@ test.describe("scripts switched off", () => {
     await page.waitForTimeout(2500);
     expect(await e.calls("seen")).toHaveLength(0);
   });
+  test("nobody to call: it says to answer the person who sent the link", async ({ page }) => {
+    const e = await putEstimate({ company: { phone: undefined, email: undefined } });
+    await page.goto(e.path);
+    await expect(page.locator(".card noscript p")).toHaveText(/answer the person who sent you this link/, { useInnerText: true });
+  });
   test("a page that could not load can still be tried again", async ({ page }) => {
     const e = await putEstimate();
     await e.nextRead("down");
@@ -171,4 +176,33 @@ test("the copy: a sheet of its own with the signature, in the estimate's languag
   await e.change({ gone: true });
   await page.goto(`${e.path}/copy`);
   await expect(page).toHaveURL(new RegExp(`${e.code}$`));
+});
+
+test("text that turns round stays by itself: nothing beside it moves, nothing is taken out", async ({ page }) => {
+  const turned = "Hale \u202Eylno 5$";
+  const e = await putEstimate({
+    company: { name: turned },
+    snapshot: { client: { name: turned, address: turned }, excluded: [turned, "painting"], work: [{ id: "a", text: turned }] },
+    chat: [{ from: "client", text: "When?", line: turned, at: "2026-12-28T10:00:00Z" }],
+  });
+  for (const path of [e.path, `${e.path}/copy`]) {
+    await page.goto(path);
+    await expect(page.locator("body")).toContainText(turned);
+    // Every text node with it stands alone in an element of its own direction.
+    const loose = await page.evaluate((typed) => {
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const found: string[] = [];
+      while (walk.nextNode()) {
+        const node = walk.currentNode;
+        const here = node.parentElement!;
+        if (!node.textContent!.includes(typed) || here.closest("script, style, noscript")) continue;
+        const kind = getComputedStyle(here);
+        if (kind.unicodeBidi !== "isolate" && here.textContent !== typed) found.push(here.outerHTML.slice(0, 120));
+      }
+      return found;
+    }, turned);
+    expect(loose).toEqual([]);
+  }
+  await page.goto(e.path);
+  await expect(page).toHaveTitle(`\u2068${turned}\u2069`);
 });
