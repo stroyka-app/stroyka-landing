@@ -21,7 +21,7 @@ import { Talk } from "./Talk";
 import { textOf } from "./text";
 import { Top } from "./Top";
 import { useAnswers } from "./useAnswers";
-import { useEstimate, type Place } from "./useEstimate";
+import { useEstimate } from "./useEstimate";
 import { useReport } from "./useReport";
 import { useSeen } from "./useSeen";
 import { Work } from "./Work";
@@ -36,7 +36,7 @@ const heroOf = (title: string, { company, snapshot: { client } }: View) => {
 type Open = "sign" | "no" | "report" | null;
 
 export function Estimate({ code, first }: { code: string; first: View }) {
-  const { view, gone, busy, answer } = useEstimate(code, first);
+  const { view, gone, ...page } = useEstimate(code, first);
   // For css/still.css: from here on the scripts look after what moves.
   useEffect(() => {
     document.documentElement.dataset.live = "";
@@ -48,20 +48,17 @@ export function Estimate({ code, first }: { code: string; first: View }) {
   if (gone) return <Notice kind="gone" lang={view.snapshot.reads} />;
   return (
     <MotionConfig reducedMotion="user">
-      <Page code={code} view={view} busy={busy} answer={answer} />
+      <Page code={code} view={view} {...page} />
     </MotionConfig>
   );
 }
 
-interface PageProps {
+interface PageProps extends Omit<ReturnType<typeof useEstimate>, "gone"> {
   code: string;
-  view: View;
-  busy: Place | null;
-  answer: ReturnType<typeof useEstimate>["answer"];
 }
 
-function Page({ code, view, busy: place, answer }: PageProps) {
-  const busy = place !== null;
+function Page({ code, view, ...page }: PageProps) {
+  const { busy } = page;
   const text = textOf(view);
   const { w, say, paper } = text;
   const calm = useCalm();
@@ -76,7 +73,7 @@ function Page({ code, view, busy: place, answer }: PageProps) {
   const opener = useRef<Element | null>(null);
   const talk = useRef<HTMLElement>(null);
   const card = useRef<HTMLElement>(null);
-  const mine = useAnswers(view, text, { busy: place, answer });
+  const mine = useAnswers(view, text, page);
   const report = useReport(code, text);
 
   // What the server says has changed: the page follows in the same render.
@@ -219,6 +216,7 @@ function Page({ code, view, busy: place, answer }: PageProps) {
               text={text}
               draft={mine.draft}
               moved={mine.moved}
+              asides={mine.asides}
               onDraft={mine.write}
               onSend={mine.talk}
               busy={busy}

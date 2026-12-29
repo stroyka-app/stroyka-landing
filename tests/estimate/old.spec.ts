@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { parse } from "acorn";
+import { tooNew } from "./oldCss";
 import { approveButton, approved, dialog, expect, open, sign, test } from "./page";
 import { putEstimate, SIGNATURE } from "./seeds";
 
@@ -58,6 +59,44 @@ test("every script of the page and of the copy can be read by Safari 15.0", asyn
   }
 });
 
+test("the check of stylesheets finds what Safari 15.0 would drop", () => {
+  const no = [
+    ".a { height: 100svh }",
+    ".a { min-height: calc(100dvh - 1px) }",
+    "@supports (height: 100svh) { .a { height: 100svh } }",
+    ".a { overflow-wrap: anywhere }",
+    ".a { appearance: none }",
+    ".a { overflow: clip }",
+    ".a { translate: 1px }",
+    ".a { color: color-mix(in srgb, red, blue) }",
+    ".a:has(.b) { color: red }",
+    ".a:hover, .a:focus-visible { color: red }",
+    ".a { &:hover { color: red } }",
+    "@layer x { .a { color: red } }",
+    "@container (min-width: 1px) { .a { color: red } }",
+    "@media (width >= 900px) { .a { color: red } }",
+  ];
+  for (const css of no) expect(tooNew(css), css).not.toEqual([]);
+  const yes = [
+    ".a { height: 100vh } @supports (height: 100svh) { .a { height: 100svh } }",
+    ".a:focus-visible { outline: 0 }",
+    ".a { word-break: break-word; overflow-wrap: anywhere; text-wrap: balance }",
+    "@container (max-height: 39px) { .house { visibility: hidden } }",
+  ];
+  for (const css of yes) expect(tooNew(css), css).toEqual([]);
+});
+
+test("the page and the copy need nothing in their stylesheets that Safari 15.0 drops", async ({ page }) => {
+  const e = await putEstimate();
+  for (const path of [e.path, `${e.path}/copy`]) {
+    const html = await (await page.request.get(path)).text();
+    const names = [...new Set(html.match(/static\/css\/[^"'\\\s?]+\.css/g))];
+    const sheets = await Promise.all(names.map(async (name) => ({ name, css: await (await page.request.get(`/_next/${name}`)).text() })));
+    expect(sheets.some((s) => s.css.includes("--screen:100vh")), "the page's own stylesheet").toBe(true);
+    for (const { name, css } of sheets) expect(tooNew(css), name).toEqual([]);
+  }
+});
+
 /** Takes away what came after 15.0: functions, `inert`, svh and container queries. */
 async function makeOld(page: Page) {
   await page.addInitScript(() => {
@@ -78,7 +117,7 @@ async function makeOld(page: Page) {
   });
   await page.route(/\.css(\?|$)/, async (route) => {
     const res = await route.fetch();
-    const css = (await res.text()).replace(/(\d)svh/g, "$1nope").replace(/@container/g, "@nope");
+    const css = (await res.text()).replace(/(\d)svh/g, "$1nope").replace(/@container/g, "@nope").replace(/overflow-wrap:anywhere/g, "overflow-wrap:nope");
     await route.fulfill({ response: res, body: css });
   });
 }

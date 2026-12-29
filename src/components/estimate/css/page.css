@@ -205,4 +205,5 @@ footer button { min-height: 44px; text-decoration: underline; text-underline-off
   z-index: 4;
   background: rgba(10, 24, 18, 0.46);
   backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }

@@ -98,6 +98,8 @@
 .err { color: var(--bad); font-size: 14.5px; margin-top: 8px; }
 .err:empty { display: none; }
 .aside { color: var(--mute); font-size: 14.5px; margin-top: 8px; }
+div.aside { margin-top: 16px; }
+.aside p + p { color: var(--ink); white-space: pre-wrap; }
 .link { min-height: 48px; font-weight: 500; color: var(--forest); margin-top: 4px; }
 .sub { margin-top: 18px; }
 .sub .go { width: 100%; }

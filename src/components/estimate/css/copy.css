@@ -6,6 +6,8 @@ body {
   font: 400 13px/1.45 sans-serif;
   color: #18251F;
   padding: 28px;
+  /* The same for Safari before 15.4, which does not know "anywhere". */
+  word-break: break-word;
   overflow-wrap: anywhere;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

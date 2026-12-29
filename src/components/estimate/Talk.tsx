@@ -7,6 +7,7 @@ import type { View } from "@/lib/estimate/schema";
 import { Day } from "./Day";
 import { EASE } from "./motion";
 import type { Text } from "./text";
+import type { Aside } from "./useAnswers";
 import { Write } from "./Write";
 
 interface Props {
@@ -15,6 +16,8 @@ interface Props {
   draft: string;
   /** Some of the draft was written elsewhere on the page and did not go out. */
   moved: boolean;
+  /** Words from forms that are gone, which cannot be put into the field. */
+  asides: Aside[];
   onDraft: (words: string) => void;
   onSend: () => void;
   busy: boolean;
@@ -23,7 +26,7 @@ interface Props {
 }
 
 /** Questions and answers. The contractor's note is the first message. Always plain text. */
-export function Talk({ view, text, draft, moved, onDraft, onSend, busy, error, ref }: Props) {
+export function Talk({ view, text, draft, moved, asides, onDraft, onSend, busy, error, ref }: Props) {
   const { w, say, paper, lang } = text;
   const note = paper.note ? [{ from: "company" as const, text: paper.note, line: undefined, at: view.snapshot.date }] : [];
   const messages = [...note, ...view.chat];
@@ -71,6 +74,14 @@ export function Talk({ view, text, draft, moved, onDraft, onSend, busy, error, r
         note={moved ? w.notYet : undefined}
         tooLong={w.long}
       />
+      {asides.map(({ why, words }) => (
+        <div key={why + words} className="aside" role="status">
+          <p>{why === "wait" ? w.wait : w.unsure}</p>
+          <p>
+            <bdi>{words}</bdi>
+          </p>
+        </div>
+      ))}
     </section>
   );
 }

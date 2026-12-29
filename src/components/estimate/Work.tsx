@@ -36,6 +36,7 @@ export function Work({ text, was, done, busy, lines }: Props) {
       {paper.work.map((line) => {
         const isOpen = open === line.id && !done;
         const ask = lines.asks[line.id];
+        const error = lines.failed(line.id);
         return (
           <li
             key={line.id}
@@ -80,7 +81,7 @@ export function Work({ text, was, done, busy, lines }: Props) {
                         onChange={(words) => lines.write(line.id, line.text, words)}
                         onSend={() => lines.send(line.id)}
                         busy={busy}
-                        error={ask?.error}
+                        error={error}
                         tooLong={w.long}
                         focus
                       />
@@ -89,9 +90,9 @@ export function Work({ text, was, done, busy, lines }: Props) {
                 </motion.div>
               )}
             </AnimatePresence>
-            {!isOpen && ask?.error && (
+            {!isOpen && !done && error && (
               <p className="err" role="alert">
-                {ask.error}
+                {error}
               </p>
             )}
           </li>

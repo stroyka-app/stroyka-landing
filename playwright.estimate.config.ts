@@ -20,7 +20,7 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"], ...phone } },
     // Safari's engine, which most clients will have: the whole way to a yes.
-    { name: "webkit", use: { ...devices["Desktop Safari"], ...phone }, testMatch: /(answers|kept|unsent|old|fits|headers|access)\.spec/ },
+    { name: "webkit", use: { ...devices["Desktop Safari"], ...phone }, testMatch: /(answers|kept|unsent|settle|old|fits|headers|access)\.spec/ },
   ],
   webServer: [
     {

@@ -163,12 +163,12 @@ test("the estimate ends while Approve is on its way: the message is there, and s
   await expect(notSentYet(page)).toHaveCount(0);
 });
 
-test("a line goes away while its question fails: the words move and say they were not sent", async ({ page }) => {
+test("a line goes away while its question is refused: the words move and say they were not sent", async ({ page }) => {
   const e = await putEstimate();
   await open(page, e.path);
   await line(page, "Tile backsplash").getByRole("button").first().click();
   await field(page).fill("Which color?");
-  await e.next("hold:down");
+  await e.next("hold:changed");
   await page.locator(".work .send").click();
   await e.waitForHeld();
   const work = (await e.state()).estimate.snapshot.work.filter((l) => l.id !== "d");
@@ -180,7 +180,7 @@ test("a line goes away while its question fails: the words move and say they wer
   await expect(notSentYet(page)).toHaveCount(0);
 });
 
-for (const [fate, how] of [["saved", "hold"], ["not saved", "hold:down"]] as const) {
+for (const [fate, how] of [["saved", "hold"], ["refused", "hold:bad_input"], ["unknown", "hold:down"]] as const) {
   test(`approved elsewhere while a line's question is on its way: its words wait until it is ${fate}`, async ({ page }) => {
     const e = await putEstimate();
     await open(page, e.path);
@@ -201,9 +201,14 @@ for (const [fate, how] of [["saved", "hold"], ["not saved", "hold:down"]] as con
       await expect(mine(page)).toContainText("Which color?");
       await expect(message(page)).toHaveValue("");
       await expect(notSentYet(page)).toHaveCount(0);
-    } else {
+    } else if (fate === "refused") {
       await expect(message(page)).toHaveValue("About “Tile backsplash”: Which color?");
       await expect(notSentYet(page)).toBeAttached();
+    } else {
+      await expect(page.getByText("We couldn’t confirm whether this message was sent:")).toBeAttached();
+      await expect(page.locator(".aside bdi")).toHaveText("About “Tile backsplash”: Which color?");
+      await expect(message(page)).toHaveValue("");
+      await expect(notSentYet(page)).toHaveCount(0);
     }
   });
 }
