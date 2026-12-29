@@ -1,0 +1,12 @@
+.moment { position: fixed; inset: 0; z-index: 9; overflow: hidden; background: var(--deep); }
+.hero.done { min-height: var(--screen); padding-bottom: calc(20px + env(safe-area-inset-bottom)); gap: 22px; }
+.fin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.fin > * { min-width: 0; }
+/* Our own words never break inside: their size follows their length (base.css). */
+.done h1, .gone h1 { word-break: normal; overflow-wrap: normal; }
+.hero.done { --big: clamp(50px, 16vw, 78px); }
+.say p { margin-top: 10px; font-size: 18px; line-height: 1.45; max-width: 32ch; }
+.keep .light { width: 100%; }
+.hero.gone { padding-bottom: 40px; min-height: var(--screen); justify-content: flex-end; }
+.gone p { margin-top: 18px; font-size: 18px; }
+.again { margin-top: 28px; }

@@ -1,3 +1,4 @@
+import "../globals.css";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Roboto_Flex } from "next/font/google";
 import { notFound } from "next/navigation";

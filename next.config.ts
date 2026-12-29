@@ -2,6 +2,7 @@ import { readdirSync } from "fs";
 import path from "path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { EXCEPT_ESTIMATES } from "./src/lib/estimate/path";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -45,7 +46,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        // A client's estimate has its own, stricter set from the middleware.
+        source: EXCEPT_ESTIMATES,
         headers: [
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },

@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:unit": "playwright test -c playwright.unit.config.ts"
+    "test:unit": "playwright test -c playwright.unit.config.ts",
+    "test:estimate": "playwright test -c playwright.estimate.config.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
