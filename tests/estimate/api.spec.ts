@@ -36,6 +36,28 @@ test("the visitor is Vercel's, never one the caller names", async ({ request }) 
   expect((await e.calls()).map((c) => c.visitor)).toEqual(["127.0.0.1", "203.0.113.9"]);
 });
 
+test("cookies of the site come along and are ignored: the door gets none, the reply sets none", async ({ page, context, request, baseURL }) => {
+  const e = await putEstimate();
+  const res = await request.post("/api/e", { headers: { ...HERE, Cookie: "sx_consent=granted; secret=biscuit" }, data: { do: "read", code: e.code } });
+  expect(res.status()).toBe(200);
+  expect(res.headers()["set-cookie"]).toBeUndefined();
+  expect(await res.text()).not.toContain("biscuit");
+
+  // From the page, as on a preview behind Vercel's login.
+  await context.addCookies([{ name: "secret", value: "biscuit", url: baseURL! }]);
+  const sent = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/e");
+  await page.goto(e.path);
+  const reply = await sent;
+  expect((await reply.request().allHeaders()).cookie).toContain("secret=biscuit");
+  expect((await reply.allHeaders())["set-cookie"]).toBeUndefined();
+
+  const { headers, calls } = await e.state();
+  expect(calls.map((c) => c.do)).toEqual(["read", "read", "seen"]);
+  expect(headers).toHaveLength(3);
+  for (const h of headers) expect(h.cookie).toBeUndefined();
+  expect(JSON.stringify([headers, calls])).not.toContain("biscuit");
+});
+
 test("a door that never answers: 10 seconds, then the page can be tried again", async ({ page }) => {
   const e = await putEstimate();
   await e.nextRead("hang");

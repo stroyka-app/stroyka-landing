@@ -18,7 +18,7 @@ function parse(body: string): unknown {
 
 /**
  * POST /api/e. Never throws. "no_connection" (nothing came back in time) and "unavailable" (our site
- * or the door failed) both mean: it is not known whether anything was saved. No cookies, no referrer.
+ * or the door failed) both mean: it is not known whether anything was saved. No referrer.
  */
 export async function send(code: string, ask: Ask): Promise<Answered> {
   const stop = new AbortController();
@@ -28,7 +28,8 @@ export async function send(code: string, ask: Ask): Promise<Answered> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...ask, code }),
-      credentials: "omit",
+      // A Vercel preview lets only its login cookie through. /api/e itself never looks at cookies.
+      credentials: "same-origin",
       cache: "no-store",
       referrerPolicy: "no-referrer",
       signal: stop.signal,

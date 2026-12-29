@@ -134,7 +134,7 @@ interface Call {
 export async function putEstimate(changes: Changes = {}) {
   const code = randomBytes(32).toString("base64url");
   await call(code, "PUT", estimate(changes));
-  const state = (): Promise<{ estimate: View; calls: Call[]; reports: Call[]; seen: number; held: number }> => call(code, "GET");
+  const state = (): Promise<{ estimate: View; calls: Call[]; headers: Record<string, string>[]; reports: Call[]; seen: number; held: number }> => call(code, "GET");
   return {
     code,
     path: `/e/${code}`,

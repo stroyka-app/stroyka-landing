@@ -10,7 +10,7 @@
 //                                   "slow_down"; "hang" no answer; "hold" or
 //                                   "hold:down" waits for the next line. {read: [how, ...]} for reads
 //   POST /control/<code>/release    lets every held call go on; with a number, only the first so many
-//   GET  /control/<code>            {estimate, calls}
+//   GET  /control/<code>            {estimate, calls, headers}: headers are those of every call
 import { createServer } from "node:http";
 
 const PORT = Number(process.env.DOOR_PORT ?? 3951);
@@ -91,7 +91,7 @@ createServer(async (req, res) => {
   const body = await bodyOf(req);
   if (area === "control") {
     if (req.method === "PUT") {
-      estimates.set(code, { chat: [], seen: 0, requests: new Map(), reports: [], calls: [], next: [], nextRead: [], held: [], ...body });
+      estimates.set(code, { chat: [], seen: 0, requests: new Map(), reports: [], calls: [], headers: [], next: [], nextRead: [], held: [], ...body });
       return send(200);
     }
     const e = estimates.get(code);
@@ -102,11 +102,12 @@ createServer(async (req, res) => {
       else e.nextRead.push(...body.read);
     }
     if (what === "release") e.held.splice(0, body ?? e.held.length).forEach((go) => go());
-    return send(200, { held: e.held.length, estimate: viewOf(e), calls: e.calls, reports: e.reports, seen: e.seen });
+    return send(200, { held: e.held.length, estimate: viewOf(e), calls: e.calls, headers: e.headers, reports: e.reports, seen: e.seen });
   }
   const reply = (name, view) => send(STATUS[name], { reply: name, ...view });
   if (req.headers["x-estimate-secret"] !== SECRET) return reply("unauthorized");
   const e = estimates.get(body?.code);
+  e?.headers.push(req.headers);
   if (!/^[0-9a-f.:]{3,45}$/i.test(body?.visitor ?? "")) return reply("bad_input");
   if (!e || e.gone) {
     e?.calls.push(body);
