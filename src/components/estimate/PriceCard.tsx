@@ -27,7 +27,7 @@ export function PriceCard({ view, text, children, ref }: Props) {
   const before = was?.total_with_tax;
   const light = useLight();
   return (
-    <aside ref={ref}>
+    <aside ref={ref} {...light.hand}>
       <motion.div
         className="card mv"
         {...light.card}

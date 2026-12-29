@@ -18,6 +18,17 @@ interface Props {
   lines: ReturnType<typeof useAnswers>["lines"];
 }
 
+/** The line under a row. */
+const Rule = ({ i }: { i: number }) => (
+  <motion.i
+    className="rule mv"
+    initial={{ scaleX: 0 }}
+    whileInView={{ scaleX: 1 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1.1, delay: Math.min(i, 5) * 0.07, ease: EASE }}
+  />
+);
+
 /** The work, line by line. Every line can be asked about, right where it stands. */
 export function Work({ text, was, done, busy, lines }: Props) {
   const { w, say, paper, money } = text;
@@ -31,7 +42,7 @@ export function Work({ text, was, done, busy, lines }: Props) {
   };
 
   return (
-    <ul className="work">
+    <ul className="work" role="list">
       {paper.work.map((line, i) => {
         const isOpen = open === line.id && !done;
         const ask = lines.asks[line.id];
@@ -39,15 +50,9 @@ export function Work({ text, was, done, busy, lines }: Props) {
         return (
           <li
             key={line.id}
-            className={isOpen ? "open" : undefined}
+            className={isOpen ? "open" : error && !done ? "wrong" : undefined}
           >
-            <motion.i
-              className="rule mv"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.1, delay: Math.min(i, 5) * 0.07, ease: EASE }}
-            />
+            <Rule i={i} />
             <button type="button" disabled={done} aria-expanded={done ? undefined : isOpen} onClick={() => toggle(line.id)}>
               <motion.span
                 className="mv"
@@ -108,6 +113,7 @@ export function Work({ text, was, done, busy, lines }: Props) {
       })}
       {was?.removed.map((gone, i) => (
         <li key={`gone${i}`} className="off">
+          <Rule i={paper.work.length + i} />
           <del>
             <bdi>{gone}</bdi>
           </del>

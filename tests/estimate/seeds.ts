@@ -159,3 +159,19 @@ export async function putEstimate(changes: Changes = {}) {
       call(code, "PATCH", { state: "open", version: 2, snapshot: estimate({ snapshot: { ...changes.snapshot, ...snapshot } }).snapshot, was, answer: undefined }),
   };
 }
+
+export const LONG_LINE = "Frame, sheathe, wrap and flash the wall, set the windows, insulate, hang and finish the drywall, then prime it for paint";
+
+/** A changed estimate: one long new line, one short new one, two lines taken away. */
+export const work = (changes: Changes, prices: boolean): Changes => ({
+  ...changes,
+  was: { new: ["long", "b"], removed: [LONG_LINE, "Paint"], total_with_tax: 12000 },
+  snapshot: {
+    ...changes.snapshot,
+    per_line: prices,
+    work: [{ id: "long", text: LONG_LINE }, ...(changes.snapshot?.work ?? [{ id: "b", text: "Install 14 new cabinets" }, { id: "d", text: "Tile" }])].map((l) => ({
+      ...l,
+      ...(prices ? { price: 1151515.15 } : {}),
+    })),
+  },
+});

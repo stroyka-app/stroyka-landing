@@ -29,9 +29,6 @@
   .card .go, .card .quiet { width: 100%; }
   .bar { display: none; }
   main { padding: 12px 0 0; }
-  section { margin-top: 64px; }
-  h2 { font-size: 32px; }
-  .work li > button, .off { font-size: 20px; padding: 20px 0; }
   .hero.gone .head { max-width: var(--col); }
   .hero.gone { min-height: 100vh; --big: clamp(44px, 5vw, 84px); --col: 60vw; }
   .panel {

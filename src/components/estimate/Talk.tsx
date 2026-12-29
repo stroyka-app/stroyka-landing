@@ -39,7 +39,7 @@ export function Talk({ view, text, draft, moved, asides, onDraft, onSend, busy, 
       {/* Read out when one is added. */}
       <div aria-live="polite">
         {messages.length > 0 && (
-          <ol className="talk">
+          <ol className="talk" role="list">
             {messages.map((m, i) => (
               <motion.li
                 key={i}

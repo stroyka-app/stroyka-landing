@@ -74,12 +74,10 @@ mark {
 .off {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
-  padding: 17px 0;
   color: var(--mute);
-  font-size: 18px;
 }
-.off span { font-size: 14px; }
 .tax { display: flex; justify-content: space-between; padding: 16px 0; color: var(--mute); }
 .out p { color: var(--mute); margin-top: 2px; }
 .steps { display: grid; }

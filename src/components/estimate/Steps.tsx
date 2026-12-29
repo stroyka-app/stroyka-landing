@@ -23,7 +23,9 @@ export function Steps({ text: { w, say }, talked }: { text: Text; talked: boolea
   return (
     <section>
       <h2>{w.next}</h2>
+      {/* role: Safari does not call a list without marks a list. */}
       <motion.ol
+        role="list"
         className="steps"
         initial="off"
         whileInView="on"
@@ -38,7 +40,10 @@ export function Steps({ text: { w, say }, talked }: { text: Text; talked: boolea
             onPointerEnter={(e) => e.pointerType === "mouse" && redraw(i)}
           >
             <Drawing step={i} again={again[i]} />
-            <p>{say(step)}</p>
+            <p>
+              <span className="sr">{i + 1}. </span>
+              {say(step)}
+            </p>
           </motion.li>
         ))}
       </motion.ol>

@@ -6,7 +6,10 @@ h2 { font-size: 31px; line-height: 1.08; letter-spacing: -0.035em; }
 .work { position: relative; margin: 18px 0 0; }
 .work li { position: relative; transition: opacity 0.35s; }
 .work li > .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(23, 56, 43, 0.2); transform-origin: 0 50%; }
-.work li > button { font: 480 21px/1.28 var(--flex); letter-spacing: -0.018em; padding: 20px 0; }
+.work li > button, .work .off { font: 480 21px/1.28 var(--flex); letter-spacing: -0.018em; padding: 20px 0; }
+/* Not inline-block like the others: the stroke of a removed line would not go through it. */
+.work .off bdi { display: inline; }
+.off > span { flex: none; font: 400 14px/1.4 var(--sans); letter-spacing: 0; }
 .work li bdi, .work mark { display: inline-block; transition: transform 0.45s var(--out); }
 .work em {
   display: flex;
@@ -84,8 +87,9 @@ h2 { font-size: 31px; line-height: 1.08; letter-spacing: -0.035em; }
   .work li:hover em { opacity: 1; transform: none; pointer-events: auto; }
   /* By itself: Safari before 15.4 drops a whole rule with :focus-visible in it. */
   .work button:focus-visible em { opacity: 1; transform: none; }
-  /* The field to ask in is open: there is nothing left to offer. */
-  .work li.open button em { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  /* The field to ask in is open: there is nothing left to offer. Or the line tells under itself that a
+     question did not go through: that has to be read, and the row is pressed as before. */
+  .work li.open button em, .work li.wrong button em { opacity: 0; transform: translateY(8px); pointer-events: none; }
 }
 
 @media (min-width: 900px) {
@@ -93,7 +97,7 @@ h2 { font-size: 31px; line-height: 1.08; letter-spacing: -0.035em; }
   section { margin-top: 104px; }
   section:first-child { margin-top: 64px; }
   .work { margin: 26px 0 0; }
-  .work li > button { font-size: clamp(25px, 2vw, 33px); line-height: 1.2; letter-spacing: -0.028em; padding: 27px 0; }
+  .work li > button, .work .off { font-size: clamp(25px, 2vw, 33px); line-height: 1.2; letter-spacing: -0.028em; padding: 27px 0; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
   .steps li { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 34px; padding: 26px 24px 26px; border-radius: 26px; min-height: 270px; }
   .steps p { font-size: 17px; max-width: none; }

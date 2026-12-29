@@ -26,24 +26,41 @@ export function Lamps({ panes, light, glow, home }: Props) {
     const svg = group?.ownerSVGElement;
     if (!group || !svg || calm || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let frame = 0;
-    const onMove = (e: PointerEvent) => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const matrix = svg.getScreenCTM();
-        if (!matrix) return;
-        const hand = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
-        [...group.children].forEach((lamp, i) => {
-          const [x, y, w, h] = panes[i];
-          const far = Math.hypot(x + w / 2 - hand.x, y + h / 2 - hand.y);
-          lamp.classList.toggle("on", far < NEAR);
-        });
+    /** Where the mouse stands in the window; none when it has left. */
+    let mouse: DOMPoint | null = null;
+    const look = () => {
+      frame = 0;
+      const matrix = svg.getScreenCTM();
+      const hand = matrix && mouse?.matrixTransform(matrix.inverse());
+      [...group.children].forEach((lamp, i) => {
+        const [x, y, w, h] = panes[i];
+        lamp.classList.toggle("on", !!hand && Math.hypot(x + w / 2 - hand.x, y + h / 2 - hand.y) < NEAR);
       });
     };
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(look);
+    };
+    const onMove = (e: PointerEvent) => {
+      mouse = new DOMPoint(e.clientX, e.clientY);
+      soon();
+    };
+    const onLeave = () => {
+      mouse = null;
+      soon();
+    };
+    // The page can also be scrolled away under a mouse that rests.
+    const onScroll = () => {
+      if (mouse) soon();
+    };
+    const html = document.documentElement;
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    html.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
+      html.removeEventListener("pointerleave", onLeave);
     };
   }, [calm, panes]);
   return (
