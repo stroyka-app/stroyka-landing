@@ -101,6 +101,8 @@ h2 { font-size: 31px; line-height: 1.08; letter-spacing: -0.035em; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
   .steps li { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 34px; padding: 26px 24px 26px; border-radius: 26px; min-height: 270px; }
   .steps p { font-size: 17px; max-width: none; }
+  section > .mute { margin: 18px 0 32px; font-size: 18px; }
+  .talk { gap: 22px; margin: 32px 0 38px; }
   .talk p { font-size: 18px; padding: 15px 22px; }
 }
 @media (min-width: 900px) and (max-width: 1199px) {

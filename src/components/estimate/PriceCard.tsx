@@ -2,6 +2,8 @@
 
 import type { CSSProperties, ReactNode, Ref } from "react";
 import { motion } from "motion/react";
+import { changed, type Change } from "@/lib/estimate/changed";
+import { day } from "@/lib/estimate/format";
 import type { View } from "@/lib/estimate/schema";
 import { EASE } from "./motion";
 import { Parts } from "./Parts";
@@ -12,6 +14,16 @@ import { WithoutScript } from "./WithoutScript";
 
 /** The length of the price sets its size: it always fits on one line. */
 export const sized = (price: string) => ({ "--n": Math.max(4, [...price].length) }) as CSSProperties;
+
+/** One change of a new version, as a sentence. */
+function told(change: Change, { w, say, money, price, lang }: Text, until?: string): ReactNode {
+  if (change.what === "total") return say(w.updP, { a: money(change.was, change.currency), b: price });
+  if (change.what === "date") return say(change.was ? w.updD : w.updD1, { a: day(change.was, lang), b: day(until, lang) });
+  if (change.what === "noDate") return w.updD0;
+  if (change.what === "text") return w.updX;
+  const { added, removed } = change;
+  return say(!removed ? w.updW1 : !added ? w.updW0 : w.updW, { n: String(added), m: String(removed) });
+}
 
 /** The total and what it is made of, until when, what is new, and on a computer the buttons. */
 interface Props {
@@ -25,7 +37,6 @@ export function PriceCard({ view, text, children, ref }: Props) {
   const { w, say, price } = text;
   const { was, snapshot: s, state } = view;
   const expired = state === "expired";
-  const before = was?.total_with_tax;
   const light = useLight();
   return (
     <aside ref={ref} {...light.hand}>
@@ -46,9 +57,9 @@ export function PriceCard({ view, text, children, ref }: Props) {
         {was && (
           <div className="news" role="status">
             <b>{say(w.updT)}</b>
-            {before !== undefined && before !== s.total_with_tax && (
-              <p>{say(w.updP, { a: text.money(before, was.currency), b: price })}</p>
-            )}
+            {changed(view).map((change) => (
+              <p key={change.what}>{told(change, text, s.valid_until)}</p>
+            ))}
           </div>
         )}
         {state === "declined" && (

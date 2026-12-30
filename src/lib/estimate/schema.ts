@@ -44,6 +44,7 @@ const snapshotSchema = z.object({
 const wasSchema = z.object({
   total_with_tax: amount,
   currency: text,
+  valid_until: text,
   new: z.array(z.string()).default([]),
   removed: z.array(z.string()).default([]),
 });

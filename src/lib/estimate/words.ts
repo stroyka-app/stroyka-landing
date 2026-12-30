@@ -4,7 +4,8 @@ import type { Lang } from "./schema";
 // "contract". EN / RU / ES come from the approved mockup (job-costing-app
 // test/scratch/estimates_preview/web/src/words.js) and belong together: change all three.
 // Russian names do not decline by themselves: {c}, {f} and {x} stand only where the base form is right.
-// {c} company, {f} client, {d} day, {p} price, {x} a work line, {r} a phone or email, {a} {b} old and new price.
+// {c} company, {f} client, {d} day, {p} price, {x} a work line, {r} a phone or email, {a} {b} old and new price or day,
+// {n} {m} how many lines were added and removed.
 
 const en = {
   total: "Total",
@@ -61,6 +62,13 @@ const en = {
   copy: "Save a copy",
   updT: "New version from {c}",
   updP: "It was {a}, now it is {b}.",
+  updD: "It was good until {a}, now until {b}.",
+  updD1: "It is now good until {b}.",
+  updD0: "It no longer has an end date.",
+  updW: "Work: {n} added, {m} removed.",
+  updW1: "Work: {n} added.",
+  updW0: "Work: {m} removed.",
+  updX: "The text was changed.",
   newL: "New",
   expB: "Ask for a new date",
   expM: "Can you give me a new date for this estimate?",
@@ -166,6 +174,13 @@ const ru: Words = {
   copy: "Сохранить копию",
   updT: "Новая версия сметы",
   updP: "Было {a}, стало {b}.",
+  updD: "Действовала до {a}, теперь до {b}.",
+  updD1: "Теперь действует до {b}.",
+  updD0: "Срока действия больше нет.",
+  updW: "Работы: добавлено {n}, убрано {m}.",
+  updW1: "Работы: добавлено {n}.",
+  updW0: "Работы: убрано {m}.",
+  updX: "Изменён текст.",
   newL: "Новое",
   expB: "Попросить новый срок",
   expM: "Можете продлить срок этой сметы?",
@@ -269,6 +284,13 @@ const es: Words = {
   copy: "Guardar una copia",
   updT: "Nueva versión de {c}",
   updP: "Antes {a}, ahora {b}.",
+  updD: "Vencía el {a}, ahora vence el {b}.",
+  updD1: "Ahora vence el {b}.",
+  updD0: "Ya no tiene fecha límite.",
+  updW: "Líneas nuevas: {n}. Eliminadas: {m}.",
+  updW1: "Líneas nuevas: {n}.",
+  updW0: "Líneas eliminadas: {m}.",
+  updX: "Se cambió el texto.",
   newL: "Nuevo",
   expB: "Pedir otra fecha",
   expM: "¿Me puede dar otra fecha para esta cotización?",

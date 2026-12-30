@@ -92,7 +92,9 @@ mark {
 .steps { display: grid; }
 .steps li { display: flex; }
 .steps p { max-width: 44ch; }
-.talk { display: grid; gap: 18px; margin: 20px 0 22px; }
+/* Under the heading while nobody has written: it belongs to the heading, the field stands by itself. */
+section > .mute { margin: 12px 0 22px; }
+.talk { display: grid; gap: 18px; margin: 22px 0 28px; }
 .talk li { max-width: 86%; justify-self: start; }
 .talk p {
   background: #fff;

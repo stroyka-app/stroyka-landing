@@ -34,6 +34,8 @@ export function Done({ view, text, copyHref, play = false, focus = false }: Prop
   const byPhone = answer?.by_phone ?? false;
   const name = answer?.name || view.snapshot.client.name || "";
   const ink = byPhone ? null : inkOf(answer?.signature);
+  /** A yes by phone has no signature, and no room is kept for one. */
+  const signed = !byPhone && (ink !== null || name !== "");
   const head = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (focus) head.current?.querySelector("h1")?.focus({ preventScroll: true });
@@ -61,8 +63,8 @@ export function Done({ view, text, copyHref, play = false, focus = false }: Prop
             {price}
           </p>
           <Parts snapshot={view.snapshot} w={w} money={text.money} />
-          <div className="sigd">{ink ? <Ink ink={ink} play={play} delay={1.7} /> : !byPhone && <Script text={name} />}</div>
-          <div className="by">
+          {signed && <div className="sigd">{ink ? <Ink ink={ink} play={play} delay={1.7} /> : <Script text={name} />}</div>}
+          <div className={signed ? "by" : "by alone"}>
             <b>
               <bdi>{name}</bdi>
             </b>

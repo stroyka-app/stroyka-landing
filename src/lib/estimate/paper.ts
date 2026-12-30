@@ -33,6 +33,7 @@ function changes(old: View, now: View): Was {
   return {
     total_with_tax: old.snapshot.total_with_tax,
     currency: old.snapshot.currency,
+    valid_until: old.snapshot.valid_until,
     new: now.snapshot.work.filter((l) => !before.has(l.text)).map((l) => l.id),
     removed: old.snapshot.work.flatMap((l, i) => (after.has(l.text) ? [] : [read[i].text])),
   };

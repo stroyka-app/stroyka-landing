@@ -135,7 +135,7 @@ test("what is new stays on the page after `seen`, and is worked out when the doo
   expect(nextView(two, estimate({ version: 2 })).was).toEqual(was);
   const one = estimate({ ...RUSSIAN });
   const after = estimate({ version: 2, snapshot: { ...RUSSIAN.snapshot, total_with_tax: 100, work: [...RUSSIAN.snapshot!.work!.slice(1), { id: "n", text: "Новое" }] } });
-  expect(nextView(one, after).was).toEqual({ total_with_tax: 18400, currency: "USD", new: ["n"], removed: ["Снять старые шкафы и столешницы"] });
+  expect(nextView(one, after).was).toEqual({ total_with_tax: 18400, currency: "USD", valid_until: "2027-01-27", new: ["n"], removed: ["Снять старые шкафы и столешницы"] });
   expect(nextView(one, estimate({ ...RUSSIAN })).was).toBeUndefined();
 });
 
