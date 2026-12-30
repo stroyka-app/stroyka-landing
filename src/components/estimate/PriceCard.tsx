@@ -20,7 +20,7 @@ function told(change: Change, { w, say, money, price, lang }: Text, until?: stri
   if (change.what === "total") return say(w.updP, { a: money(change.was, change.currency), b: price });
   if (change.what === "date") return say(change.was ? w.updD : w.updD1, { a: day(change.was, lang), b: day(until, lang) });
   if (change.what === "noDate") return w.updD0;
-  if (change.what === "text") return w.updX;
+  if (change.what === "details") return w.updX;
   const { added, removed } = change;
   return say(!removed ? w.updW1 : !added ? w.updW0 : w.updW, { n: String(added), m: String(removed) });
 }

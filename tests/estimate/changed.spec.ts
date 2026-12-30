@@ -42,7 +42,7 @@ for (const [lang, changes, told] of TOLD) {
 test("never a headline without a fact, and a missing old date breaks nothing", async ({ page }) => {
   const title = "New version from Whitfield Carpentry";
   for (const [before, fact] of [
-    [was(), "The text was changed."],
+    [was(), "Some details were changed."],
     [was({ valid_until: DAY }), "It was good until January 15, 2027, now until January 27, 2027."],
     [was({ valid_until: undefined }), "It is now good until January 27, 2027."],
     [was({ removed: ["Paint"] }), "Work: 1 removed."],
@@ -50,6 +50,41 @@ test("never a headline without a fact, and a missing old date breaks nothing", a
     const e = await putEstimate({ was: before });
     await open(page, e.path);
     expect(await news(page)).toEqual([title, fact]);
+  }
+});
+
+test("a detail only, or a date that is over by now, in each language", async ({ page }) => {
+  for (const [changes, fact] of [[{}, "Some details were changed."], [RUSSIAN, "Изменены некоторые детали."], [SPANISH, "Cambiaron algunos detalles."]] as [Changes, string][]) {
+    for (const more of [{ was: was() }, { was: was({ valid_until: DAY }), state: "expired" as const }]) {
+      const e = await putEstimate({ ...changes, ...more });
+      await open(page, e.path);
+      expect((await news(page)).slice(1)).toEqual([fact]);
+    }
+  }
+});
+
+test("the mark of a new line: a gap beside the words, none on a line of its own", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const changes of [{}, RUSSIAN] as Changes[]) {
+    const work = changes.snapshot?.work ?? [{ id: "a", text: "Remove the old cabinets and counters" }, { id: "b", text: "Install 14 new cabinets" }];
+    const e = await putEstimate({ ...changes, snapshot: { ...changes.snapshot, work: [...work, { id: "s", text: "Tile" }] }, was: was({ new: [...work.map((l) => l.id), "s"] }) });
+    await open(page, e.path);
+    const seen = new Set<boolean>();
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      const marks = await page.locator(".work mark").evaluateAll((all) =>
+        all.map((mark) => {
+          const [m, t] = [mark, mark.parentElement!.querySelector("bdi")!].map((el) => el.getBoundingClientRect());
+          return { alone: m.top >= t.bottom - 1, left: m.left - t.left, gap: m.left - t.right };
+        }),
+      );
+      for (const { alone, left, gap } of marks) {
+        seen.add(alone);
+        if (alone) expect(Math.abs(left), `${width}`).toBeLessThan(1);
+        else expect(Math.abs(gap - 11), `${width}`).toBeLessThanOrEqual(3);
+      }
+    }
+    expect(seen.size, "both were seen").toBe(2);
   }
 });
 

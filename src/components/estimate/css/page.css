@@ -78,9 +78,10 @@ mark {
   font-weight: 600;
   border-radius: 99px;
   padding: 3px 10px;
-  margin-left: 10px;
   white-space: nowrap;
 }
+/* A space and not a margin: when the mark goes to a line of its own, it starts where the words start. */
+.gap { word-spacing: 5px; }
 .off {
   display: flex;
   justify-content: space-between;

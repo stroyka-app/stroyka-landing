@@ -22,11 +22,23 @@ test("each thing that differs is one fact, in the order of the page", () => {
 test("a date that came, or went", () => {
   expect(of({ valid_until: undefined })).toEqual([{ what: "date" }]);
   expect(of({}, { valid_until: undefined })).toEqual([{ what: "noDate" }]);
-  expect(of({ valid_until: undefined }, { valid_until: undefined })).toEqual([{ what: "text" }]);
+  expect(of({ valid_until: undefined }, { valid_until: undefined })).toEqual([{ what: "details" }]);
 });
 
-test("never a headline without a fact: when none of these differs it was the text", () => {
-  expect(of({})).toEqual([{ what: "text" }]);
+test("an estimate that has ended is not told to be good until a day", () => {
+  const ended = (was: Partial<Was>) => changed(estimate({ state: "expired", was: { ...same, ...was } }));
+  expect(ended({ valid_until: "2027-01-15", removed: ["Paint"] })).toEqual([{ what: "work", added: 0, removed: 1 }]);
+  expect(ended({ valid_until: "2027-01-15" })).toEqual([{ what: "details" }]);
+  expect(ended({ valid_until: undefined })).toEqual([{ what: "details" }]);
+});
+
+test("a value that is no date counts as none", () => {
+  expect(of({ valid_until: "soon" })).toEqual([{ what: "date" }]);
+  expect(of({ valid_until: "" }, { valid_until: "soon" })).toEqual([{ what: "details" }]);
+});
+
+test("never a headline without a fact: when none of these differs it was a detail", () => {
+  expect(of({})).toEqual([{ what: "details" }]);
 });
 
 test("the old date comes through the schema, and may be missing", () => {

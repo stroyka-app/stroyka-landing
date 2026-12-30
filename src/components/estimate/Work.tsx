@@ -62,7 +62,12 @@ export function Work({ text, was, done, busy, lines }: Props) {
                 transition={{ duration: 0.8, delay: 0.12 + Math.min(i, 5) * 0.07, ease: EASE }}
               >
                 <bdi>{line.text}</bdi>
-                {added.has(line.id) && <mark>{w.newL}</mark>}
+                {added.has(line.id) && (
+                  <>
+                    <i className="gap"> </i>
+                    <mark>{w.newL}</mark>
+                  </>
+                )}
               </motion.span>
               {line.price !== undefined && <b>{line.price === 0 ? w.free : money(line.price)}</b>}
               {!done && (
