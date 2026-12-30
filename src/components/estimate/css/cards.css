@@ -42,6 +42,10 @@
 .card { padding: 24px 24px 22px; }
 .card .lab, .deed .lab, .card .when, .deed .by span { color: var(--quiet); }
 .card .price, .deed .price { color: var(--amount); }
+/* What the total is made of (Parts.tsx). */
+.parts { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--quiet); }
+.parts p { display: flex; justify-content: space-between; gap: 16px; }
+.parts b { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .card .when { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .card .when.bad { color: var(--bad); }
 .card .act { display: none; }

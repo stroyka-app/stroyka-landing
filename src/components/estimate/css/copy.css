@@ -65,6 +65,9 @@ body {
 }
 .band .k { color: #AEC0B4; }
 .n { font-size: 35px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin-top: 5px; white-space: nowrap; }
+.parts { margin-top: 6px; font-size: 11.5px; color: #AEC0B4; }
+.parts p { display: flex; justify-content: space-between; gap: 24px; }
+.parts b { font-weight: 400; white-space: nowrap; }
 .w { text-align: right; }
 .w b { display: block; font-size: 18px; margin: 4px 0 2px; }
 .w span { font-size: 11.5px; color: #AEC0B4; }
@@ -92,6 +95,7 @@ tr { break-inside: avoid; }
   break-inside: avoid;
 }
 .sum.small { font-size: 12.5px; font-weight: 400; }
+.sum.small + .sum.small { margin-top: 6px; }
 .more { margin-top: 26px; max-width: 520px; }
 .more p { margin-top: 3px; white-space: pre-wrap; }
 .thread { margin-top: 26px; }

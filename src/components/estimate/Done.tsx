@@ -9,6 +9,7 @@ import { House } from "./House";
 import { Ink } from "./Ink";
 import { EASE } from "./motion";
 import { sized } from "./PriceCard";
+import { Parts } from "./Parts";
 import { Pull } from "./Pull";
 import { longest } from "./longest";
 import { Rise } from "./Rise";
@@ -59,6 +60,7 @@ export function Done({ view, text, copyHref, play = false, focus = false }: Prop
           <p className="price" style={sized(price)}>
             {price}
           </p>
+          <Parts snapshot={view.snapshot} w={w} money={text.money} />
           <div className="sigd">{ink ? <Ink ink={ink} play={play} delay={1.7} /> : !byPhone && <Script text={name} />}</div>
           <div className="by">
             <b>

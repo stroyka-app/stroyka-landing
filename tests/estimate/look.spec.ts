@@ -67,15 +67,15 @@ test("60 lines with prices, tax, and the largest amount with cents", async ({ pa
   await open(page, e.path);
   await expect(page.locator(".work li")).toHaveCount(60);
   await expect(page.locator(".work li").first()).toContainText("$151,515.15");
-  await expect(page.locator(".tax")).toContainText("$909,090.99");
+  await expect(page.locator(".card .parts")).toContainText("$909,090.99");
   await expect(page.locator(".price .sr")).toHaveText("$9,999,999.99");
 });
 
-test("one total: no price on a line, no tax line", async ({ page }) => {
+test("one total: no price on a line, no tax", async ({ page }) => {
   const e = await putEstimate();
   await open(page, e.path);
   await expect(page.locator(".work b")).toHaveCount(0);
-  await expect(page.locator(".tax")).toHaveCount(0);
+  await expect(page.locator(".parts")).toHaveCount(0);
 });
 
 test("every currency shows its sign and fits at 320 px", async ({ page }) => {

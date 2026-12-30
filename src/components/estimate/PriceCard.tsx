@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode, Ref } from "react";
 import { motion } from "motion/react";
 import type { View } from "@/lib/estimate/schema";
 import { EASE } from "./motion";
+import { Parts } from "./Parts";
 import { Roll } from "./Roll";
 import type { Text } from "./text";
 import { useLight } from "./useLight";
@@ -12,7 +13,7 @@ import { WithoutScript } from "./WithoutScript";
 /** The length of the price sets its size: it always fits on one line. */
 export const sized = (price: string) => ({ "--n": Math.max(4, [...price].length) }) as CSSProperties;
 
-/** The price, until when, what is new, and on a computer the buttons. */
+/** The total and what it is made of, until when, what is new, and on a computer the buttons. */
 interface Props {
   view: View;
   text: Text;
@@ -40,6 +41,7 @@ export function PriceCard({ view, text, children, ref }: Props) {
         <p className="price" style={sized(price)}>
           <Roll text={price} />
         </p>
+        <Parts snapshot={s} w={w} money={text.money} />
         {s.valid_until && <p className={expired ? "when bad" : "when"}>{say(expired ? w.ended : w.until)}</p>}
         {was && (
           <div className="news" role="status">

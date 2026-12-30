@@ -78,7 +78,6 @@ mark {
   gap: 16px;
   color: var(--mute);
 }
-.tax { display: flex; justify-content: space-between; padding: 16px 0; color: var(--mute); }
 .out p { color: var(--mute); margin-top: 2px; }
 .steps { display: grid; }
 .steps li { display: flex; }

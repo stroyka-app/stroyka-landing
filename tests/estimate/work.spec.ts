@@ -53,7 +53,7 @@ test.describe("the work, with a mouse", () => {
     li.evaluate((own) => {
       const p = own.querySelector("em")!.getBoundingClientRect();
       const range = document.createRange();
-      return [...document.querySelectorAll(".work bdi, .work b, .work mark, .work .off span, .work .err, .tax, .out h3, h2")].flatMap((el) => {
+      return [...document.querySelectorAll(".work bdi, .work b, .work mark, .work .off span, .work .err, .out h3, h2")].flatMap((el) => {
         range.selectNodeContents(el);
         return [...range.getClientRects()].some((r) => r.left < p.right && p.left < r.right && r.top < p.bottom && p.top < r.bottom) ? [el.textContent] : [];
       });

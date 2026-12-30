@@ -7,6 +7,7 @@ import { WORDS } from "@/lib/estimate/words";
 import { CopyEnd } from "./CopyEnd";
 import { Day } from "./Day";
 import { joined } from "./joined";
+import { Parts } from "./Parts";
 
 function Fact({ label, value, below }: { label: string; value: ReactNode; below?: string }) {
   return (
@@ -86,6 +87,7 @@ export function Copy({ view }: { view: View }) {
         <div>
           <div className="k">{w.total}</div>
           <div className="n">{amount(s.total_with_tax)}</div>
+          <Parts snapshot={s} w={w} money={amount} />
         </div>
         {state === "approved" && answer && (
           <div className="w">
@@ -117,10 +119,16 @@ export function Copy({ view }: { view: View }) {
         </tbody>
       </table>
       {!!s.tax && (
-        <div className="sum small">
-          <span>{w.tax}</span>
-          <span>{amount(s.tax)}</span>
-        </div>
+        <>
+          <div className="sum small">
+            <span>{w.price}</span>
+            <span>{amount(s.total)}</span>
+          </div>
+          <div className="sum small">
+            <span>{w.tax}</span>
+            <span>{amount(s.tax)}</span>
+          </div>
+        </>
       )}
       {parts.slice(0, -1)}
       <CopyEnd

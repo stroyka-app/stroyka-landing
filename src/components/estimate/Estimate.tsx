@@ -200,12 +200,6 @@ function Page({ code, view, ...page }: PageProps) {
             >
               <h2>{w.work}</h2>
               <Work text={text} was={view.was} done={approved} busy={busy} lines={mine.lines} />
-              {!!s.tax && (
-                <p className="tax">
-                  <span>{w.tax}</span>
-                  <b>{text.money(s.tax)}</b>
-                </p>
-              )}
               {paper.excluded.length > 0 && (
                 <div className="out">
                   <h3>{w.out}</h3>
