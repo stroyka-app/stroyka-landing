@@ -148,17 +148,26 @@ test("browser zoom of 200 %: half the window, twice the points", async ({ browse
   }
 });
 
-test("the two pages without an estimate", async ({ page }) => {
-  for (const lang of ["en", "ru", "es"]) {
-    await page.setExtraHTTPHeaders({ "accept-language": lang });
-    await page.goto(`/e/${"x".repeat(43)}`);
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 700 });
-      expect(await broken(page), `${lang} ${width}`).toEqual([]);
-      expect(await misplaced(page), `${lang} ${width}`).toEqual([]);
-    }
-  }
-});
+// The language comes from the browser: a header set by the test would lose to the browser's own.
+for (const locale of ["en-US", "ru-RU", "es-MX"]) {
+  test.describe(locale, () => {
+    test.use({ locale });
+    test("the two pages without an estimate", async ({ page }) => {
+      const e = await putEstimate();
+      await e.nextRead("down");
+      for (const path of [`/e/${"x".repeat(43)}`, e.path]) {
+        await page.goto(path);
+        await expect(page.locator("html")).toHaveAttribute("lang", locale.slice(0, 2));
+        await expect(page.locator(".gone h1")).toBeVisible();
+        for (const width of WIDTHS) {
+          await page.setViewportSize({ width, height: 700 });
+          expect(await broken(page), `${width}`).toEqual([]);
+          expect(await misplaced(page), `${width}`).toEqual([]);
+        }
+      }
+    });
+  });
+}
 
 test("at the end of the page nothing lies behind the bar, also with an error in it", async ({ page }) => {
   const e = await putEstimate(LONG);

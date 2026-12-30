@@ -17,8 +17,9 @@ const DRAW: [number, number, number, number] = [0.65, 0, 0.25, 1];
 /**
  * The house in the header. It draws itself once while the client reads. `built`: walls and roofs
  * filled, windows lit; with `play` that happens before his eyes, without it the house just stands.
+ * `dark`: nobody is at home, and no window lights up under the mouse.
  */
-export function House({ built = false, play = false }: { built?: boolean; play?: boolean }) {
+export function House({ built = false, play = false, dark = false }: { built?: boolean; play?: boolean; dark?: boolean }) {
   const id = useId().replace(/[^a-z0-9]/gi, "");
   const light = `url(#l${id})`;
   const glow = `url(#g${id})`;
@@ -107,7 +108,7 @@ export function House({ built = false, play = false }: { built?: boolean; play?:
                 />
               </g>
             ))}
-            {!built && !!GLASS.get(part.name)?.length && (
+            {!built && !dark && !!GLASS.get(part.name)?.length && (
               <Lamps panes={GLASS.get(part.name)!} light={light} glow={glow} home={AT_HOME.has(part.name)} />
             )}
             {part.windows?.map((w, j) => (

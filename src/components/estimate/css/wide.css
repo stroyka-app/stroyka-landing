@@ -29,8 +29,8 @@
   .card .go, .card .quiet { width: 100%; }
   .bar { display: none; }
   main { padding: 12px 0 0; }
-  .hero.gone .head { max-width: var(--col); }
-  .hero.gone { min-height: 100vh; --big: clamp(44px, 5vw, 84px); --col: 60vw; }
+  .hero.gone { min-height: 100vh; gap: 44px; --col: 60vw; }
+  .hero.gone .lot { height: min(380px, 38vh); }
   .panel {
     left: auto;
     width: 520px;

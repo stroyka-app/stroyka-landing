@@ -48,7 +48,7 @@ export function Estimate({ code, first }: { code: string; first: View }) {
     document.documentElement.lang = view.snapshot.reads;
   }, [view.snapshot.reads]);
   useSeen(code, view.version, gone);
-  if (gone) return <Notice kind="gone" lang={view.snapshot.reads} />;
+  if (gone) return <Notice kind="gone" lang={view.snapshot.reads} instead />;
   return (
     <MotionConfig reducedMotion="user">
       <Page code={code} view={view} {...page} />

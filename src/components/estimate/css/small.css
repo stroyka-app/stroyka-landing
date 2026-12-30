@@ -70,3 +70,11 @@
 .bar { flex-wrap: wrap; }
 .bar .err, .act .err { flex: 1 0 100%; margin: 0 0 8px; }
 .work li > .err { margin: -4px 0 14px; }
+
+/* A phone lying down: the page without an estimate still stands there whole. */
+@media (max-height: 480px) {
+  .hero.gone { gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .hero.gone .lot { height: min(100px, var(--screen) * 0.26); }
+  .gone p { margin-top: 10px; }
+  .gone .again { margin-top: 16px; }
+}
