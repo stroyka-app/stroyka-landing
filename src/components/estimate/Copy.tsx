@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { day, money } from "@/lib/estimate/format";
 import { paperOf } from "@/lib/estimate/paper";
@@ -31,7 +33,11 @@ function Drawn({ ink }: { ink: InkShape }) {
   );
 }
 
-/** The copy to keep, set like our invoices: the estimate, then the messages up to the approval. */
+/**
+ * The copy to keep, set like our invoices: the estimate, then the messages up to the approval.
+ * "use client", so that only data crosses to the browser: parts made on the server and handed to CopyEnd
+ * came as rows of their own, and when one came late React lost its place and drew the sheet anew (418).
+ */
 export function Copy({ view }: { view: View }) {
   const { snapshot: s, company, answer, state } = view;
   const paper = paperOf(s);

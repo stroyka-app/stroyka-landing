@@ -135,6 +135,14 @@ test("messages are text: no markup, no link, and text that turns round stays by 
   expect(await messages(page).nth(2).locator("p").last().evaluate((p) => getComputedStyle(p).whiteSpace)).toBe("pre-wrap");
 });
 
+test("the sheet comes as data, not as ready parts: a part can come late, and React then draws all of it anew", async ({ request }) => {
+  const e = await putEstimate({ ...LONG, chat: TALK });
+  const html = await (await request.get(`${e.path}/copy`)).text();
+  const sent = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map((m) => JSON.parse(m[1]) as string).join("");
+  expect(sent, "the page's data was found").toContain("Part 60");
+  expect(sent.match(/"className":"(?:sheet|sum|more|last|f)\b[^"]*"/g) ?? []).toEqual([]);
+});
+
 // ── Printing ──────────────────────────────────────────────────────────────
 
 const PRICED: Changes = {
