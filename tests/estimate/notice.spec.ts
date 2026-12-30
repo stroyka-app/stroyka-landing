@@ -23,7 +23,7 @@ const composed = (page: Page) =>
     return found;
   });
 
-for (const [locale, title] of [["en-US", "This estimate isn’t available"], ["ru-RU", "Смета недоступна"], ["es-MX", "Este presupuesto no está disponible"]]) {
+for (const [locale, title] of [["en-US", "This estimate isn’t available"], ["ru-RU", "Смета недоступна"], ["es-MX", "Esta cotización no está disponible"]]) {
   test.describe(locale, () => {
     test.use({ locale });
     test("in the middle of a phone and of a wide screen", async ({ page }) => {
@@ -66,7 +66,7 @@ test("taken back and never existed look the same, and name nobody", async ({ pag
   expect(seen[0]).not.toContain("Whitfield");
 });
 
-for (const [lang, changes, doc] of [["en", {}, "Estimate"], ["ru", RUSSIAN, "Смета"], ["es", SPANISH, "Presupuesto"]] as const) {
+for (const [lang, changes, doc] of [["en", {}, "Estimate"], ["ru", RUSSIAN, "Смета"], ["es", SPANISH, "Cotización"]] as const) {
   test(`${lang}: taken back while the page is open, far down: the same page, in the morning, and nobody is named`, async ({ page }) => {
     const approved = { state: "approved" as const, answer: { kind: "approved", name: "Dana", at: "2026-12-28T15:00:00Z", by_phone: false } };
     for (const state of [{}, approved]) {

@@ -64,7 +64,7 @@ export function Work({ text, was, done, busy, lines }: Props) {
                 <bdi>{line.text}</bdi>
                 {added.has(line.id) && <mark>{w.newL}</mark>}
               </motion.span>
-              {line.price !== undefined && <b>{money(line.price)}</b>}
+              {line.price !== undefined && <b>{line.price === 0 ? w.free : money(line.price)}</b>}
               {!done && (
                 <em>
                   <span>{w.askL}</span>

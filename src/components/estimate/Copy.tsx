@@ -119,7 +119,7 @@ export function Copy({ view }: { view: View }) {
               <td>
                 <bdi>{l.text}</bdi>
               </td>
-              {prices && <td>{l.price !== undefined && amount(l.price)}</td>}
+              {prices && <td>{l.price !== undefined && (l.price === 0 ? w.free : amount(l.price))}</td>}
             </tr>
           ))}
         </tbody>

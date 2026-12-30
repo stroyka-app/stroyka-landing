@@ -191,3 +191,15 @@ test("with a finger: no row steps back, the round button always stands there", a
     await expect(li.locator("em")).toHaveCSS("opacity", "1");
   }
 });
+
+for (const [lang, changes, word] of [["en", {}, "Included"], ["ru", RUSSIAN, "Включено"], ["es", SPANISH, "Incluido"]] as const) {
+  test(`${lang}: a line priced at nothing says so in a word, on the page and on the copy`, async ({ page }) => {
+    const lines = [{ id: "a", text: "Part a", price: 9500 }, { id: "b", text: "Part b", price: 0 }];
+    const e = await putEstimate({ ...changes, snapshot: { ...("snapshot" in changes ? changes.snapshot : {}), per_line: true, work: lines } });
+    await open(page, e.path);
+    await expect(page.locator(".work li").nth(0).locator("b")).toContainText("9");
+    await expect(page.locator(".work li").nth(1).locator("b")).toHaveText(word);
+    await page.goto(`${e.path}/copy`);
+    await expect(page.locator("tbody tr").nth(1).locator("td").nth(1)).toHaveText(word);
+  });
+}
