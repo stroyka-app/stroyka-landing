@@ -3,9 +3,10 @@
  * visit, and nothing can be sent from it. It only takes abilities away, so it is no secret, and the
  * server's doors (/api/e and the edge function) know nothing of it.
  *
- * The mark leaves the address at once, so that a link copied from there is the client's ordinary one.
- * This entry of the tab's history remembers it, and nothing else does: a reload is still a look
- * (StillLooking.tsx).
+ * The mark leaves the address before anything is drawn (LookScript.tsx), so that a link copied from
+ * there is the client's ordinary one: a client on a page without Approve is worse than a visit counted
+ * by mistake. For the same reason no link of ours carries it but "Try again". This entry of the tab's
+ * history remembers it, and nothing else does: a reload is still a look.
  */
 export const LOOK_QUERY = "?look=1";
 /** Under this name the entry of the tab's history keeps the mark. */

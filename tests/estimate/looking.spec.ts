@@ -128,12 +128,49 @@ test("only look=1 is a look", async ({ page }) => {
   }
 });
 
-test("a copy opened from a look that could not load leads back to a look", async ({ page }) => {
+test("scripts held back, address copied: the client's link has Approve, and is not a look", async ({ page, browser, baseURL }) => {
+  const e = await putEstimate();
+  let release = () => {};
+  const held = new Promise<void>((go) => (release = go));
+  let waiting = 0;
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    waiting++;
+    await held;
+    await route.continue().catch(() => undefined);
+  });
+  await page.goto(`${e.path}?look=1`, { waitUntil: "commit" });
+  await expect(page.getByText(LOOKING)).toBeVisible();
+  // Nothing of ours has run but the script in the head.
+  expect(waiting).toBeGreaterThan(0);
+  await expect(page.locator("html[data-live]")).toHaveCount(0);
+  const copied = await page.evaluate(() => location.href);
+  expect(copied).toBe(`${baseURL}${e.path}`);
+
+  const client = await browser.newPage({ baseURL });
+  await open(client, copied);
+  await expect(client.locator(".looking")).toHaveCount(0);
+  await expect(client.getByRole("button", { name: /^Approve/ }).first()).toBeVisible();
+  await client.close();
+  const told = (await e.calls("seen")).length;
+
+  // And with the scripts there at last it is still a look.
+  release();
+  await expect(page.locator("html[data-live]")).toHaveCount(1);
+  await expect(page.locator(".bar, .act, .write")).toHaveCount(0);
+  await page.waitForTimeout(2800);
+  expect(await e.calls("seen")).toHaveLength(told);
+  expect(await address(page)).toBe(e.path);
+});
+
+test("the copy's link is the ordinary one: nobody comes from it to a look", async ({ page }) => {
   const e = await putEstimate(signed);
   await open(page, `${e.path}?look=1`);
-  const href = (await page.locator(".keep a").getAttribute("href"))!;
-  await e.nextRead("down");
-  await page.goto(href);
-  await expect(page.getByText(LOOKING)).toBeVisible();
-  await expectOnlyReads(page, e, "from the copy");
+  await expect(page.locator(".keep a")).toHaveAttribute("href", `${e.path}/copy`);
+  // Not even with the mark on a copy's address, when the copy could not load.
+  const other = await putEstimate();
+  await other.nextRead("down");
+  await page.goto(`${other.path}/copy?look=1`);
+  await expect(page.locator(".looking")).toHaveCount(0);
+  await expect(page.locator(".bar .go")).toBeVisible();
+  expect(await address(page)).toBe(other.path);
 });

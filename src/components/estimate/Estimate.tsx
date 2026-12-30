@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import { LOOK_QUERY } from "@/lib/estimate/look";
 import type { View } from "@/lib/estimate/schema";
 import { Done } from "./Done";
 import { Edges } from "./Edges";
@@ -120,7 +119,7 @@ function Page({ code, look, view, ...page }: PageProps) {
   };
 
   const done = approved && !playing;
-  const copyHref = `/e/${code}/copy${look ? LOOK_QUERY : ""}`;
+  const copyHref = `/e/${code}/copy`;
   // An answer that failed after its panel was closed is told here, by the buttons.
   const problem =
     mine.failed.date ?? (open === "sign" ? undefined : mine.failed.sign) ?? (open === "no" ? undefined : mine.failed.no);
