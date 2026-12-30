@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { MotionConfig } from "motion/react";
+import { LOOK_QUERY } from "@/lib/estimate/look";
 import type { Lang } from "@/lib/estimate/schema";
 import { WORDS } from "@/lib/estimate/words";
 import { Edges } from "./Edges";
@@ -14,13 +15,15 @@ interface Props {
   lang: Lang;
   /** It takes the place of an estimate that was on screen. */
   instead?: boolean;
+  /** Only a look (look.ts): trying again is one too. */
+  look?: boolean;
 }
 
 /**
  * The page without an estimate. "gone": an unknown, closed or mistyped link, always the same words,
  * and nobody is named. "failed": we could not load it, and trying again may help.
  */
-export function Notice({ kind, lang, instead = false }: Props) {
+export function Notice({ kind, lang, instead = false, look = false }: Props) {
   const w = WORDS[lang];
   const title = kind === "gone" ? w.gone : w.failT;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -46,7 +49,7 @@ export function Notice({ kind, lang, instead = false }: Props) {
             {kind === "failed" && (
               <div className="again">
                 {/* An empty address is this page: it works without scripts too. */}
-                <Pull className="go" href="?">
+                <Pull className="go" href={look ? LOOK_QUERY : "?"}>
                   {w.failB}
                 </Pull>
               </div>

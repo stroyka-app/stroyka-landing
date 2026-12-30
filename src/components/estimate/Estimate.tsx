@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { LOOK_QUERY } from "@/lib/estimate/look";
 import type { View } from "@/lib/estimate/schema";
 import { Done } from "./Done";
 import { Edges } from "./Edges";
@@ -38,7 +39,14 @@ const heroOf = (title: string, { company, snapshot: { client } }: View) => {
 
 type Open = "sign" | "no" | "report" | null;
 
-export function Estimate({ code, first }: { code: string; first: View }) {
+interface Props {
+  code: string;
+  first: View;
+  /** The contractor's own look (look.ts): no visit is told and nothing can be sent. */
+  look?: boolean;
+}
+
+export function Estimate({ code, first, look = false }: Props) {
   const { view, gone, ...page } = useEstimate(code, first);
   // For css/still.css: from here on the scripts look after what moves.
   useEffect(() => {
@@ -47,20 +55,21 @@ export function Estimate({ code, first }: { code: string; first: View }) {
   useEffect(() => {
     document.documentElement.lang = view.snapshot.reads;
   }, [view.snapshot.reads]);
-  useSeen(code, view.version, gone);
+  useSeen(code, view.version, gone || look);
   if (gone) return <Notice kind="gone" lang={view.snapshot.reads} instead />;
   return (
     <MotionConfig reducedMotion="user">
-      <Page code={code} view={view} {...page} />
+      <Page code={code} look={look} view={view} {...page} />
     </MotionConfig>
   );
 }
 
 interface PageProps extends Omit<ReturnType<typeof useEstimate>, "gone"> {
   code: string;
+  look: boolean;
 }
 
-function Page({ code, view, ...page }: PageProps) {
+function Page({ code, look, view, ...page }: PageProps) {
   const { busy } = page;
   const text = textOf(view);
   const { w, say, paper } = text;
@@ -111,11 +120,11 @@ function Page({ code, view, ...page }: PageProps) {
   };
 
   const done = approved && !playing;
-  const copyHref = `/e/${code}/copy`;
+  const copyHref = `/e/${code}/copy${look ? LOOK_QUERY : ""}`;
   // An answer that failed after its panel was closed is told here, by the buttons.
   const problem =
     mine.failed.date ?? (open === "sign" ? undefined : mine.failed.sign) ?? (open === "no" ? undefined : mine.failed.no);
-  const buttons = (
+  const buttons = look ? null : (
     <>
       {problem && (
         <p className="err" role="alert">
@@ -149,7 +158,8 @@ function Page({ code, view, ...page }: PageProps) {
 
   return (
     <>
-      <div className={`page${done ? " yes" : problem ? " told" : ""}${writing ? " writing" : ""}`} inert={(playing && approved) || open !== null}>
+      <div className={`page${done ? " yes" : problem ? " told" : ""}${writing ? " writing" : ""}${look ? " look" : ""}`} inert={(playing && approved) || open !== null}>
+        {look && <p className="looking">{w.look}</p>}
         {done ? (
           <Done view={view} text={text} copyHref={copyHref} focus={cameNow} />
         ) : (
@@ -199,7 +209,7 @@ function Page({ code, view, ...page }: PageProps) {
               transition={{ duration: 0.8, ease: EASE }}
             >
               <h2>{w.work}</h2>
-              <Work text={text} was={view.was} done={approved} busy={busy} lines={mine.lines} />
+              <Work text={text} was={view.was} done={approved || look} busy={busy} lines={mine.lines} />
               {paper.excluded.length > 0 && (
                 <div className="out">
                   <h3>{w.out}</h3>
@@ -216,7 +226,7 @@ function Page({ code, view, ...page }: PageProps) {
               moved={mine.moved}
               asides={mine.asides}
               onDraft={mine.write}
-              onSend={mine.talk}
+              onSend={look ? undefined : mine.talk}
               busy={busy}
               error={mine.failed.talk}
             />
@@ -225,10 +235,10 @@ function Page({ code, view, ...page }: PageProps) {
         <Foot
           company={view.company}
           text={text}
-          onReport={() => show("report")}
+          onReport={look ? undefined : () => show("report")}
           problem={open !== "report" ? report.error?.why : undefined}
         />
-        {!done && <div className="bar">{buttons}</div>}
+        {!done && buttons && <div className="bar">{buttons}</div>}
         <Edges evening={approved} dim={open !== null} />
       </div>
       {playing && approved && (

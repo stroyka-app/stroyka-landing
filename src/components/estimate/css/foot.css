@@ -54,7 +54,7 @@ footer .wm text { font: 640 100px/1 var(--flex); font-stretch: 112%; }
 @media (max-width: 899px) {
   footer .ln { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 16px; border-top: 1px solid rgba(23, 56, 43, 0.14); }
   /* The bar with the two buttons lies over the end of the page. */
-  .page:not(.yes) footer { padding-bottom: calc(116px + var(--told, 0px) + env(safe-area-inset-bottom)); }
+  .page:not(.yes):not(.look) footer { padding-bottom: calc(116px + var(--told, 0px) + env(safe-area-inset-bottom)); }
 }
 
 @media (min-width: 900px) {

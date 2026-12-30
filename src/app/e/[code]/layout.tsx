@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { StillLooking } from "@/components/estimate/StillLooking";
 import { WayBack } from "@/components/estimate/WayBack";
 import { NOWHERE } from "@/lib/estimate/path";
 import { readEstimate } from "@/lib/estimate/read";
@@ -32,9 +33,10 @@ export default async function EstimateLayout({
   const read = await readEstimate(code);
   const nowhere = NOWHERE.endsWith(`/${code}`);
   const evening = read.kind === "estimate" && read.view.state === "approved";
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang={read.lang} data-top={evening ? "evening" : "morning"} data-bottom={evening ? "evening" : "bone"}>
-      <head>{nowhere && <WayBack nonce={(await headers()).get("x-nonce") ?? undefined} />}</head>
+      <head>{nowhere ? <WayBack nonce={nonce} /> : <StillLooking nonce={nonce} />}</head>
       <body>{children}</body>
     </html>
   );

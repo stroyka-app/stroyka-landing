@@ -57,7 +57,7 @@ export function PriceCard({ view, text, children, ref }: Props) {
           </div>
         )}
         <WithoutScript company={view.company} text={text} />
-        <div className="act">{children}</div>
+        {children && <div className="act">{children}</div>}
       </motion.div>
     </aside>
   );

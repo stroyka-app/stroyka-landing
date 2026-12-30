@@ -29,7 +29,8 @@ function Way({ href, said, icon }: { href: string | null; said?: string; icon: "
 interface Props {
   company: View["company"];
   text: Text;
-  onReport: () => void;
+  /** Without it there is nothing to report from here. */
+  onReport?: () => void;
   /** Why a report did not go out, told here once its panel is closed. */
   problem?: string;
 }
@@ -47,9 +48,11 @@ export function Foot({ company, text: { w, lang }, onReport, problem }: Props) {
           <Way href={mailOf(company.email)} said={company.email} icon="mail" />
         </div>
         <div className="ln">
-          <button type="button" onClick={onReport}>
-            {w.rep}
-          </button>
+          {onReport && (
+            <button type="button" onClick={onReport}>
+              {w.rep}
+            </button>
+          )}
           <a {...site("privacy", lang)}>{w.priv}</a>
           <a {...site("terms", lang)}>{w.terms}</a>
         </div>

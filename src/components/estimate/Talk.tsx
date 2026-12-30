@@ -20,7 +20,8 @@ interface Props {
   /** Words from forms that are gone, which cannot be put into the field. */
   asides: Aside[];
   onDraft: (words: string) => void;
-  onSend: () => void;
+  /** Without it the talk is only read. */
+  onSend?: () => void;
   busy: boolean;
   error?: string;
   ref?: Ref<HTMLElement>;
@@ -70,17 +71,19 @@ export function Talk({ view, text, draft, moved, asides, onDraft, onSend, busy, 
           </ol>
         )}
       </div>
-      <Write
-        label={text.plain(w.ph)}
-        sendLabel={w.send}
-        value={draft}
-        onChange={onDraft}
-        onSend={onSend}
-        busy={busy}
-        error={error}
-        note={moved ? w.notYet : undefined}
-        tooLong={w.long}
-      />
+      {onSend && (
+        <Write
+          label={text.plain(w.ph)}
+          sendLabel={w.send}
+          value={draft}
+          onChange={onDraft}
+          onSend={onSend}
+          busy={busy}
+          error={error}
+          note={moved ? w.notYet : undefined}
+          tooLong={w.long}
+        />
+      )}
       {asides.map(({ why, words }) => (
         <div key={why + words} className="aside" role="status">
           <p>{why === "wait" ? w.wait : w.unsure}</p>

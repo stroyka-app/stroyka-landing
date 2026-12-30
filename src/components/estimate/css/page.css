@@ -11,6 +11,16 @@
   gap: 18px;
   padding: calc(18px + env(safe-area-inset-top)) var(--right) 92px var(--left);
 }
+/* The contractor's own look (look.ts): a thin line over the client's page, which begins under it. */
+.looking {
+  padding: calc(9px + env(safe-area-inset-top)) var(--right) 9px var(--left);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--forest);
+  background: rgba(23, 56, 43, 0.08);
+}
+.yes .looking { color: var(--ivory); background: var(--deep); }
 .top, .head, .fin { position: relative; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .top b { font-weight: 550; font-size: 16.5px; letter-spacing: -0.01em; line-height: 1.3; }
