@@ -79,8 +79,8 @@ const nextConfig: NextConfig = {
               // mode we were already living with, unmeasured, until
               // 2026-08-30.
               `script-src 'self' 'unsafe-inline'${DEV_EVAL} https://vercel.live https://va.vercel-scripts.com https://connect.facebook.net https://us-assets.i.posthog.com https://us.i.posthog.com`,
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' data: https://fonts.gstatic.com",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self' data:",
               "img-src 'self' data: blob: https://www.facebook.com",
               "worker-src 'self' blob:",
               // Telegram, Resend and landing-guard are called from the server only;

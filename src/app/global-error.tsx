@@ -8,7 +8,7 @@
 // This is a last-resort crash screen; keeping it in plain English is correct.
 //
 // SELF-CONTAINED on purpose: the root layout (and with it globals.css, the
-// Tailwind build, the --site-* tokens and the next/font variables) is gone
+// Tailwind build, the --site-* tokens and the font variables of src/fonts) is gone
 // by the time this renders. Every value below is inline and mirrors the
 // Morning Bone palette by hand — the one file where literal hexes belong.
 

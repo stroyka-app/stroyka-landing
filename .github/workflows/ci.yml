@@ -38,4 +38,7 @@ jobs:
           UPSTASH_REDIS_REST_URL: https://placeholder.upstash.io
           UPSTASH_REDIS_REST_TOKEN: placeholder
 
+      # Among others: a font file never changes under its old name (browsers keep it for a year).
+      - run: npm run test:unit
+
       - run: npm run lint
