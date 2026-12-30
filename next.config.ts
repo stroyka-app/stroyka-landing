@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Our own font files: the name changes with the content (src/fonts/preload.ts).
+        source: "/fonts/:path*.woff2",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         // A client's estimate has its own, stricter set from the middleware.
         source: EXCEPT_ESTIMATES,
         headers: [

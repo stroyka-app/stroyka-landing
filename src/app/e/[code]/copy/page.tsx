@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
 import { Copy } from "@/components/estimate/Copy";
-import { copyFont } from "@/components/estimate/fonts";
 import { PrintButton } from "@/components/estimate/PrintButton";
 import { isolated } from "@/lib/estimate/direction";
 import { readEstimate } from "@/lib/estimate/read";
 import { WORDS } from "@/lib/estimate/words";
 import "@/components/estimate/css/copy.css";
+import "@/fonts/copy.css";
 
 // "Save a copy": a page to print or save as PDF, until the app's own PDF is there (Task 13).
 
@@ -30,7 +30,7 @@ export default async function CopyPage({ params }: Props) {
   // The estimate's own page says what is wrong.
   if (read.kind !== "estimate") redirect(`/e/${code}`);
   return (
-    <div className={`copy ${copyFont.variable}`}>
+    <div className="copy copy-fonts">
       <PrintButton label={WORDS[read.lang].print} />
       <Copy view={read.view} />
     </div>

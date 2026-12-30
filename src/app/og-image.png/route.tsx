@@ -33,43 +33,21 @@ const INK = "#1F1C16";
 const FOREST = "#2F5B45";
 const SKY = "#C9D1C4";
 
-async function googleFont(
-  family: string,
-  weight: number,
-  italic = false,
-): Promise<ArrayBuffer | null> {
-  try {
-    const spec = italic ? `ital,wght@1,${weight}` : `wght@${weight}`;
-    const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=${family}:${spec}`,
-      // A browser UA is what makes Google return TTF rather than woff2, which
-      // satori cannot parse.
-      { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" } },
-    ).then((r) => r.text());
-    const url = css.match(
-      /src: url\((.+?)\) format\('(opentype|truetype)'\)/,
-    )?.[1];
-    if (!url) return null;
-    return await fetch(url).then((r) => r.arrayBuffer());
-  } catch {
-    return null;
-  }
-}
+// The card's own faces, next to this file: only Latin letters, digits and signs,
+// because the function that carries them must stay small.
+// Inter Tight 600 stands in for the site's Roboto Flex semibold: Satori renders
+// a variable font at its default (400) instance.
+const DISPLAY = new URL("./inter-tight-600.ttf", import.meta.url);
+const MONO = new URL("./jetbrains-mono-500.ttf", import.meta.url);
+
+const read = (file: URL): Promise<ArrayBuffer> => fetch(file).then((r) => r.arrayBuffer());
 
 export async function GET() {
-
-  const [flex, mono] = await Promise.all([
-    // Inter Tight 600 stands in for the site's Roboto Flex semibold: Google
-    // only serves Flex as a variable file, and Satori renders a variable
-    // font at its default (400) instance.
-    googleFont("Inter+Tight", 600),
-    googleFont("JetBrains+Mono", 500),
-  ]);
-
+  const [flex, mono] = await Promise.all([read(DISPLAY), read(MONO)]);
   const fonts = [
-    flex && { name: "Display", data: flex, weight: 600 as const, style: "normal" as const },
-    mono && { name: "JetBrains Mono", data: mono, weight: 500 as const, style: "normal" as const },
-  ].filter(Boolean) as { name: string; data: ArrayBuffer; weight: 500 | 600; style: "normal" }[];
+    { name: "Display", data: flex, weight: 600 as const, style: "normal" as const },
+    { name: "JetBrains Mono", data: mono, weight: 500 as const, style: "normal" as const },
+  ];
 
   // The Lift, drawn: a tower crane and Job 204 rising inside its dashed
   // budget envelope, each storey a cost. Pure SVG (Satori renders it).
@@ -157,6 +135,6 @@ export async function GET() {
         </div>
       </div>
     ),
-    { ...SIZE, fonts: fonts.length ? fonts : undefined },
+    { ...SIZE, fonts },
   );
 }

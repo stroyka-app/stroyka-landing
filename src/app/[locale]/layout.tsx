@@ -1,6 +1,6 @@
 import "../globals.css";
+import "@/fonts/site.css";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Roboto_Flex } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,22 +13,17 @@ import PostHogAnalytics from "@/components/PostHogAnalytics";
 import CookieBanner from "@/components/CookieBanner";
 import SafariBottomTint from "@/components/SafariBottomTint";
 import SkipLink from "@/components/SkipLink";
+import { preloadFonts, SITE_LATIN } from "@/fonts/preload";
 import { routing } from "@/i18n/routing";
 import { ANDROID_APP_URL, IOS_APP_URL } from "@/lib/appLinks";
 
 // Font budget (Morning Bone, 2026-09-24): Inter (body), JetBrains Mono
-// (micro-labels, data) and Roboto Flex (display — weight AND width axes,
-// Cyrillic in the family). Fraunces and its Cyrillic stand-in Playfair are
-// gone with the serif. Every face is a Google VARIABLE font: one woff2 per
-// preloaded subset. Only latin is PRELOADED; Cyrillic stays declared with
-// its own unicode-range, so /ru loads it on demand and /en never pays.
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-jetbrains-mono" });
-// Roboto Flex: the display face of the dusk-site home. One variable file
-// carries weight AND width, so headlines can run wide and the hero can
-// thicken letters under the cursor. Cyrillic is in the family, so /ru keeps
-// the same voice without a stand-in.
-const flex = Roboto_Flex({ subsets: ["latin"], axes: ["wdth"], variable: "--font-flex" });
+// (micro-labels, data) and Roboto Flex (display — weight AND width axes, so
+// headlines can run wide and the hero can thicken letters under the cursor;
+// Cyrillic is in the family, so /ru keeps the same voice). Every face is a
+// VARIABLE font from our own files (src/fonts): one woff2 per preloaded
+// subset. Only latin is PRELOADED; Cyrillic stays declared with its own
+// unicode-range, so /ru loads it on demand and /en never pays.
 
 export const metadata: Metadata = {
   title: {
@@ -72,12 +67,13 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  preloadFonts(SITE_LATIN);
   const tA11y = await getTranslations({ locale, namespace: "a11y" });
 
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${jetbrainsMono.variable} ${flex.variable}`}
+      className="site-fonts"
     >
       {/* body colour = --page-top (globals.css): the tone directly under the
           iOS status zone — the morning sky on the home, bone elsewhere. */}

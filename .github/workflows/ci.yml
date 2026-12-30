@@ -24,11 +24,7 @@ jobs:
       # advisories (eslint, browserslist) never reach the site.
       - run: npm audit --omit=dev --audit-level=high
 
-      # Next's build cache holds the Google Fonts files next/font downloads.
-      # Without it every run fetches them fresh, and Google occasionally
-      # answers with CSS next/font cannot parse ("Cannot read properties of
-      # null (reading '1')" in google/loader.js, 2026-10-21). Cached, the
-      # fonts are fetched once per lockfile and reused.
+      # Next's build cache, for speed only. The fonts are in the repo (src/fonts).
       - uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.next/cache
@@ -36,8 +32,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
 
-      # One retry: a cold cache can still meet a bad Google Fonts answer.
-      - run: npm run build || (echo "Retrying build once (Google Fonts fetch)" && npm run build)
+      - run: npm run build
         env:
           # Dummy values so build doesn't fail on missing env vars
           UPSTASH_REDIS_REST_URL: https://placeholder.upstash.io

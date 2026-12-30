@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { LookScript } from "@/components/estimate/LookScript";
 import { WayBack } from "@/components/estimate/WayBack";
+import { ESTIMATE_LATIN, preloadFonts } from "@/fonts/preload";
 import { NOWHERE } from "@/lib/estimate/path";
 import { readEstimate } from "@/lib/estimate/read";
 
@@ -29,6 +30,8 @@ export default async function EstimateLayout({
   children: React.ReactNode;
   params: Promise<{ code: string }>;
 }) {
+  // Before anything is waited for: then it goes out in the answer's Link header, ahead of the page.
+  preloadFonts(ESTIMATE_LATIN);
   const { code } = await params;
   const read = await readEstimate(code);
   const nowhere = NOWHERE.endsWith(`/${code}`);
