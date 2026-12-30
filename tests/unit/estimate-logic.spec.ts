@@ -119,7 +119,7 @@ test("calls: only what the door knows, within its limits", () => {
 test("what the client reads: the translation where there is one, his own words where not", () => {
   const translated = { title: "Ремонт", work: [{ id: "a", text: "Снять шкафы" }] };
   const paper = paperOf(estimate({ snapshot: { reads: "ru", translated } }).snapshot);
-  expect(paper).toMatchObject({ lang: "ru", title: "Ремонт", excluded: ["Appliances", "painting"] });
+  expect(paper).toMatchObject({ lang: "ru", name: "Ремонт", excluded: ["Appliances", "painting"] });
   expect(paper.work.slice(0, 2).map((l) => l.text)).toEqual(["Снять шкафы", "Install 14 new cabinets"]);
 });
 

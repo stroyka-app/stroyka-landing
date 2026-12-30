@@ -1,9 +1,11 @@
+import { nameOf } from "./name";
 import type { Lang, Snapshot, View, Was } from "./schema";
 
 /** The estimate as the client reads it: the translation where there is one, his own words where not. */
 export interface Paper {
   lang: Lang;
-  title: string;
+  /** Its title, without one its first line of work. "" when it has neither. */
+  name: string;
   note: string;
   excluded: string[];
   work: { id: string; text: string; price?: number }[];
@@ -14,7 +16,7 @@ export function paperOf(s: Snapshot): Paper {
   const said = new Map((t?.work ?? []).map((l) => [l.id, l.text]));
   return {
     lang: s.reads,
-    title: t?.title || s.title || "",
+    name: nameOf(s),
     note: t?.note || s.note || "",
     excluded: t?.excluded?.length ? t.excluded : s.excluded,
     work: s.work.map((l) => ({

@@ -14,7 +14,7 @@ const KNOWN = new Set(
   padding-left padding-right padding-top place-items pointer-events position right row-gap scroll-padding size size-adjust src stroke
   stroke-dasharray stroke-linecap stroke-linejoin stroke-width text-align text-decoration text-decoration-color text-decoration-thickness text-transform
   text-underline-offset top touch-action transform transform-origin transition transition-delay unicode-range vector-effect vertical-align visibility
-  white-space width word-break z-index`.split(/\s+/),
+  white-space width word-break word-spacing z-index`.split(/\s+/),
 );
 /** Too new, and nothing is lost without them. container-type: the drawing stays as a scrap. */
 const HARMLESS = new Set(["container-type", "overscroll-behavior", "resize", "scrollbar-width", "text-size-adjust", "text-wrap"]);

@@ -85,7 +85,7 @@ export function Copy({ view }: { view: View }) {
       </header>
       <div className="i">
         {s.client.name && <Fact label={w.for} value={s.client.name} below={s.client.address} />}
-        {paper.title && <Fact label={w.job} value={paper.title} />}
+        {paper.name && <Fact label={w.job} value={paper.name} />}
         {s.date && <Fact label={w.date} value={day(s.date, paper.lang, "copy")} />}
         {s.valid_until && <Fact label={w.validTo} value={day(s.valid_until, paper.lang, "copy")} />}
       </div>

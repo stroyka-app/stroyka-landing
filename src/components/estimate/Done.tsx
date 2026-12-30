@@ -58,7 +58,7 @@ export function Done({ view, text, copyHref, play = false, focus = false }: Prop
           </motion.p>
         </div>
         <motion.div className="deed mv" {...come(1.05)}>
-          <p className="lab">{paper.title}</p>
+          <p className="lab">{paper.name}</p>
           <p className="price" style={sized(price)}>
             {price}
           </p>

@@ -162,11 +162,11 @@ function Page({ code, look, view, ...page }: PageProps) {
         {done ? (
           <Done view={view} text={text} copyHref={copyHref} focus={cameNow} />
         ) : (
-          <header className={heroOf(paper.title, view)}>
+          <header className={heroOf(paper.name, view)}>
             <House />
             <Top company={view.company} text={text} />
             <div className="head">
-              <Rise text={paper.title || w.doc} delay={0.15} />
+              <Rise text={paper.name || w.doc} delay={0.15} />
               <motion.dl
                 className="mv"
                 initial={{ opacity: 0 }}
